@@ -1,0 +1,528 @@
+import React, { useState, useEffect } from "react";
+import { Search, MapPin, Bot, Target, TrendingUp, Mail, ArrowRight, ArrowUpRight, Phone, Star, Quote, Plus, Minus, CheckCircle2, Send } from "lucide-react";
+import { Counter, Reveal, SectionHead } from "./ui.jsx";
+import { CASE_STUDIES } from "../content/case-studies/index.js";
+import { CLIENTS, PORTFOLIO, REVIEWS } from "../data/clients.js";
+import { ALL_SERVICES, FEATURED_SERVICES, SERVICE_CATEGORIES } from "../data/services.js";
+import { BUDGETS, COUNTRIES, HOME_FAQS, INDUSTRIES, KEYWORDS, PROCESS, STATS, WHY_US } from "../data/site.js";
+
+export function SerpDemo() {
+  const [kw, setKw] = useState(0);
+  const [pos, setPos] = useState(3); // index in list: 3 -> 0
+  useEffect(() => {
+    const t = setInterval(() => {
+      setPos(p => {
+        if (p === 0) { setKw(k => (k + 1) % KEYWORDS.length); return 3; }
+        return p - 1;
+      });
+    }, 1600);
+    return () => clearInterval(t);
+  }, []);
+
+  const rows = [0, 1, 2, 3];
+  return (
+    <div className="serp" aria-hidden>
+      <div className="serp-search">
+        <Search size={15} />
+        <span>{KEYWORDS[kw]}</span>
+        <span className="serp-caret" />
+      </div>
+      <div className="serp-list">
+        {rows.map(i => {
+          const isYou = i === pos;
+          return isYou ? (
+            <div className="serp-row serp-you" key="you" style={{ order: i }}>
+              <span className="pos mono" style={{ color: "var(--primary)", fontWeight: 700 }}>#{i + 1}</span>
+              <span className="name"><span className="logo-mark" style={{ width: 24, height: 24, borderRadius: 7 }}><TrendingUp size={13} /></span> yourbrand.com</span>
+              <span className="serp-badge"><ArrowUpRight size={12} /> {i === 0 ? "Rank #1" : "Climbing"}</span>
+            </div>
+          ) : (
+            <div className="serp-row" key={i} style={{ order: i, opacity: .75 }}>
+              <span className="pos">#{i + 1}</span>
+              <span className="bar" style={{ maxWidth: `${70 - i * 8}%` }} />
+            </div>
+          );
+        })}
+      </div>
+      <div className="serp-chart">
+        <svg viewBox="0 0 300 60" width="100%" height="60">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#4C4DDC" /><stop offset="100%" stopColor="#0FB5A6" />
+            </linearGradient>
+            <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#0FB5A6" stopOpacity=".22" /><stop offset="100%" stopColor="#0FB5A6" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M0,52 C40,50 60,44 90,40 C130,34 150,30 190,20 C230,10 260,8 300,4 L300,60 L0,60 Z" fill="url(#fill)" />
+          <path d="M0,52 C40,50 60,44 90,40 C130,34 150,30 190,20 C230,10 260,8 300,4" fill="none" stroke="url(#lg)" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="300" cy="4" r="4" fill="#0FB5A6" />
+        </svg>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--faint)" }} className="mono">
+          <span>ORGANIC TRAFFIC</span><span style={{ color: "var(--accent)", fontWeight: 600 }}>▲ 312% YoY</span>
+        </div>
+      </div>
+      <div className="serp-float" style={{ top: -18, right: -14 }}>
+        <span style={{ width: 32, height: 32, borderRadius: 10, background: "var(--accent-soft)", color: "var(--accent)", display: "grid", placeItems: "center" }}><Target size={16} /></span>
+        4.8x ROAS
+      </div>
+      <div className="serp-float" style={{ bottom: -16, left: -14, animationDelay: "1.4s" }}>
+        <span style={{ width: 32, height: 32, borderRadius: 10, background: "var(--primary-soft)", color: "var(--primary)", display: "grid", placeItems: "center" }}><Bot size={16} /></span>
+        AI cited · 214 answers
+      </div>
+    </div>
+  );
+}
+
+export function Hero({ nav }) {
+  return (
+    <section className="hero">
+      <div className="hero-bg" />
+      <div className="wrap hero-grid">
+        <Reveal>
+          <span className="hero-pill"><span className="pulse-dot" /> Accepting 4 new growth partners this quarter</span>
+          <h1>
+            Grow your business with <span className="grad-text">data-driven marketing</span> & AI solutions
+          </h1>
+          <p className="lead" style={{ fontSize: 18 }}>
+            We help startups, SMBs, and enterprises increase traffic, generate qualified leads,
+            and scale revenue through SEO, paid advertising, web development, AI automation,
+            and performance marketing.
+          </p>
+          <div style={{ display: "flex", gap: 14, marginTop: 30, flexWrap: "wrap" }}>
+            <button className="btn btn-primary" onClick={() => nav("contact")}>Get a Free Proposal <ArrowRight size={17} /></button>
+            <button className="btn btn-ghost" onClick={() => nav("services")}>Explore Services</button>
+          </div>
+          <div className="hero-stats">
+            <div className="hero-stat"><b>850+</b><span>Projects delivered</span></div>
+            <div className="hero-stat"><b>4.8x</b><span>Average ROAS</span></div>
+            <div className="hero-stat"><b>97%</b><span>Client retention</span></div>
+          </div>
+        </Reveal>
+        <Reveal delay={150}><SerpDemo /></Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ============================ HOME SECTIONS ============================ */
+
+export function LogoMarquee() {
+  const logos = [...CLIENTS, ...CLIENTS];
+  return (
+    <section className="trusted-band">
+      <div className="wrap">
+        <div style={{ textAlign: "center", marginBottom: 40 }}>
+          <span className="eyebrow" style={{ justifyContent: "center" }}>Trusted clients</span>
+          <h2 className="h2" style={{ fontSize: "clamp(22px, 3vw, 30px)", marginTop: 6 }}>
+            Trusted by growing businesses <span className="grad-text">worldwide</span>
+          </h2>
+        </div>
+        <div className="marquee">
+          <div className="marquee-track" style={{ gap: 22 }}>
+            {logos.map((c, i) => (
+              <span className="client-chip" key={i} title={c.name}>
+                <img className="client-logo" src={c.logo} alt={`${c.name} logo`} loading="lazy" />
+                {c.logoType === "mark" && <span className="client-name">{c.name}</span>}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ServicesSection({ nav }) {
+  const featured = FEATURED_SERVICES.map(f => ({ ...ALL_SERVICES.find(x => x.slug === f.slug), ...f }));
+  return (
+    <section className="section">
+      <div className="wrap">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 20, flexWrap: "wrap", marginBottom: 40 }}>
+          <SectionHead eyebrow="Our Services" title="Everything you need to grow, under one roof"
+            lead="Thirty specialized services across five disciplines — combined into one accountable growth engine." />
+          <Reveal delay={100}><button className="btn btn-ghost" onClick={() => nav("services")}>All services <ArrowRight size={16} /></button></Reveal>
+        </div>
+        <div className="feat-rail">
+          {featured.map((s, i) => (
+            <Reveal key={s.slug} delay={i * 70}>
+              <button className="feat-card" onClick={() => nav("service", s.slug)}>
+                <span className="feat-bar" style={{ background: s.grad }} />
+                <span className="feat-ic" style={{ background: s.grad }}><s.icon size={24} strokeWidth={1.7} /></span>
+                <h3>{s.name}</h3>
+                <p>{s.desc}</p>
+                <span className="svc-link">Explore <ArrowRight size={15} /></span>
+              </button>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WhySection() {
+  return (
+    <section className="section" style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap">
+        <SectionHead center eyebrow="Why Choose Us" title="An agency that thinks like a growth team"
+          lead="We're judged on your revenue, not our reports. Here's what that looks like in practice." />
+        <div className="grid-3" style={{ marginTop: 44 }}>
+          {WHY_US.map((w, i) => (
+            <Reveal key={w.t} delay={i * 60}>
+              <div className="card why-item">
+                <span className="ic"><w.icon size={20} /></span>
+                <div>
+                  <h3 style={{ fontSize: 16.5, marginBottom: 6 }}>{w.t}</h3>
+                  <p style={{ color: "var(--muted)", fontSize: 14.5 }}>{w.d}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function IndustriesSection({ nav }) {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <SectionHead center eyebrow="Industries We Serve" title="Deep playbooks for your industry"
+          lead="We've run growth programs across a dozen verticals — and we bring those benchmarks to your strategy." />
+        <div className="grid-4" style={{ marginTop: 44 }}>
+          {INDUSTRIES.map((ind, i) => (
+            <Reveal key={ind.name} delay={i * 40}>
+              <button className="card card-hover industry-chip" style={{ width: "100%", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--ink)" }} onClick={() => nav("industries")}>
+                <ind.icon size={19} style={{ color: "var(--primary)" }} /> {ind.name}
+              </button>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ProcessSection() {
+  return (
+    <section className="section" style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap">
+        <SectionHead eyebrow="Our Process" title="From audit to compounding growth in four steps" />
+        <div className="process" style={{ marginTop: 44 }}>
+          {PROCESS.map((s, i) => (
+            <Reveal key={s.t} delay={i * 90}>
+              <div className="card step">
+                <span className="num">STEP 0{i + 1}</span>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ResultsSection() {
+  return (
+    <section className="section-tight">
+      <div className="wrap">
+        <Reveal>
+          <div className="results">
+            <div className="results-grid">
+              {STATS.map(s => (
+                <div key={s.label}>
+                  <Counter n={s.n} suffix={s.suffix} decimals={s.decimals || 0} />
+                  <div className="counter-label">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function PortfolioSection({ nav, limit = 3 }) {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20, marginBottom: 40 }}>
+          <SectionHead eyebrow="Portfolio" title="Recent work we're proud of" />
+          <Reveal delay={100}><button className="btn btn-ghost" onClick={() => nav("portfolio")}>View portfolio <ArrowRight size={16} /></button></Reveal>
+        </div>
+        <div className="grid-3">
+          {PORTFOLIO.slice(0, limit).map((p, i) => (
+            <Reveal key={p.title} delay={i * 80}>
+              <div className="card card-hover folio-card">
+                <div className="folio-thumb-wrap">
+                  <span className="tag">{p.tag}</span>
+                  <img className="folio-img" src={p.img} alt={p.title + " website screenshot"} loading="lazy" />
+                </div>
+                <div className="folio-body">
+                  <h3>{p.title}</h3><p>{p.desc}</p>
+                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "12px 0 4px" }}>
+                    {p.services.map(sv => <span key={sv} className="mono" style={{ fontSize: 11, border: "1px solid var(--border)", borderRadius: 999, padding: "4px 10px", color: "var(--muted)" }}>{sv}</span>)}
+                  </div>
+                  <a className="svc-link" href={p.url} target="_blank" rel="noopener noreferrer" style={{ marginTop: 8 }}>Visit website <ArrowUpRight size={15} /></a>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TestimonialsSection() {
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setIdx(i => (i + 1) % REVIEWS.length), 6000);
+    return () => clearInterval(t);
+  }, []);
+  const t = REVIEWS[idx];
+  return (
+    <section className="section" style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ maxWidth: 820 }}>
+        <SectionHead center eyebrow="Reviews" title="Rated 5.0 on Google" lead="Real reviews from real clients on our Google Business Profile." />
+        <Reveal delay={40}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, flexWrap: "wrap", marginTop: 24 }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 999, padding: "10px 18px", boxShadow: "var(--shadow)" }}>
+              <span style={{ fontFamily: "Sora", fontWeight: 800, fontSize: 18 }}>
+                <span style={{ color: "#4285F4" }}>G</span><span style={{ color: "#EA4335" }}>o</span><span style={{ color: "#FBBC05" }}>o</span><span style={{ color: "#4285F4" }}>g</span><span style={{ color: "#34A853" }}>l</span><span style={{ color: "#EA4335" }}>e</span>
+              </span>
+              <span style={{ fontWeight: 800, fontFamily: "Sora", fontSize: 17 }}>5.0</span>
+              <span className="stars" style={{ display: "inline-flex" }}>{[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}</span>
+            </span>
+            <a className="btn btn-ghost btn-sm" href="https://share.google/unekhdzzbDgMLVeIS" target="_blank" rel="noopener noreferrer">
+              See all reviews on Google <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </Reveal>
+        <Reveal delay={80}>
+          <div className="card tcard" style={{ marginTop: 40 }} key={idx}>
+            <Quote size={30} style={{ color: "var(--primary)", opacity: .3, position: "absolute", top: 22, right: 24 }} />
+            <div className="stars">{[...Array(5)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}</div>
+            <blockquote>"{t.text}"</blockquote>
+            <div className="tperson">
+              <span className="avatar">{t.name.split(" ").map(w => w[0]).join("")}</span>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: 15 }}>{t.name}</div>
+                <div style={{ color: "var(--muted)", fontSize: 13.5 }}>{t.role} · Google review</div>
+              </div>
+            </div>
+          </div>
+          <div className="dots">
+            {REVIEWS.map((_, i) => (
+              <button key={i} className={`dot ${i === idx ? "on" : ""}`} onClick={() => setIdx(i)} aria-label={`Testimonial ${i + 1}`} />
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function CaseStudiesSection({ nav, limit = 2 }) {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20, marginBottom: 40 }}>
+          <SectionHead eyebrow="Case Studies" title="Proof, not promises" />
+          <Reveal delay={100}><button className="btn btn-ghost" onClick={() => nav("case-studies")}>All case studies <ArrowRight size={16} /></button></Reveal>
+        </div>
+        <div className="grid-2">
+          {CASE_STUDIES.slice(0, limit).map((c, i) => (
+            <Reveal key={c.title} delay={i * 90}>
+              <div className="card card-hover" style={{ padding: 30, height: "100%", display: "flex", flexDirection: "column", gap: 12, cursor: "pointer" }} onClick={() => nav("case-study", c.slug)}>
+                <span className="mono" style={{ fontSize: 11.5, letterSpacing: ".1em", color: "var(--accent)", textTransform: "uppercase" }}>{c.tag}</span>
+                <h3 style={{ fontSize: 21 }}>{c.title}</h3>
+                <p style={{ color: "var(--muted)", fontSize: 15, flex: 1 }}>{c.desc}</p>
+                <div style={{ borderTop: "1px dashed var(--border)", paddingTop: 16 }}>
+                  <span className="svc-link">Read case study <ArrowRight size={15} /></span>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FaqSection({ faqs = HOME_FAQS, title = "Frequently asked questions", lead, showMore, nav }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <section className="section" style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ maxWidth: 780 }}>
+        <SectionHead center eyebrow="FAQs" title={title} lead={lead} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 40 }}>
+          {faqs.map((f, i) => (
+            <Reveal key={f.q} delay={i * 40}>
+              <div className="faq-item">
+                <button className="faq-q" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
+                  {f.q} {open === i ? <Minus size={18} style={{ flexShrink: 0, color: "var(--primary)" }} /> : <Plus size={18} style={{ flexShrink: 0, color: "var(--faint)" }} />}
+                </button>
+                <div className={`faq-a ${open === i ? "open" : ""}`}><p>{f.a}</p></div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        {showMore && nav && (
+          <Reveal delay={80}>
+            <div style={{ textAlign: "center", marginTop: 34 }}>
+              <button className="btn btn-ghost" onClick={() => nav("faq")}>Show More FAQs <ArrowRight size={16} /></button>
+            </div>
+          </Reveal>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function CtaBanner({ nav }) {
+  return (
+    <section className="section-tight">
+      <div className="wrap">
+        <Reveal>
+          <div className="cta">
+            <h2>Ready to turn your website into your best salesperson?</h2>
+            <p>Get a free growth audit — we'll show you exactly where your traffic, leads, and revenue are leaking, and how to fix it.</p>
+            <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", position: "relative" }}>
+              <button className="btn btn-primary" onClick={() => nav("contact")}>Get Free Proposal <ArrowRight size={16} /></button>
+              <button className="btn btn-ghost" onClick={() => nav("contact")}>Book Strategy Call <Phone size={15} /></button>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ============================ CONTACT FORM ============================ */
+
+export function ContactForm({ compact }) {
+  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", country: "", service: "", budget: "", details: "" });
+  const [sent, setSent] = useState(null); // "proposal" | "call"
+  const [errors, setErrors] = useState({});
+  const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
+
+  const submit = (kind) => {
+    const errs = {};
+    if (!form.name.trim()) errs.name = true;
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) errs.email = true;
+    if (!form.service) errs.service = true;
+    setErrors(errs);
+    if (Object.keys(errs).length) return;
+    setSent(kind);
+  };
+
+  if (sent) {
+    return (
+      <div className="card" style={{ padding: 44, textAlign: "center" }}>
+        <span style={{ width: 62, height: 62, borderRadius: "50%", background: "var(--accent-soft)", color: "var(--accent)", display: "grid", placeItems: "center", margin: "0 auto 18px" }}>
+          <CheckCircle2 size={30} />
+        </span>
+        <h3 style={{ fontSize: 22, marginBottom: 8 }}>{sent === "call" ? "Strategy call requested" : "Proposal request received"}</h3>
+        <p style={{ color: "var(--muted)", maxWidth: 420, margin: "0 auto" }}>
+          Thanks, {form.name.split(" ")[0]}. Our team will reach out at {form.email} within one business day
+          {sent === "call" ? " with available time slots." : " with your custom proposal."}
+        </p>
+        <p className="mono" style={{ fontSize: 12, color: "var(--faint)", marginTop: 18 }}>Phase 1 demo — form backend connects in Phase 4</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="card" style={{ padding: compact ? 26 : 34 }}>
+      <div className="form-grid">
+        <div className="field">
+          <label>Name *</label>
+          <input className="input" style={errors.name ? { borderColor: "#E5484D" } : {}} value={form.name} onChange={set("name")} placeholder="Your full name" />
+        </div>
+        <div className="field">
+          <label>Company</label>
+          <input className="input" value={form.company} onChange={set("company")} placeholder="Company name" />
+        </div>
+        <div className="field">
+          <label>Email *</label>
+          <input className="input" type="email" style={errors.email ? { borderColor: "#E5484D" } : {}} value={form.email} onChange={set("email")} placeholder="you@company.com" />
+        </div>
+        <div className="field">
+          <label>Phone</label>
+          <input className="input" value={form.phone} onChange={set("phone")} placeholder="+91 98765 43210" />
+        </div>
+        <div className="field">
+          <label>Country</label>
+          <select className="select" value={form.country} onChange={set("country")}>
+            <option value="">Select country</option>
+            {COUNTRIES.map(c => <option key={c}>{c}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label>Service required *</label>
+          <select className="select" style={errors.service ? { borderColor: "#E5484D" } : {}} value={form.service} onChange={set("service")}>
+            <option value="">Select a service</option>
+            {SERVICE_CATEGORIES.map(cat => (
+              <optgroup key={cat.id} label={cat.label}>
+                {cat.items.map(it => <option key={it.slug}>{it.name}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+        <div className="field" style={{ gridColumn: "1 / -1" }}>
+          <label>Monthly marketing budget</label>
+          <select className="select" value={form.budget} onChange={set("budget")}>
+            <option value="">Select a range</option>
+            {BUDGETS.map(b => <option key={b}>{b}</option>)}
+          </select>
+        </div>
+        <div className="field" style={{ gridColumn: "1 / -1" }}>
+          <label>Project details</label>
+          <textarea className="textarea" rows={4} value={form.details} onChange={set("details")} placeholder="Tell us about your goals, timeline, and current challenges…" />
+        </div>
+      </div>
+      {Object.keys(errors).length > 0 && (
+        <p style={{ color: "#E5484D", fontSize: 13.5, marginTop: 12 }}>Add your name, a valid email, and the service you need — then resend.</p>
+      )}
+      <div style={{ display: "flex", gap: 12, marginTop: 22, flexWrap: "wrap" }}>
+        <button className="btn btn-primary" onClick={() => submit("proposal")}>Get Free Proposal <Send size={15} /></button>
+        <button className="btn btn-ghost" onClick={() => submit("call")}>Book Strategy Call <Phone size={15} /></button>
+      </div>
+    </div>
+  );
+}
+
+export function ContactSection() {
+  return (
+    <section className="section" id="contact-section">
+      <div className="wrap" style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 48, alignItems: "start" }}>
+        <Reveal>
+          <span className="eyebrow">Contact</span>
+          <h2 className="h2">Tell us where you want to grow</h2>
+          <p className="lead">Share a few details and we'll come back within one business day with a custom proposal — including channel recommendations, timelines, and forecasted outcomes.</p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 30 }}>
+            {[
+              { icon: Mail, t: "hello@ashtechtechnologies.com" },
+              { icon: Phone, t: "+91 98765 43210" },
+              { icon: MapPin, t: "Gurugram · Bengaluru · Remote worldwide" },
+            ].map(r => (
+              <div key={r.t} style={{ display: "flex", gap: 12, alignItems: "center", color: "var(--muted)", fontSize: 15 }}>
+                <span style={{ width: 38, height: 38, borderRadius: 11, background: "var(--primary-soft)", color: "var(--primary)", display: "grid", placeItems: "center" }}><r.icon size={17} /></span>
+                {r.t}
+              </div>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal delay={120}><ContactForm /></Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ============================ FOOTER ============================ */
