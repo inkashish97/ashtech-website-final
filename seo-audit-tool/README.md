@@ -31,8 +31,10 @@ slower and sometimes down.
 The main site serves this tool at `/seo-audit-tool/` (see the `seoAuditTool` plugin in
 `vite.config.js`): `npm run dev` serves it live from this folder, and `npm run build` copies
 `index.html` and `js/` into `dist/seo-audit-tool/`. The home page links to it from the
-"Website SEO Audit Tool" section under Trusted clients. On the live site there is no local
-helper, so URL audits use the public proxy fallback.
+"Website SEO Audit Tool" section under Trusted clients. On the live site (Cloudflare Pages),
+the Pages Functions in `functions/api/` (`health.js`, `fetch.js`) do the page fetching
+instead of `server.py`, with the same safety limits (same-origin only, public http/https
+addresses, 5 redirects, 15 s, 5 MB). Public proxies remain the fallback.
 
 ## AI features (optional)
 

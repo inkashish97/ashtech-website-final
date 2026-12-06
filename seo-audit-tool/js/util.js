@@ -65,7 +65,7 @@ window.SEO = window.SEO || {};
 
   /* Fetch a URL through public CORS proxies. kind: html | text | xml. Resolves {ok, text, via} or {ok:false, status, error}. */
   /* ---------- Local fetch helper (server.py) ---------- */
-  S.helper = { available: false, checked: false, allowPrivate: false };
+  S.helper = { available: false, checked: false, allowPrivate: false, hosted: false, label: 'local helper' };
   S.detectHelper = async function () {
     if (!/^https?:$/.test(location.protocol)) { S.helper.checked = true; return false; }
     try {
@@ -73,6 +73,8 @@ window.SEO = window.SEO || {};
       var j = r.ok ? await r.json() : null;
       S.helper.available = !!(j && j.tool === 'ashtech-seo-helper');
       S.helper.allowPrivate = !!(j && j.allowPrivate);
+      S.helper.hosted = !!(j && j.mode === 'hosted');
+      S.helper.label = S.helper.hosted ? 'ASHTECH fetch service' : 'local helper';
     } catch (e) { S.helper.available = false; }
     S.helper.checked = true;
     return S.helper.available;
@@ -91,19 +93,19 @@ window.SEO = window.SEO || {};
         var j = await res.json();
         if (j.ok) {
           var meta = { status: j.status, finalUrl: j.finalUrl, redirects: j.redirects || [], timeMs: j.timeMs, totalMs: j.totalMs, headers: j.headers || {}, encoding: j.encoding, bytes: j.bytes, truncated: j.truncated };
-          if (j.status >= 400) helperResult = { ok: false, status: j.status, error: 'the site responded with HTTP ' + j.status, via: 'local helper', meta: meta };
-          else if (!VALIDATORS[kind](j.text)) helperResult = { ok: false, status: j.status, error: INVALID_MSG[kind], via: 'local helper', meta: meta };
-          else return { ok: true, text: j.text, via: 'local helper', meta: meta };
+          if (j.status >= 400) helperResult = { ok: false, status: j.status, error: 'the site responded with HTTP ' + j.status, via: S.helper.label, meta: meta };
+          else if (!VALIDATORS[kind](j.text)) helperResult = { ok: false, status: j.status, error: INVALID_MSG[kind], via: S.helper.label, meta: meta };
+          else return { ok: true, text: j.text, via: S.helper.label, meta: meta };
           if (!(kind === 'html' && RETRY_VIA_PROXY.indexOf(j.status) !== -1)) return helperResult;
         } else {
-          if (j.blocked) return { ok: false, status: 0, error: j.error, via: 'local helper' };
+          if (j.blocked) return { ok: false, status: 0, error: j.error, via: S.helper.label };
           helperError = j.error;
         }
       } catch (e) { helperError = e.name === 'AbortError' ? 'timed out' : (e.message || 'failed'); }
     }
     var r = await proxyRace(url, kind, timeoutMs);
     if (!r.ok && helperResult) return helperResult;
-    if (!r.ok && helperError) r.error = 'local helper: ' + helperError + '; ' + r.error;
+    if (!r.ok && helperError) r.error = S.helper.label + ': ' + helperError + '; ' + r.error;
     return r;
   };
 

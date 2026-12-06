@@ -213,7 +213,7 @@
       var resp = ext.response;
       var why = 'How the server answers decides how fast and reliably Google can crawl the page. Slow responses delay everything else, redirect chains waste crawl budget and leak link value, and uncompressed HTML is slower on mobile.';
       if (!resp) {
-        checks.push(C({ id: 'response', title: 'Server response', msg: 'Status code, redirects, response time and headers are measured when the local helper is running (python3 server.py). Not scored.', why: why }));
+        checks.push(C({ id: 'response', title: 'Server response', msg: 'Status code, redirects, response time and headers are measured when pages are fetched directly (on the ASHTECH website, or locally with python3 server.py); this audit used a public proxy or pasted HTML. Not scored.', why: why }));
         return;
       }
       var h = resp.headers || {}, pts = 10, notes = [], st = 'pass';
@@ -251,7 +251,7 @@
       checks.push(C({ id: 'indexable', title: 'Indexability', status: st, points: Math.max(0, pts), max: 15,
         msg: notes.length ? notes.join(' ') : 'The page can be indexed: no noindex directive' + (r && r.ok ? ' and robots.txt allows Googlebot.' : '.') ,
         details: H.kv([['meta robots', ctx.robots, 'not set (index, follow)'], ['meta googlebot', ctx.googlebot, 'not set']].concat(resp ? [['X-Robots-Tag header', xrt, 'not sent']] : [])) +
-          (resp ? '' : '<p class="text-xs text-slate-400 mt-2">X-Robots-Tag HTTP headers can only be read when the local helper (server.py) is running.</p>'),
+          (resp ? '' : '<p class="text-xs text-slate-400 mt-2">X-Robots-Tag HTTP headers can only be read when the page is fetched directly, not through a public proxy.</p>'),
         md: ['Meta robots: ' + (ctx.robots || 'not set')],
         why: 'If a page is set to noindex, or blocked in robots.txt, it cannot appear in Google at all, no matter how good it is. Leftover noindex tags from staging sites are one of the most common, costly mistakes.',
         fix: 'Remove "noindex" from the robots meta tag on pages you want found, and make sure robots.txt does not Disallow them. Keep noindex only for thank-you, account or admin pages.' }));

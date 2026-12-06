@@ -450,7 +450,7 @@
     var el = $('#helperStatus');
     if (S.helper.available) {
       el.className = 'mt-3 text-xs rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 px-3 py-2';
-      el.innerHTML = '<strong>Direct fetch is on.</strong> The local helper fetches pages straight from this computer, with status codes, redirects, response time and headers. Public proxies are used only as a fallback.' + (S.helper.allowPrivate ? ' Local/private network sites are allowed.' : '') + ' Speed data comes from Google PageSpeed (can be turned off in Settings).';
+      el.innerHTML = S.helper.hosted ? 'Pages are fetched directly by our server, with status codes, redirects, response time and headers. Speed data comes from Google PageSpeed (can be turned off in Settings).' : '<strong>Direct fetch is on.</strong> The local helper fetches pages straight from this computer, with status codes, redirects, response time and headers. Public proxies are used only as a fallback.' + (S.helper.allowPrivate ? ' Local/private network sites are allowed.' : '') + ' Speed data comes from Google PageSpeed (can be turned off in Settings).';
     } else if (!LOCAL_PAGE) {
       el.className = 'mt-3 text-xs text-slate-500';
       el.innerHTML = 'Pages are fetched through a public proxy, so audits can take a few seconds. Speed data comes from Google PageSpeed (can be turned off in Settings).';
@@ -488,7 +488,7 @@
         $('#htmlInput').value = r.text;
         updateCharCount();
         runAudit(r.text, finalUrl, false, r.meta);
-        showAlert('info', 'Fetched ' + url + (finalUrl !== url ? ' (redirected to ' + finalUrl + ')' : '') + ' via ' + (r.via === 'local helper' ? 'the local helper (direct from this computer)' : r.via + ' (public proxy)') + '. The audited HTML is also in the "Paste Raw HTML" tab.');
+        showAlert('info', 'Fetched ' + url + (finalUrl !== url ? ' (redirected to ' + finalUrl + ')' : '') + ' via ' + (r.via === 'local helper' ? 'the local helper (direct from this computer)' : r.via === 'ASHTECH fetch service' ? 'our server (direct fetch)' : r.via + ' (public proxy)') + '. The audited HTML is also in the "Paste Raw HTML" tab.');
       } catch (err) {
         showAlert('error', 'We could not fetch ' + url + ' (' + err.message + '). The site may block automated requests or the proxies may be down. We switched you to "Paste Raw HTML": open the page, view its source (Ctrl/Cmd+U), copy everything and paste it below.');
         setTab('paste');
