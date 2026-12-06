@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All-in-One SEO Audit Tool | ASHTECH</title>
+<meta name="description" content="Free all-in-one SEO audit: on-page, technical, content, keywords, backlinks, AI visibility, social tags, accessibility and local SEO, with private AI recommendations from a local model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Ccircle cx='11' cy='11' r='5' fill='none' stroke='white' stroke-width='2.2'/%3E%3Cpath d='M15 15l4 4' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html, body { overflow-x: clip; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .gauge-ring { transition: stroke-dashoffset 1s ease-out, stroke .3s; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] > summary .chev { transform: rotate(180deg); }
+  .chev { transition: transform .2s; }
+  .serp-title { font-family: Arial, sans-serif; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+  .spinner-dark { border-color: #c7d2fe; border-top-color: #4f46e5; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .brand-grad { background: linear-gradient(120deg, #4C4DDC 0%, #7A5AF8 52%, #0FB5A6 100%); }
+  .grad-text { background: linear-gradient(120deg, #4C4DDC 0%, #7A5AF8 52%, #0FB5A6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-bg { position: absolute; inset: 0; background:
+      radial-gradient(700px 380px at 12% 0%, rgba(76,77,220,.14), transparent 70%),
+      radial-gradient(600px 360px at 90% 10%, rgba(15,181,166,.14), transparent 70%),
+      radial-gradient(500px 300px at 50% 100%, rgba(122,90,248,.10), transparent 70%); }
+  .hero-bg::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(15,23,42,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.04) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); }
+  .eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #4C4DDC; }
+  .feat { display: flex; gap: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; transition: transform .2s, box-shadow .2s; }
+  .feat:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(18,20,43,.08); }
+  .feat h3 { font-weight: 700; color: #0f172a; font-size: 15.5px; }
+  .feat p { font-size: 13.5px; color: #64748b; margin-top: 2px; }
+  .feat-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+  .feat-ic svg { width: 21px; height: 21px; }
+  .tick { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #4C4DDC; background: #ECECFC; }
+  .mock-bar { display: grid; grid-template-columns: 84px 1fr 26px; align-items: center; gap: 10px; color: #475569; }
+  .mock-bar > div { height: 8px; border-radius: 99px; background: #f1f5f9; overflow: hidden; }
+  .mock-bar i { display: block; height: 100%; border-radius: 99px; }
+  .mock-bar b { text-align: right; color: #0f172a; }
+  .step { position: relative; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; }
+  .step-n { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: #0FA396; letter-spacing: .08em; }
+  .step h3 { margin-top: 8px; font-size: 18px; font-weight: 700; color: #0f172a; }
+  .step p { margin-top: 6px; font-size: 14px; color: #64748b; }
+  .btn-grad { display: inline-flex; align-items: center; gap: 8px; border-radius: 12px; padding: 12px 22px; font-weight: 600; font-size: 14px; color: #fff; background: linear-gradient(120deg, #4C4DDC 0%, #7A5AF8 52%, #0FB5A6 100%); box-shadow: 0 10px 24px rgba(76,77,220,.3); transition: transform .2s; }
+  .btn-grad:hover { transform: translateY(-2px); }
+  .faq { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0 18px; }
+  .faq summary { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; font-weight: 600; color: #0f172a; }
+  .faq summary .chev { font-size: 20px; line-height: 1; color: #4C4DDC; }
+  .faq[open] summary .chev { transform: rotate(45deg); }
+  .faq p { padding-bottom: 16px; font-size: 14px; color: #475569; }
+  #results:not(.hidden) { padding-top: 8px; padding-bottom: 8px; }
+  @media (prefers-reduced-motion: reduce) { .feat, .btn-grad { transition: none; } }
+  @media print {
+    body > *:not(#printView) { display: none !important; }
+    #printView { position: static !important; background: #fff !important; padding: 0 !important; overflow: visible !important; display: block !important; }
+    #printView .print-card { box-shadow: none !important; border: 0 !important; max-width: 100% !important; margin: 0 !important; }
+    .no-print { display: none !important; }
+    .pv-section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<header class="bg-white/85 backdrop-blur border-b border-slate-200/80 sticky top-0 z-30">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2 min-w-0">
+      <div class="w-9 h-9 rounded-xl brand-grad text-white grid place-items-center shrink-0 shadow-md shadow-indigo-500/20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </div>
+      <div class="min-w-0">
+        <div class="font-semibold text-slate-900 leading-tight truncate">SEO Audit Tool</div>
+        <div class="text-xs text-slate-500 leading-tight">by ASHTECH Technologies</div>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="Page sections">
+      <a href="#features" class="hover:text-indigo-600">What we check</a>
+      <a href="#how" class="hover:text-indigo-600">How it works</a>
+      <a href="#faq" class="hover:text-indigo-600">FAQ</a>
+    </nav>
+    <div class="flex items-center gap-2 min-w-0">
+      <span id="aiChip" class="hidden sm:inline-flex"></span>
+      <a id="backToSite" href="/" class="hidden lg:inline-flex items-center gap-1 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-600 px-2 py-2">ASHTECH site <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <button id="settingsBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium px-3 py-2" aria-label="Settings">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.3 4.3a1.7 1.7 0 013.4 0 1.7 1.7 0 002.6 1.1 1.7 1.7 0 012.4 2.4 1.7 1.7 0 001 2.5 1.7 1.7 0 010 3.4 1.7 1.7 0 00-1 2.6 1.7 1.7 0 01-2.4 2.4 1.7 1.7 0 00-2.6 1 1.7 1.7 0 01-3.4 0 1.7 1.7 0 00-2.5-1 1.7 1.7 0 01-2.4-2.4 1.7 1.7 0 00-1.1-2.6 1.7 1.7 0 010-3.4 1.7 1.7 0 001.1-2.5 1.7 1.7 0 012.4-2.4 1.7 1.7 0 002.5-1.1z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="hidden sm:inline">Settings</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero with the audit engine -->
+<section id="top" class="hero relative overflow-hidden">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-10 sm:pb-14">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3 py-1 text-xs font-semibold text-indigo-700 shadow-sm">
+        <span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75"></span><span class="relative w-2 h-2 rounded-full bg-emerald-500"></span></span>
+        Free · No sign-up · Results in seconds
+      </span>
+      <h1 class="mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+        The all-in-one <span class="grad-text">AI-powered SEO audit</span> for any website
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600">
+        Check on-page SEO, technical health, content, keywords, backlinks, social tags and your
+        <strong class="text-slate-800">AI visibility</strong> in ChatGPT, Perplexity and Google AI Overviews. Get a score, a prioritised fix list and ready-to-paste improvements.
+      </p>
+    </div>
+
+    <!-- Input card -->
+    <div id="auditCard" class="mt-8 sm:mt-10 max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xl shadow-indigo-900/5 scroll-mt-24">
+      <div class="px-4 sm:px-6 border-b border-slate-200 flex gap-1" role="tablist">
+        <button role="tab" data-tab="url" class="tab-btn px-3 sm:px-4 py-3 text-sm font-medium border-b-2 -mb-px">Audit via URL</button>
+        <button role="tab" data-tab="paste" class="tab-btn px-3 sm:px-4 py-3 text-sm font-medium border-b-2 -mb-px">Paste Raw HTML</button>
+      </div>
+      <div id="alertBox" class="hidden" role="alert"></div>
+      <div id="panelUrl" class="p-4 sm:p-6 pb-0 sm:pb-0">
+        <form id="urlForm" class="flex flex-col sm:flex-row gap-3" novalidate>
+          <label for="urlInput" class="sr-only">Page URL</label>
+          <input id="urlInput" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com/page" class="flex-1 min-w-0 rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+          <button id="urlBtn" type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 text-sm disabled:opacity-60 disabled:cursor-not-allowed"><span>Run Audit</span></button>
+        </form>
+        <p id="helperStatus" class="mt-3 text-xs text-slate-500">Checking for the local fetch helper…</p>
+      </div>
+
+      <div id="panelPaste" class="hidden p-4 sm:p-6 pb-0 sm:pb-0">
+        <label for="htmlInput" class="sr-only">Raw HTML</label>
+        <textarea id="htmlInput" rows="10" spellcheck="false" placeholder="Paste the full HTML source of the page here, starting with <!DOCTYPE html>…" class="w-full rounded-lg border border-slate-300 px-4 py-3 text-xs sm:text-sm font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+        <div class="mt-3 flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="flex flex-wrap gap-2 sm:mr-auto">
+            <button id="sampleBtn" type="button" class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium px-4 py-2.5 text-sm">Load Sample HTML</button>
+            <button id="clearBtn" type="button" class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium px-4 py-2.5 text-sm">Clear</button>
+          </div>
+          <span id="charCount" class="text-xs text-slate-500">0 characters</span>
+          <button id="pasteBtn" type="button" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 text-sm">Run Audit</button>
+        </div>
+        <p class="text-xs text-slate-500 mt-3">Pasted HTML is analysed entirely in your browser. robots.txt, sitemap and PageSpeed checks need the URL tab.</p>
+      </div>
+      <div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-2">
+        <label for="focusInput" class="text-sm font-medium text-slate-700 shrink-0">Target keyword <span class="font-normal text-slate-400">(optional)</span></label>
+        <input id="focusInput" type="text" placeholder="e.g. emergency plumber leeds (auto-detected if empty)" class="flex-1 min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-600">
+      <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>9 audit areas</span>
+      <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>75+ checks</span>
+      <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>AI visibility score</span>
+      <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Export to PDF / Markdown</span>
+    </div>
+  </div>
+</section>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6" id="resultsWrap">
+
+  <!-- Results -->
+  <section id="results" class="hidden space-y-6 scroll-mt-20" aria-live="polite">
+    <div class="flex flex-col md:flex-row md:items-center gap-3">
+      <div class="min-w-0 flex-1">
+        <h2 class="text-lg font-bold text-slate-900">Audit results</h2>
+        <p id="auditMeta" class="text-sm text-slate-500 break-all"></p>
+        <p id="extStatus" class="hidden mt-1 text-xs text-indigo-700 items-center gap-2"></p>
+      </div>
+      <div class="flex gap-2 md:shrink-0">
+        <button id="rerunBtn" type="button" class="flex-1 sm:flex-none rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium px-4 py-2.5 text-sm">Re-analyse keyword</button>
+        <button id="exportBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-2.5 text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>Export Report
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col items-center justify-center">
+        <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Overall SEO score</div>
+        <div class="relative w-44 h-44">
+          <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90">
+            <circle cx="80" cy="80" r="70" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+            <circle id="gaugeRing" class="gauge-ring" cx="80" cy="80" r="70" fill="none" stroke="#10b981" stroke-width="12" stroke-linecap="round" stroke-dasharray="439.82" stroke-dashoffset="439.82"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="scoreNum" class="text-5xl font-extrabold text-slate-900">0</span>
+            <span class="text-xs text-slate-500 font-medium">out of 100</span>
+          </div>
+        </div>
+        <div id="scoreLabel" class="mt-3 text-sm font-semibold px-3 py-1 rounded-full"></div>
+        <p id="scoreBlurb" class="mt-2 text-xs text-slate-500 text-center max-w-xs"></p>
+      </div>
+      <div class="lg:col-span-2 space-y-4 min-w-0">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4"><div class="flex items-center gap-2 text-xs font-medium text-slate-500"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Passed</div><div id="sumPass" class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-1">0</div></div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4"><div class="flex items-center gap-2 text-xs font-medium text-slate-500"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Warnings</div><div id="sumWarn" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">0</div></div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4"><div class="flex items-center gap-2 text-xs font-medium text-slate-500"><span class="w-2 h-2 rounded-full bg-red-500"></span>Critical</div><div id="sumCrit" class="text-2xl sm:text-3xl font-bold text-red-600 mt-1">0</div></div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4"><div class="flex items-center gap-2 text-xs font-medium text-slate-500"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>Word Count</div><div id="sumWords" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</div></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <div class="text-sm font-semibold text-slate-900 mb-3">Scores by area</div>
+          <div id="moduleTiles" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 min-w-0">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-semibold text-slate-900">Google search preview</h3>
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-medium">
+            <button type="button" data-serp="desktop" class="serp-btn rounded-md px-2.5 py-1">Desktop</button>
+            <button type="button" data-serp="mobile" class="serp-btn rounded-md px-2.5 py-1">Mobile</button>
+          </div>
+        </div>
+        <div id="serpPreview" class="min-w-0"></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 min-w-0">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-sm font-semibold text-slate-900">Action plan <span class="font-normal text-slate-400">(highest impact first)</span></h3>
+          <span id="actionCount" class="text-xs text-slate-400 shrink-0"></span>
+        </div>
+        <ol id="actionPlan" class="-mx-2"></ol>
+        <button id="actionMore" type="button" class="hidden mt-2 text-xs font-medium text-indigo-600 hover:text-indigo-800"></button>
+        <p class="text-[11px] text-slate-400 mt-2">"+N" is roughly how many overall points fixing that item could add.</p>
+      </div>
+    </div>
+
+    <div id="modulesCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm scroll-mt-20 min-w-0">
+      <div class="px-4 sm:px-6 pt-4 flex items-center justify-between gap-2">
+        <h3 class="text-sm font-semibold text-slate-900">Detailed analysis</h3>
+        <div class="flex gap-2 shrink-0">
+          <button id="expandAll" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-800">Expand all</button>
+          <span class="text-slate-300">|</span>
+          <button id="collapseAll" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-800">Collapse all</button>
+        </div>
+      </div>
+      <div id="moduleNav" role="tablist" class="no-scrollbar flex gap-2 overflow-x-auto px-4 sm:px-6 py-3 border-b border-slate-100"></div>
+      <div id="modulePanel" class="p-4 sm:p-6 min-w-0"></div>
+    </div>
+
+    <div id="aiSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 scroll-mt-20 min-w-0">
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-500 text-white grid place-items-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+        </div>
+        <div><h3 class="text-base font-bold text-slate-900 leading-tight">AI SEO Assistant</h3><p class="text-xs text-slate-500">Private recommendations from an AI model running on your computer (Ollama).</p></div>
+      </div>
+      <div id="aiStatus" class="mb-4"></div>
+      <div id="aiTasks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+      <form id="aiAskForm" class="mt-3 flex flex-col sm:flex-row gap-2">
+        <label for="aiAskInput" class="sr-only">Ask the AI about this page</label>
+        <input id="aiAskInput" type="text" placeholder="Ask anything about this page, e.g. How do I beat my competitors for this keyword?" class="flex-1 min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-50">
+        <button id="aiAskBtn" type="submit" class="rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-semibold px-5 py-2.5 text-sm disabled:opacity-50 disabled:cursor-not-allowed">Ask AI</button>
+      </form>
+      <div id="aiOutputs" class="mt-4 space-y-3"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Landing sections -->
+<section id="features" class="scroll-mt-20 py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="eyebrow">What we check</span>
+      <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">9 audit areas. <span class="grad-text">One clear score.</span></h2>
+      <p class="mt-3 text-slate-600">Each area is scored out of 100 and weighted into your overall SEO score, so you always know what to fix first.</p>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="feat"><span class="feat-ic bg-indigo-50 text-indigo-600"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><div><h3>On-page SEO</h3><p>Title, meta description, headings, image alt text, URL and canonical tags.</p></div></div>
+      <div class="feat"><span class="feat-ic bg-sky-50 text-sky-600"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.4-6.4l-2.1 2.1M7.7 16.3l-2.1 2.1m12.8 0l-2.1-2.1M7.7 7.7L5.6 5.6"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>Technical SEO</h3><p>Indexability, robots.txt, XML sitemap, HTTPS, redirects, speed and Core Web Vitals.</p></div></div>
+      <div class="feat"><span class="feat-ic bg-emerald-50 text-emerald-600"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 4h7l5 5v11a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1z"/><path d="M14 4v5h5M9 13h6M9 17h4"/></svg></span><div><h3>Content optimisation</h3><p>Depth, readability, structure, freshness and E-E-A-T trust signals.</p></div></div>
+      <div class="feat"><span class="feat-ic bg-amber-50 text-amber-600"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></span><div><h3>Keywords</h3><p>Focus keyword placement, density and the phrases your page really ranks for.</p></div></div>
+      <div class="feat"><span class="feat-ic bg-rose-50 text-rose-600"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span><div><h3>Links &amp; backlinks</h3><p>Internal links, anchor text, outbound citations and optional real backlink data.</p></div></div>
+      <div class="feat ring-2 ring-violet-200"><span class="feat-ic bg-violet-50 text-violet-600"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9.5l-4.2 1.9L12 16l-1.8-4.6L6 9.5l4.2-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><div><h3>AI visibility <span class="ml-1 text-[10px] font-bold uppercase tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5 align-middle">New</span></h3><p>How ready you are to be cited by ChatGPT, Claude, Perplexity, Gemini and AI Overviews.</p></div></div>
+      <div class="feat"><span class="feat-ic bg-blue-50 text-blue-600"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><div><h3>Social media tags</h3><p>Open Graph and X cards, with live previews of how your shares will look.</p></div></div>
+      <div class="feat"><span class="feat-ic bg-teal-50 text-teal-600"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8h14M12 8v6m0 0l-3 6m3-6l3 6"/></svg></span><div><h3>Accessibility</h3><p>Alt text, form labels, link names and landmarks that help users and rankings.</p></div></div>
+      <div class="feat"><span class="feat-ic bg-orange-50 text-orange-600"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h3>Local SEO</h3><p>NAP details, click-to-call, LocalBusiness schema and Map Pack signals.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 sm:py-20 bg-white border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <div>
+      <span class="eyebrow">More than a checklist</span>
+      <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Know exactly <span class="grad-text">what to fix next</span></h2>
+      <p class="mt-3 text-slate-600">Every issue comes with why it matters and how to fix it, ranked by the points you would gain.</p>
+      <ul class="mt-6 space-y-4">
+        <li class="flex gap-3"><span class="tick">1</span><div><div class="font-semibold text-slate-900">Prioritised action plan</div><p class="text-sm text-slate-600">Critical issues first, then the fixes with the biggest score gain.</p></div></li>
+        <li class="flex gap-3"><span class="tick">2</span><div><div class="font-semibold text-slate-900">AI SEO assistant</div><p class="text-sm text-slate-600">New titles and meta descriptions, FAQs, JSON-LD schema, keyword ideas and a GEO plan, ready to paste.</p></div></li>
+        <li class="flex gap-3"><span class="tick">3</span><div><div class="font-semibold text-slate-900">Google preview and speed data</div><p class="text-sm text-slate-600">See your search snippet on desktop and mobile, plus PageSpeed and Core Web Vitals.</p></div></li>
+        <li class="flex gap-3"><span class="tick">4</span><div><div class="font-semibold text-slate-900">Shareable report</div><p class="text-sm text-slate-600">Export to PDF or Markdown for your team, client or developer.</p></div></li>
+      </ul>
+    </div>
+    <!-- Report mock-up (decorative) -->
+    <div class="relative" aria-hidden="true">
+      <div class="absolute -inset-6 brand-grad opacity-10 blur-3xl rounded-[40px]"></div>
+      <div class="relative bg-white rounded-2xl border border-slate-200 shadow-2xl shadow-indigo-900/10 p-5 sm:p-6">
+        <div class="flex items-center gap-5">
+          <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0"><circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#mockg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="72" transform="rotate(-90 60 60)"/><defs><linearGradient id="mockg" x1="0" x2="1"><stop offset="0" stop-color="#4C4DDC"/><stop offset="1" stop-color="#0FB5A6"/></linearGradient></defs><text x="60" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="#0f172a">77</text><text x="60" y="78" text-anchor="middle" font-size="11" fill="#64748b">/ 100</text></svg>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Overall SEO score</div>
+            <div class="text-lg font-bold text-slate-900">Good, with quick wins</div>
+            <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold"><span class="rounded-full bg-emerald-50 text-emerald-700 px-2 py-0.5">41 passed</span><span class="rounded-full bg-amber-50 text-amber-700 px-2 py-0.5">12 warnings</span><span class="rounded-full bg-red-50 text-red-700 px-2 py-0.5">3 critical</span></div>
+          </div>
+        </div>
+        <div class="mt-5 space-y-2.5 text-xs">
+          <div class="mock-bar"><span>On-page</span><div><i style="width:86%" class="bg-emerald-500"></i></div><b>86</b></div>
+          <div class="mock-bar"><span>Technical</span><div><i style="width:74%" class="bg-amber-400"></i></div><b>74</b></div>
+          <div class="mock-bar"><span>Content</span><div><i style="width:81%" class="bg-emerald-500"></i></div><b>81</b></div>
+          <div class="mock-bar"><span>AI visibility</span><div><i style="width:58%" class="bg-amber-400"></i></div><b>58</b></div>
+          <div class="mock-bar"><span>Social tags</span><div><i style="width:92%" class="bg-emerald-500"></i></div><b>92</b></div>
+        </div>
+        <div class="mt-5 rounded-xl border border-red-100 bg-red-50/60 p-3 text-xs">
+          <div class="font-semibold text-red-800">Critical · AI crawler access</div>
+          <div class="text-red-700/90 mt-0.5">robots.txt blocks GPTBot and PerplexityBot. Allow them to be cited in AI answers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="scroll-mt-20 py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="eyebrow">How it works</span>
+      <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">From URL to action plan in <span class="grad-text">three steps</span></h2>
+    </div>
+    <div class="mt-10 grid md:grid-cols-3 gap-4">
+      <div class="step"><span class="step-n">01</span><h3>Enter a URL</h3><p>Type any page address, or paste its HTML. Add the keyword you want to rank for, or let the tool detect it.</p></div>
+      <div class="step"><span class="step-n">02</span><h3>Get your score</h3><p>75+ checks run across 9 areas, including robots.txt, sitemap, PageSpeed and AI crawler access.</p></div>
+      <div class="step"><span class="step-n">03</span><h3>Fix and grow</h3><p>Work through the action plan, use the AI assistant for ready-made fixes, and re-run to see your score climb.</p></div>
+    </div>
+    <div class="mt-8 text-center"><a href="#auditCard" class="start-audit btn-grad">Start your free audit <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<section id="faq" class="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-slate-200">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="text-center">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Frequently asked questions</h2>
+    </div>
+    <div class="mt-8 space-y-3">
+      <details class="faq"><summary>Is the SEO audit tool really free?<span class="chev">+</span></summary><p>Yes. You can audit as many pages as you like, with no sign-up. Real backlink numbers are optional and use your own DataForSEO account.</p></details>
+      <details class="faq"><summary>What is an AI visibility score?<span class="chev">+</span></summary><p>It measures how easily AI assistants such as ChatGPT, Perplexity, Gemini and Google AI Overviews can read, trust and cite your page: crawler access, llms.txt, structured data, answer-first content, facts and entity signals.</p></details>
+      <details class="faq"><summary>How is the overall score calculated?<span class="chev">+</span></summary><p>Each area is scored out of 100, then weighted: on-page 20%, technical 20%, content 15%, AI visibility 15%, keywords 10%, links 10%, social 5%, accessibility 5% and local SEO 5% (only when the page is for a local business).</p></details>
+      <details class="faq"><summary>Is my data private?<span class="chev">+</span></summary><p>The analysis runs in your browser. Pasted HTML never leaves your device, and the AI assistant can run on a free local model (Ollama) on your own computer.</p></details>
+      <details class="faq"><summary>Why did a URL audit fail?<span class="chev">+</span></summary><p>Some sites block automated requests. Open the page in your browser, choose View Source, copy everything and use the "Paste Raw HTML" tab instead.</p></details>
+      <details class="faq"><summary>Can ASHTECH fix the issues for me?<span class="chev">+</span></summary><p>Yes. Our SEO team can turn your report into a plan and implement it, from technical fixes to content and AI visibility.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="relative overflow-hidden rounded-3xl brand-grad px-6 py-12 sm:px-12 text-center text-white">
+      <div class="absolute inset-0 opacity-30" style="background: radial-gradient(500px 260px at 85% 0%, rgba(255,255,255,.35), transparent 65%);" aria-hidden="true"></div>
+      <h2 class="relative text-2xl sm:text-4xl font-extrabold tracking-tight">Want experts to fix it for you?</h2>
+      <p class="relative mt-3 text-white/85 max-w-xl mx-auto">ASHTECH Technologies turns audits into rankings, leads and AI citations with SEO, content and web development.</p>
+      <div class="relative mt-7 flex flex-wrap justify-center gap-3">
+        <a href="/#contact" class="inline-flex items-center gap-2 rounded-xl bg-white text-indigo-700 font-semibold px-6 py-3 text-sm hover:bg-indigo-50">Get a free proposal</a>
+        <a href="#auditCard" class="start-audit inline-flex items-center gap-2 rounded-xl border border-white/50 text-white font-semibold px-6 py-3 text-sm hover:bg-white/10">Run another audit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-slate-200 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row gap-3 md:items-center justify-between text-xs text-slate-500">
+    <div>© <span id="year">2026</span> ASHTECH Technologies · SEO Audit Tool</div>
+    <p class="md:max-w-2xl md:text-right">Pasted HTML never leaves your browser. AI runs locally through Ollama. URL audits fetch pages directly through the local helper (or a public proxy when it is not running) and, if enabled, use Google PageSpeed Insights.</p>
+  </div>
+</footer>
+
+
+<!-- Settings -->
+<div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 overflow-y-auto p-2 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="bg-white rounded-2xl shadow-xl max-w-xl mx-auto">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+      <h2 id="settingsTitle" class="text-base font-bold text-slate-900">Settings</h2>
+      <button id="closeSettings" type="button" class="text-slate-400 hover:text-slate-700" aria-label="Close settings"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="px-5 py-4 space-y-6 text-sm">
+      <p id="settingsNote" class="hidden rounded-lg border border-blue-200 bg-blue-50 text-blue-800 px-3 py-2"></p>
+      <section>
+        <h3 class="font-semibold text-slate-900">AI engine: local Ollama</h3>
+        <p class="text-xs text-slate-500 mt-0.5 mb-3">AI features run on this computer. Nothing is sent to a cloud AI service.</p>
+        <label for="setOllamaUrl" class="block text-xs font-medium text-slate-600 mb-1">Ollama address</label>
+        <input id="setOllamaUrl" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+        <label for="setModel" class="block text-xs font-medium text-slate-600 mt-3 mb-1">Model</label>
+        <div class="flex gap-2"><select id="setModel" class="flex-1 min-w-0 rounded-lg border border-slate-300 px-3 py-2 bg-white"></select><button id="refreshModels" type="button" class="rounded-lg border border-slate-300 hover:bg-slate-50 px-3 py-2 font-medium shrink-0">Test &amp; refresh</button></div>
+        <p id="ollamaMsg" class="text-xs text-slate-500 mt-2"></p>
+      </section>
+      <section>
+        <h3 class="font-semibold text-slate-900">Google PageSpeed Insights</h3>
+        <p class="text-xs text-slate-500 mt-0.5 mb-3">Speed, Core Web Vitals and Lighthouse scores for URL audits. Sends the audited URL to Google.</p>
+        <label class="flex items-center gap-2"><input id="setPsiEnabled" type="checkbox" class="rounded border-slate-300"> Run PageSpeed on URL audits</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <div><label for="setPsiStrategy" class="block text-xs font-medium text-slate-600 mb-1">Device</label><select id="setPsiStrategy" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white"><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div>
+          <div><label for="setPsiKey" class="block text-xs font-medium text-slate-600 mb-1">API key (optional)</label><input id="setPsiKey" type="password" autocomplete="off" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="Avoids Google's rate limit"></div>
+        </div>
+      </section>
+      <section>
+        <h3 class="font-semibold text-slate-900">Backlink data: DataForSEO (optional)</h3>
+        <p class="text-xs text-slate-500 mt-0.5 mb-3">Your DataForSEO API login (from app.dataforseo.com → API Access). Used only when you press "Fetch backlink data"; each fetch costs DataForSEO credits.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label for="setDfsLogin" class="block text-xs font-medium text-slate-600 mb-1">API login</label><input id="setDfsLogin" type="text" autocomplete="off" class="w-full rounded-lg border border-slate-300 px-3 py-2"></div>
+          <div><label for="setDfsPassword" class="block text-xs font-medium text-slate-600 mb-1">API password</label><input id="setDfsPassword" type="password" autocomplete="off" class="w-full rounded-lg border border-slate-300 px-3 py-2"></div>
+        </div>
+        <label class="flex items-center gap-2 mt-3"><input id="setDfsRemember" type="checkbox" class="rounded border-slate-300"> Remember on this computer (stored in this browser only)</label>
+      </section>
+    </div>
+    <div class="px-5 py-4 border-t border-slate-200 flex justify-end gap-2">
+      <button type="button" onclick="document.getElementById('closeSettings').click()" class="rounded-lg border border-slate-300 hover:bg-slate-50 px-4 py-2 text-sm font-medium">Cancel</button>
+      <button id="saveSettings" type="button" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-sm font-semibold">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print-friendly report -->
+<div id="printView" class="hidden fixed inset-0 z-50 bg-slate-900/60 overflow-y-auto p-2 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <div class="print-card bg-white rounded-2xl shadow-xl max-w-3xl mx-auto">
+    <div class="no-print sticky top-0 bg-white border-b border-slate-200 rounded-t-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2">
+      <span class="text-sm font-semibold text-slate-900 mr-auto">Print-friendly report</span>
+      <button id="pvCopy" type="button" class="rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium px-3 py-2">Copy Markdown</button>
+      <button id="pvDownload" type="button" class="rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium px-3 py-2">Download .md</button>
+      <button id="pvPrint" type="button" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-3 py-2">Print / PDF</button>
+      <button id="pvClose" type="button" class="rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium px-3 py-2">Close</button>
+    </div>
+    <div id="pvBody" class="px-4 sm:px-8 py-6 text-sm text-slate-800"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-sm rounded-lg px-4 py-2.5 shadow-lg max-w-[90vw] text-center"></div>
+
+<script src="js/util.js?v=10"></script>
+<script src="js/parse.js?v=10"></script>
+<script src="js/modules.js?v=10"></script>
+<script src="js/external.js?v=10"></script>
+<script src="js/ai.js?v=10"></script>
+<script src="js/builtin.js?v=10"></script>
+<script src="js/sample.js?v=10"></script>
+<script src="js/ui.js?v=10"></script>
+</body>
+</html>

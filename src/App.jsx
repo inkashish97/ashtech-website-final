@@ -16,7 +16,11 @@ import { ContactPage } from "./pages/Contact.jsx";
 
 export default function App() {
   const [theme, setTheme] = useState("light");
-  const [route, setRoute] = useState({ page: "home", param: null });
+  const [route, setRoute] = useState(() => {
+    // Lets other pages (e.g. the SEO Audit Tool) link to /#contact, /#services, ...
+    const h = window.location.hash.slice(1);
+    return ["services", "about", "portfolio", "case-studies", "industries", "blog", "faq", "contact"].includes(h) ? { page: h, param: null } : { page: "home", param: null };
+  });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => { const t = setTimeout(() => setLoading(false), 1400); return () => clearTimeout(t); }, []);

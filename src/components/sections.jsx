@@ -133,6 +133,59 @@ export function LogoMarquee() {
   );
 }
 
+export function SeoToolSection() {
+  const areas = ["On-page SEO", "Technical SEO", "Content", "Keywords", "Backlinks", "AI visibility", "Social tags", "Accessibility", "Local SEO"];
+  const bars = [["On-page", 86], ["Technical", 74], ["AI visibility", 58], ["Content", 81]];
+  return (
+    <section className="section-tight seo-tool-band">
+      <div className="wrap">
+        <Reveal>
+          <div className="seo-tool">
+            <div className="seo-tool-copy">
+              <span className="eyebrow">Free tool</span>
+              <h2 className="h2" style={{ marginTop: 6 }}>Website <span className="grad-text">SEO Audit Tool</span></h2>
+              <p className="lead">
+                Get an instant SEO score for any page. Our AI-powered audit checks on-page SEO, technical health,
+                content, keywords, backlinks, social tags and how visible you are in ChatGPT, Perplexity and Google AI Overviews,
+                then tells you exactly what to fix first.
+              </p>
+              <div className="seo-tool-tags">
+                {areas.map(a => <span key={a}><CheckCircle2 size={14} /> {a}</span>)}
+              </div>
+              <div style={{ display: "flex", gap: 14, marginTop: 28, flexWrap: "wrap" }}>
+                <a className="btn btn-primary" href="/seo-audit-tool/">Try the SEO Audit Tool <ArrowRight size={17} /></a>
+                <span className="seo-tool-note">Free · No sign-up · Results in seconds</span>
+              </div>
+            </div>
+            <a className="seo-tool-card" href="/seo-audit-tool/" aria-label="Open the Website SEO Audit Tool">
+              <div className="seo-tool-url"><Search size={14} /><span>yourwebsite.com</span><b>Run Audit</b></div>
+              <div className="seo-tool-score">
+                <svg viewBox="0 0 120 120" width="104" height="104" aria-hidden>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface-2)" strokeWidth="11" />
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="url(#seoToolGrad)" strokeWidth="11" strokeLinecap="round" strokeDasharray="314" strokeDashoffset="72" transform="rotate(-90 60 60)" />
+                  <defs><linearGradient id="seoToolGrad" x1="0" x2="1"><stop offset="0" stopColor="#4C4DDC" /><stop offset="1" stopColor="#0FB5A6" /></linearGradient></defs>
+                  <text x="60" y="66" textAnchor="middle" fontSize="30" fontWeight="800" fill="var(--ink)" fontFamily="Sora">77</text>
+                </svg>
+                <div>
+                  <div className="mono" style={{ fontSize: 11, color: "var(--faint)", letterSpacing: ".08em" }}>SEO SCORE</div>
+                  <div style={{ fontFamily: "Sora", fontWeight: 700, fontSize: 17 }}>Good, with quick wins</div>
+                  <div className="seo-tool-pills"><span className="ok">41 passed</span><span className="warn">12 warnings</span><span className="bad">3 critical</span></div>
+                </div>
+              </div>
+              <div className="seo-tool-bars">
+                {bars.map(([n, v]) => (
+                  <div key={n}><span>{n}</span><i><em style={{ width: v + "%", background: v >= 80 ? "var(--accent)" : "var(--amber)" }} /></i><b>{v}</b></div>
+                ))}
+              </div>
+              <div className="seo-tool-ai"><Bot size={15} /> AI assistant: new titles, FAQs and schema, ready to paste</div>
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export function ServicesSection({ nav }) {
   const featured = FEATURED_SERVICES.map(f => ({ ...ALL_SERVICES.find(x => x.slug === f.slug), ...f }));
   return (

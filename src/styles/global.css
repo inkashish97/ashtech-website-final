@@ -535,3 +535,34 @@ html, body { overflow-x: hidden; }
   .client-logo { height: 26px; max-width: 116px; }
   .svc-art-chip { display: none; }
 }
+
+/* ============================ SEO AUDIT TOOL PROMO ============================ */
+.seo-tool { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 48px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.seo-tool::before { content: ""; position: absolute; inset: 0; background: radial-gradient(520px 300px at 100% 0%, rgba(15,181,166,.10), transparent 70%), radial-gradient(520px 300px at 0% 100%, rgba(76,77,220,.08), transparent 70%); pointer-events: none; }
+.seo-tool > * { position: relative; }
+.seo-tool-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.seo-tool-tags span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; }
+.seo-tool-tags svg { color: var(--accent); }
+.seo-tool-note { align-self: center; font-size: 13.5px; color: var(--muted); }
+.seo-tool-card { display: block; background: var(--bg); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-lg); transition: transform .3s ease; color: var(--ink); }
+.seo-tool-card:hover { transform: translateY(-6px) rotate(-.4deg); }
+.seo-tool-url { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 8px 8px 14px; font-size: 14px; color: var(--muted); }
+.seo-tool-url span { flex: 1; min-width: 0; }
+.seo-tool-url b { background: var(--grad); color: #fff; font-size: 12.5px; border-radius: 9px; padding: 7px 12px; }
+.seo-tool-score { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+.seo-tool-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 700; }
+.seo-tool-pills span { border-radius: 999px; padding: 3px 9px; }
+.seo-tool-pills .ok { background: var(--accent-soft); color: var(--accent); }
+.seo-tool-pills .warn { background: rgba(245,165,36,.15); color: #B7791F; }
+.seo-tool-pills .bad { background: rgba(229,62,62,.12); color: #D64545; }
+[data-theme="dark"] .seo-tool-pills .warn { color: var(--amber); }
+[data-theme="dark"] .seo-tool-pills .bad { color: #FF8A8A; }
+.seo-tool-bars { display: grid; gap: 10px; margin-top: 18px; font-size: 13px; }
+.seo-tool-bars > div { display: grid; grid-template-columns: 92px 1fr 28px; align-items: center; gap: 10px; color: var(--muted); }
+.seo-tool-bars i { display: block; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.seo-tool-bars em { display: block; height: 100%; border-radius: 99px; }
+.seo-tool-bars b { text-align: right; color: var(--ink); }
+.seo-tool-ai { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 12px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); font-size: 13px; font-weight: 600; }
+@media (max-width: 960px) { .seo-tool { grid-template-columns: 1fr; padding: 32px 24px; gap: 32px; } }
+@media (max-width: 480px) { .seo-tool { padding: 26px 18px; border-radius: 22px; } .seo-tool-card { padding: 16px; } .seo-tool-score svg { width: 84px; height: 84px; } }
+@media (prefers-reduced-motion: reduce) { .seo-tool-card { transition: none; } }
