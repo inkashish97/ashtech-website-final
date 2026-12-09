@@ -92,6 +92,14 @@ img { max-width: 100%; display: block; }
 .nav.scrolled { box-shadow: var(--shadow); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 18px; }
 .logo { display: flex; align-items: center; gap: 10px; margin-left: 6px; white-space: nowrap; font-family: 'Sora'; font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+.site-logo { gap: 0; margin-left: 0; }
+.site-logo img { height: 38px; width: auto; display: block; }
+.site-logo .logo-dark { display: none; }
+[data-theme="dark"] .site-logo .logo-light { display: none; }
+[data-theme="dark"] .site-logo .logo-dark { display: block; }
+.footer-logo { display: inline-flex; }
+.footer-logo img { height: 64px; }
+@media (max-width: 520px) { .site-logo img { height: 32px; } }
 .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; color: #fff; }
 .nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
 .nav-link {

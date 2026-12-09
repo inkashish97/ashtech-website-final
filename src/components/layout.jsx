@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { lk } from "../router.js";
-import { Bot, TrendingUp, Menu, X, Sun, Moon, ChevronDown, ChevronRight, ArrowRight, MessageCircle, ArrowUp, CheckCircle2, Send } from "lucide-react";
+import { Bot, Menu, X, Sun, Moon, ChevronDown, ChevronRight, ArrowRight, MessageCircle, ArrowUp, CheckCircle2, Send } from "lucide-react";
 import { SERVICE_CATEGORIES } from "../data/services.js";
 import { BOT_REPLIES, NAV_PAGES } from "../data/site.js";
 
@@ -25,9 +25,9 @@ export function Nav({ nav, page, theme, setTheme }) {
     <>
       <header className={`nav ${scrolled ? "scrolled" : ""}`}>
         <div className="wrap nav-inner">
-          <a className="logo" {...lk(go, "home")} aria-label="Qulift Technologies home">
-            <span className="logo-mark"><TrendingUp size={18} /></span>
-            Qulift<span style={{ color: "var(--accent)" }}> Technologies</span>
+          <a className="logo site-logo" {...lk(go, "home")} aria-label="Qulift Technologies home">
+            <img className="logo-light" src="/brand/qulift-logo.png" alt="Qulift Technologies" width="142" height="38" fetchpriority="high" />
+            <img className="logo-dark" src="/brand/qulift-logo-white.png" alt="" aria-hidden="true" width="142" height="38" />
           </a>
 
           <nav className="nav-links" style={{ position: "relative" }}>
@@ -127,9 +127,10 @@ export function Footer({ nav }) {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <span className="logo" style={{ marginBottom: 14 }}>
-              <span className="logo-mark"><TrendingUp size={18} /></span> Qulift<span style={{ color: "var(--accent)" }}> Technologies</span>
-            </span>
+            <a className="logo site-logo footer-logo" {...lk(nav, "home")} aria-label="Qulift Technologies home">
+              <img className="logo-light" src="/brand/qulift-logo-tagline.png" alt="Qulift Technologies — Elevate What's Possible" width="200" height="64" loading="lazy" />
+              <img className="logo-dark" src="/brand/qulift-logo-tagline-white.png" alt="" aria-hidden="true" width="200" height="64" loading="lazy" />
+            </a>
             <p style={{ color: "var(--muted)", fontSize: 14, marginTop: 12, maxWidth: 260 }}>
               A data-driven digital marketing and AI solutions agency helping ambitious brands rank higher, convert better, and scale faster.
             </p>
