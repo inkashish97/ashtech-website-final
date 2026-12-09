@@ -45,6 +45,27 @@
       prompt: 'Write improved Open Graph and Twitter card tags for this page as ready-to-paste HTML in a ```html code block (og:title, og:description, og:type, og:url placeholder, og:image placeholder with width/height/alt, twitter:card, twitter:title, twitter:description). Then write one short post each for LinkedIn, Facebook and X promoting the page.' }
   ];
 
+  /* Small models cannot count characters. For title/meta suggestions, replace the model's count on each line
+     with the real length of the suggestion, and say whether it fits Google's range. */
+  var RANGES = { title: [30, 60], desc: [120, 155] };
+  S.fixCharCounts = function (text) {
+    var section = '';
+    return String(text || '').split('\n').map(function (line) {
+      var head = line.replace(/[#*_:]/g, ' ').toLowerCase();
+      if (/^\s*#|^\s*\*\*[^*]+\*\*:?\s*$|:\s*$/.test(line) && !/\[\d|\(\d/.test(line)) {
+        section = /description|meta desc/.test(head) ? 'desc' : /title/.test(head) ? 'title' : (/\bh1\b|heading/.test(head) ? '' : section);
+        return line;
+      }
+      var m = line.match(/^(\s*(?:\d+[.)]|[-*•])?\s*)(.+?)\s*[\[(]\s*(\d{1,3})(?:\s*(?:chars?|characters))?\s*[\])]\s*\.?\s*$/i);
+      if (!m) return line;
+      var body = m[2].replace(/^\*\*|\*\*$/g, '').replace(/^\*|\*$/g, '').trim();
+      var plain = body.replace(/^["“'‘]+|["”'’]+$/g, '').trim();
+      var len = Array.from(plain).length, r = RANGES[section], note = '';
+      if (r) note = len < r[0] ? ', too short' : len > r[1] ? ', too long' : ', good length';
+      return m[1] + body + ' (' + len + ' characters' + note + ')';
+    }).join('\n');
+  };
+
   S.aiMessages = function (report, taskPrompt) {
     return [
       { role: 'system', content: SYSTEM },

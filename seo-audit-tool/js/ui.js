@@ -342,7 +342,8 @@
     renderOutputs();
     $('#aiSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
     try {
-      o.text = await S.ollama.chat(S.aiMessages(state.report, prompt), function (t) { o.text = t; updateOutputBody(o); }, o.ctrl.signal);
+      var tidy = taskId === 'meta' ? S.fixCharCounts : function (t) { return t; };
+      o.text = tidy(await S.ollama.chat(S.aiMessages(state.report, prompt), function (t) { o.text = tidy(t); updateOutputBody(o); }, o.ctrl.signal));
       o.status = 'done';
     } catch (e) {
       if (e.name === 'AbortError') o.status = 'stopped';
