@@ -1,22 +1,21 @@
 import React from "react";
+import { lk } from "../router.js";
 import { PenTool, ArrowRight, Calendar } from "lucide-react";
 import { CtaBanner } from "../components/sections.jsx";
 import { PageHero, Reveal } from "../components/ui.jsx";
 import { BLOG_POSTS } from "../content/blog/index.js";
-import { usePageMeta } from "../hooks/usePageMeta.js";
 
 export function BlogPage({ nav }) {
-  usePageMeta("Blog | ASHTECH Technologies", "Playbooks, teardowns, and field notes on SEO, paid media, web design, and AI marketing.");
   return (
     <>
-      <PageHero nav={nav} crumbs={[{ label: "Blog" }]} title="The ASHTECH Technologies growth journal"
+      <PageHero nav={nav} crumbs={[{ label: "Blog" }]} title="The Qulift Technologies growth journal"
         lead="Playbooks, teardowns, and field notes from the frontlines of SEO, paid media, and AI marketing." />
       <section className="section-tight">
         <div className="wrap">
           <div className="grid-3">
             {BLOG_POSTS.map((b, i) => (
               <Reveal key={b.slug} delay={i * 50}>
-                <div className="card card-hover folio-card" style={{ cursor: "pointer" }} onClick={() => nav("post", b.slug)}>
+                <a className="card card-hover folio-card" style={{ cursor: "pointer" }} {...lk(nav, "post", b.slug)}>
                   <div className="blog-thumb" style={{ background: b.grad }}><PenTool size={38} strokeWidth={1.4} /></div>
                   <div className="folio-body">
                     <div style={{ display: "flex", gap: 12, fontSize: 12.5, color: "var(--faint)", marginBottom: 10, alignItems: "center", flexWrap: "wrap" }} className="mono">
@@ -28,7 +27,7 @@ export function BlogPage({ nav }) {
                     <p style={{ marginTop: 8 }}>{b.excerpt}</p>
                     <span className="svc-link" style={{ marginTop: 10 }}>Read article <ArrowRight size={15} /></span>
                   </div>
-                </div>
+                </a>
               </Reveal>
             ))}
           </div>

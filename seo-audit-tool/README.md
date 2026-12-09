@@ -1,4 +1,4 @@
-# ASHTECH All-in-One SEO Audit
+# Qulift All-in-One SEO Audit
 
 A browser-based SEO audit tool: on-page, technical, content, keywords, links & backlinks,
 AI visibility, social tags, accessibility and local SEO, with private AI recommendations
@@ -20,13 +20,13 @@ It needs only the Python 3 that comes with macOS: no installs.
 | Option | What it does |
 |---|---|
 | `--port 9000` | Use another port. |
-| `--allow-private` | Also audit sites on this computer or your network, e.g. `http://localhost:5173` (the ASHTECH site in dev mode). Off by default. |
+| `--allow-private` | Also audit sites on this computer or your network, e.g. `http://localhost:5173` (the Qulift site in dev mode). Off by default. |
 
 Without `server.py` (for example if you open `index.html` directly), the tool still works:
 pasted HTML is analysed fully, and URL audits fall back to public CORS proxies, which are
 slower and sometimes down.
 
-## On the ASHTECH website
+## On the Qulift website
 
 The main site serves this tool at `/seo-audit-tool/` (see the `seoAuditTool` plugin in
 `vite.config.js`): `npm run dev` serves it live from this folder, and `npm run build` copies

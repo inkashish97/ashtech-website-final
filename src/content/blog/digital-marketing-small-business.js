@@ -5,7 +5,7 @@ export const post = {
   "title": "How Digital Marketing Helps Small Businesses Grow",
   "date": "May 14, 2026",
   "mins": 6,
-  "author": "ASHTECH Editorial Team",
+  "author": "Qulift Editorial Team",
   "grad": "linear-gradient(135deg,#0FB5A6,#7A5AF8)",
   "excerpt": "The honest case for digital marketing when budgets are tight — where to start, what to skip, and how to know it's working.",
   "sections": [

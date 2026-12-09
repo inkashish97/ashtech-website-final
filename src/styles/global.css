@@ -1,5 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 :root, [data-theme="light"] {
   --bg: #F6F7FB;
@@ -388,6 +387,12 @@ img { max-width: 100%; display: block; }
 .crumbs { font-size: 13px; color: var(--faint); display: flex; align-items: center; gap: 7px; margin-bottom: 16px; flex-wrap: wrap; }
 .crumbs button { background: none; border: none; color: var(--faint); font-size: 13px; }
 .crumbs button:hover { color: var(--primary); }
+.crumbs a { color: var(--faint); }
+.crumbs a:hover { color: var(--primary); }
+/* Navigation that used to be <button>s is now real links */
+a.card, a.feat-card, a.quote-tab { display: block; }
+a.btn, a.footer-link, a.mega-item, a.nav-link, a.drawer-head { cursor: pointer; }
+.toc-link:hover { color: var(--primary) !important; }
 .page-hero h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; letter-spacing: -.02em; max-width: 760px; }
 
 .check-row { display: flex; gap: 11px; align-items: flex-start; }
@@ -407,14 +412,7 @@ img { max-width: 100%; display: block; }
 .tab { border: 1.5px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 8px 17px; font-size: 13.5px; font-weight: 600; transition: all .15s; }
 .tab.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-.loading-screen {
-  position: fixed; inset: 0; z-index: 100; background: var(--bg);
-  display: grid; place-items: center; animation: fadeOut .5s ease 1s both;
-}
-@keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.load-mark { width: 60px; height: 60px; border-radius: 18px; background: var(--grad); display: grid; place-items: center; color: #fff; animation: loadPulse 1s ease infinite; }
-@keyframes loadPulse { 50% { transform: scale(1.12); } }
 
 /* ---------- Service hero 3D illustration ---------- */
 .svc-art { position: relative; width: 100%; max-width: 400px; aspect-ratio: 1; margin-left: auto; perspective: 1100px; }

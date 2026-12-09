@@ -1,6 +1,6 @@
-# ASHTECH Technologies — Website
+# Qulift Technologies — Website
 
-A production-ready React (Vite) website for ASHTECH Technologies, a digital marketing agency.
+A production-ready React (Vite) website for Qulift Technologies, a digital marketing agency.
 
 ## Run locally
 ```
@@ -60,3 +60,11 @@ src/
 - **Change branding/colors**: CSS variables at the top of `src/styles/global.css`.
 - **Update reviews**: `REVIEWS` in `src/data/clients.js` — paste your verbatim
   Google reviews there.
+
+## SEO setup
+
+- **Real URLs**: every page has its own path (`/services/local-seo/`, `/blog/what-is-seo/`, …); see `src/router.js`.
+- **Prerendering**: `npm run build` builds the app, renders every page to static HTML (`scripts/prerender.mjs`) and writes `sitemap.xml`, `robots.txt`, `llms.txt` and `404.html` into `dist/`. Adding a service, blog post or case study to `src/content/` adds its page, sitemap entry and llms.txt line automatically.
+- **Per-page head**: titles, descriptions, keywords, canonical, Open Graph, Twitter and JSON-LD schema come from `src/seo/meta.js`.
+- **robots.txt on Cloudflare**: `functions/robots.txt.js` answers per hostname. qulift.com is crawlable, `*.pages.dev` copies are not.
+- **Dev server**: `npm run dev` renders pages on the server too, and serves `/sitemap.xml`, `/robots.txt` and `/llms.txt`.

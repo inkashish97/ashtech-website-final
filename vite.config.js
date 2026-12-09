@@ -34,6 +34,42 @@ function seoAuditTool() {
   };
 }
 
+/* Dev server: serve sitemap.xml, robots.txt and llms.txt from the same generator the build uses. */
+function seoFiles() {
+  return {
+    name: "seo-files",
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const path = (req.url || "").split("?")[0];
+        if (!["/sitemap.xml", "/robots.txt", "/llms.txt"].includes(path)) return next();
+        try {
+          const m = await server.ssrLoadModule("/src/seo/meta.js");
+          const today = new Date().toISOString().slice(0, 10);
+          const body = path === "/sitemap.xml" ? m.sitemapXml(today) : path === "/robots.txt" ? m.robotsTxt() : m.llmsTxt();
+          res.setHeader("Content-Type", (path.endsWith(".xml") ? "application/xml" : "text/plain") + "; charset=utf-8");
+          res.end(body);
+        } catch (e) { next(e); }
+      });
+      // Pages: render on the server like the production prerender, so dev matches the live site.
+      server.middlewares.use(async (req, res, next) => {
+        const path = (req.url || "").split("?")[0];
+        if (req.method !== "GET" || /\.[a-z0-9]+$/i.test(path) || /^\/(@|src\/|node_modules\/|seo-audit-tool|api\/)/.test(path)) return next();
+        try {
+          const ssr = await server.ssrLoadModule("/src/entry-server.jsx");
+          let route = ssr.routeFor(path);
+          if (route.page === "404" || !ssr.routeExists(route)) route = { page: "404", param: null };
+          const seo = route.page === "404" ? ssr.NOT_FOUND_SEO : ssr.getSeo(route);
+          let html = await server.transformIndexHtml(req.url, readFileSync(fileURLToPath(new URL("./index.html", import.meta.url)), "utf8"));
+          html = html.replace("<!--seo-head-->", ssr.headHtml(seo)).replace("<!--app-html-->", ssr.render(route));
+          res.statusCode = route.page === "404" ? 404 : 200;
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          res.end(html);
+        } catch (e) { server.ssrFixStacktrace(e); next(e); }
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), seoAuditTool()],
+  plugins: [react(), seoAuditTool(), seoFiles()],
 });

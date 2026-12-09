@@ -5,7 +5,7 @@ export const post = {
   "title": "Local SEO Strategies That Actually Work",
   "date": "May 22, 2026",
   "mins": 7,
-  "author": "ASHTECH Editorial Team",
+  "author": "Qulift Editorial Team",
   "grad": "linear-gradient(135deg,#4C4DDC,#0FB5A6)",
   "excerpt": "How local businesses win the map pack and turn nearby searches into calls — without tricks that stop working next update.",
   "sections": [

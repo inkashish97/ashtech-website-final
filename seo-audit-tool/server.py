@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local server for the ASHTECH SEO Audit tool.
+"""Local server for the Qulift SEO Audit tool.
 
 Serves the tool and fetches audited pages directly from this computer, so URL audits
 do not depend on public CORS proxies. Standard library only.
@@ -32,7 +32,7 @@ MAX_BYTES = 10 * 1024 * 1024
 TIMEOUT = 15
 MAX_REDIRECTS = 5
 USER_AGENT = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-              "(KHTML, like Gecko) Chrome/131.0 Safari/537.36 ASHTECH-SEO-Audit/1.0")
+              "(KHTML, like Gecko) Chrome/131.0 Safari/537.36 Qulift-SEO-Audit/1.0")
 PASS_HEADERS = {"content-type", "x-robots-tag", "content-encoding", "strict-transport-security",
                 "cache-control", "server", "last-modified", "content-length", "link", "vary"}
 
@@ -212,7 +212,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
         parts = urlsplit(self.path)
         if parts.path == "/api/health":
-            self.send_json(200, {"ok": True, "tool": "ashtech-seo-helper", "version": 1,
+            self.send_json(200, {"ok": True, "tool": "qulift-seo-helper", "version": 1,
                                  "allowPrivate": self.server.allow_private})
         elif parts.path == "/api/fetch":
             target = parse_qs(parts.query).get("url", [""])[0].strip()
@@ -231,14 +231,14 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Serve the ASHTECH SEO Audit tool with a local page-fetch helper.")
+    ap = argparse.ArgumentParser(description="Serve the Qulift SEO Audit tool with a local page-fetch helper.")
     ap.add_argument("--port", type=int, default=8090)
     ap.add_argument("--allow-private", action="store_true", help="allow auditing localhost and private network sites")
     args = ap.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     server.allow_private = args.allow_private
     server.allowed_hosts = {"127.0.0.1:%d" % args.port, "localhost:%d" % args.port}
-    print("ASHTECH SEO Audit running at http://127.0.0.1:%d  (Ctrl+C to stop)" % args.port)
+    print("Qulift SEO Audit running at http://127.0.0.1:%d  (Ctrl+C to stop)" % args.port)
     if args.allow_private:
         print("Private/local network addresses are allowed.")
     try:

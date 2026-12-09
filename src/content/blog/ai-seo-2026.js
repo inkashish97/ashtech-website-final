@@ -5,7 +5,7 @@ export const post = {
   "title": "AI SEO: How Search is Changing in 2026",
   "date": "May 30, 2026",
   "mins": 8,
-  "author": "ASHTECH Editorial Team",
+  "author": "Qulift Editorial Team",
   "grad": "linear-gradient(135deg,#F5A524,#0FB5A6)",
   "excerpt": "A growing share of research now happens inside AI answers. Here's how to make sure your brand is the one being cited.",
   "sections": [

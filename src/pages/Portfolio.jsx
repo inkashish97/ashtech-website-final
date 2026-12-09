@@ -1,19 +1,17 @@
 import React, { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { CtaBanner } from "../components/sections.jsx";
-import { PageHero, Reveal } from "../components/ui.jsx";
+import { PageHero, Reveal, shot } from "../components/ui.jsx";
 import { PORTFOLIO } from "../data/clients.js";
-import { usePageMeta } from "../hooks/usePageMeta.js";
 
 export function PortfolioPage({ nav }) {
-  usePageMeta("Portfolio | ASHTECH Technologies", "Real projects for real clients \u2014 websites, SEO, and social media campaigns delivered by ASHTECH Technologies.");
   const tags = ["All", ...new Set(PORTFOLIO.map(p => p.tag))];
   const [tag, setTag] = useState("All");
   const items = tag === "All" ? PORTFOLIO : PORTFOLIO.filter(p => p.tag === tag);
   return (
     <>
       <PageHero nav={nav} crumbs={[{ label: "Portfolio" }]} title="Work that works"
-        lead="Real projects for real clients — websites, SEO, and social media campaigns delivered by ASHTECH Technologies." />
+        lead="Real projects for real clients — websites, SEO, and social media campaigns delivered by Qulift Technologies." />
       <section className="section-tight">
         <div className="wrap">
           <div className="tabbar">
@@ -25,7 +23,7 @@ export function PortfolioPage({ nav }) {
                 <div className="card card-hover folio-card">
                   <div className="folio-thumb-wrap">
                     <span className="tag">{p.tag}</span>
-                    <img className="folio-img" src={p.img} alt={p.title + " website screenshot"} loading="lazy" />
+                    <img className="folio-img" {...shot(p.img)} alt={`${p.title} website — ${p.services.join(", ")} by Qulift Technologies`} />
                   </div>
                   <div className="folio-body">
                     <h3>{p.title}</h3><p>{p.desc}</p>

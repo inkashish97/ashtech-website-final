@@ -25,7 +25,7 @@ export const STATS = [
 
 export const FULL_FAQS = [
   { q: "How soon will we see results?", a: "Paid campaigns generate data and leads within the first 2\u20134 weeks. SEO typically shows meaningful movement in 3\u20134 months, with compounding growth from month 6 onward. In your first strategy call we'll give you a realistic timeline for your specific market." },
-  { q: "What services does ASHTECH Technologies offer?", a: "We're a full-service digital growth agency: SEO (including local, ecommerce, and AI SEO), Google and Meta advertising, social media marketing, website design & development, AI chatbots and automation, and content and email marketing \u2014 delivered as individual services or one integrated program." },
+  { q: "What services does Qulift Technologies offer?", a: "We're a full-service digital growth agency: SEO (including local, ecommerce, and AI SEO), Google and Meta advertising, social media marketing, website design & development, AI chatbots and automation, and content and email marketing \u2014 delivered as individual services or one integrated program." },
   { q: "How much does SEO cost?", a: "SEO is priced by scope: your market's competitiveness, the size of your site, and how fast you want to move. We offer monthly retainers with clear deliverables \u2014 request a free proposal and you'll get exact pricing for your situation, not a generic rate card." },
   { q: "Google Ads or Meta Ads \u2014 which is right for my business?", a: "Google Ads captures people actively searching for what you sell; Meta Ads creates demand by putting your offer in front of the right audiences. Service businesses usually start with Google, brand and ecommerce businesses often lean Meta \u2014 most growth plans eventually use both. We'll recommend the right starting point in your strategy call." },
   { q: "Do you build websites or just market them?", a: "Both \u2014 and that's the advantage. Our developers and marketers are one team, so your website is designed for conversion and built for SEO from day one, not retrofitted later." },
@@ -34,7 +34,7 @@ export const FULL_FAQS = [
   { q: "Do you work with businesses outside India?", a: "Yes \u2014 we work with clients across India, the USA, Canada, Australia, the UK, Italy and wider Europe, Africa, Latin America, and Asia. All reporting, calls, and dashboards are set up around your timezone." },
   { q: "Do you require long-term contracts?", a: "No lock-ins. We work month-to-month after an initial 3-month commitment for strategy-heavy engagements \u2014 long enough to show real results, short enough to keep us accountable." },
   { q: "Will we own our accounts and data?", a: "Always. Ad accounts, analytics, content, website code, and social profiles are created under your ownership from day one. If we ever part ways, everything stays with you." },
-  { q: "What makes ASHTECH Technologies different from other agencies?", a: "Three things: we tie every channel to revenue (not vanity metrics), you work directly with the specialists doing the work, and we combine marketing with engineering \u2014 the same team handles your growth strategy and your website performance." },
+  { q: "What makes Qulift Technologies different from other agencies?", a: "Three things: we tie every channel to revenue (not vanity metrics), you work directly with the specialists doing the work, and we combine marketing with engineering \u2014 the same team handles your growth strategy and your website performance." },
   { q: "How do you report on progress?", a: "You get a live dashboard plus a monthly plain-language review: what we did, what it produced, and what's next. No 40-page PDFs of screenshots \u2014 just the numbers that matter to your business." },
 ];
 
@@ -72,5 +72,5 @@ export const BOT_REPLIES = {
   "Get a proposal": "Perfect — I'll take you to our proposal form. Fill in your goals and budget and our strategists will send a custom plan within one business day.",
   "Schedule a consultation": "Our free 30-minute strategy calls cover your goals, competitors, and the channels we'd prioritize. Head to the contact page and hit 'Book Strategy Call' to pick a slot.",
   "Learn about services": "We offer 30 services across five areas: SEO (including AI SEO & GEO), Paid Advertising, Social Media, Web Development, and AI & Automation. Open the Services menu to explore any of them in detail.",
-  "Connect with a human": "Of course! Email us at hello@ashtechtechnologies.com or WhatsApp +91 98765 43210 — a real strategist (not a bot) replies within business hours.",
+  "Connect with a human": "Of course! Email us at hello@qulift.com or WhatsApp +91 98765 43210 — a real strategist (not a bot) replies within business hours.",
 };

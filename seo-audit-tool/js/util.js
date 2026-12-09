@@ -71,10 +71,10 @@ window.SEO = window.SEO || {};
     try {
       var r = await S.fetchWithTimeout('/api/health', 2500, { headers: { 'X-SEO-Tool': '1' } });
       var j = r.ok ? await r.json() : null;
-      S.helper.available = !!(j && j.tool === 'ashtech-seo-helper');
+      S.helper.available = !!(j && j.tool === 'qulift-seo-helper');
       S.helper.allowPrivate = !!(j && j.allowPrivate);
       S.helper.hosted = !!(j && j.mode === 'hosted');
-      S.helper.label = S.helper.hosted ? 'ASHTECH fetch service' : 'local helper';
+      S.helper.label = S.helper.hosted ? 'Qulift fetch service' : 'local helper';
     } catch (e) { S.helper.available = false; }
     S.helper.checked = true;
     return S.helper.available;

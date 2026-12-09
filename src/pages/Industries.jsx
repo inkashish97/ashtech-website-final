@@ -2,10 +2,8 @@ import React from "react";
 import { CtaBanner } from "../components/sections.jsx";
 import { PageHero, Reveal } from "../components/ui.jsx";
 import { INDUSTRIES } from "../data/site.js";
-import { usePageMeta } from "../hooks/usePageMeta.js";
 
 export function IndustriesPage({ nav }) {
-  usePageMeta("Industries We Serve | ASHTECH Technologies", "Digital marketing expertise across ecommerce, SaaS, healthcare, real estate, and more.");
   return (
     <>
       <PageHero nav={nav} crumbs={[{ label: "Industries" }]} title="Industry playbooks, not generic templates"

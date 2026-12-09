@@ -213,7 +213,7 @@
       var resp = ext.response;
       var why = 'How the server answers decides how fast and reliably Google can crawl the page. Slow responses delay everything else, redirect chains waste crawl budget and leak link value, and uncompressed HTML is slower on mobile.';
       if (!resp) {
-        checks.push(C({ id: 'response', title: 'Server response', msg: 'Status code, redirects, response time and headers are measured when pages are fetched directly (on the ASHTECH website, or locally with python3 server.py); this audit used a public proxy or pasted HTML. Not scored.', why: why }));
+        checks.push(C({ id: 'response', title: 'Server response', msg: 'Status code, redirects, response time and headers are measured when pages are fetched directly (on the Qulift website, or locally with python3 server.py); this audit used a public proxy or pasted HTML. Not scored.', why: why }));
         return;
       }
       var h = resp.headers || {}, pts = 10, notes = [], st = 'pass';

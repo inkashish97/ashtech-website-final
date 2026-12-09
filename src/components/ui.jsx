@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { lk } from "../router.js";
 import { Sparkles, Globe, Megaphone, MonitorPlay, TrendingUp, MousePointerClick, Palette, Workflow, BarChart3, ChevronRight, MessageCircle, Star, Users, Rocket, LineChart, Zap } from "lucide-react";
 
 export function useReveal() {
@@ -28,7 +29,7 @@ export function Reveal({ children, delay = 0, as: Tag = "div", style, className 
 
 export function Counter({ n, suffix = "", decimals = 0, duration = 1800 }) {
   const [ref, inView] = useReveal();
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(n); // real number in the prerendered HTML; animates from 0 when seen
   useEffect(() => {
     if (!inView) return;
     let start;
@@ -86,11 +87,11 @@ export function PageHero({ crumbs, title, lead, body, aside, nav, children }) {
       <div className="hero-bg" />
       <div className="wrap" style={{ position: "relative" }}>
         <div className="crumbs">
-          <button onClick={() => nav("home")}>Home</button>
+          <a {...lk(nav, "home")}>Home</a>
           {crumbs.map((c, i) => (
             <React.Fragment key={i}>
               <ChevronRight size={13} />
-              {c.page ? <button onClick={() => nav(c.page)}>{c.label}</button> : <span style={{ color: "var(--muted)" }}>{c.label}</span>}
+              {c.page ? <a {...lk(nav, c.page)}>{c.label}</a> : <span style={{ color: "var(--muted)" }}>{c.label}</span>}
             </React.Fragment>
           ))}
         </div>
@@ -108,4 +109,12 @@ export function PageHero({ crumbs, title, lead, body, aside, nav, children }) {
       </div>
     </section>
   );
+}
+
+/* Responsive, CLS-safe props for portfolio screenshots (1280px originals + 640px versions). */
+export function shot(src, { eager = false, sizes = "(max-width: 760px) 100vw, 420px" } = {}) {
+  return {
+    src, srcSet: `${src.replace(/\.jpg$/, "-640.jpg")} 640w, ${src} 1280w`, sizes,
+    width: 1280, height: 720, decoding: "async", loading: eager ? "eager" : "lazy",
+  };
 }

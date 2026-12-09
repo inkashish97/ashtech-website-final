@@ -14,11 +14,11 @@ export const CLIENTS = [
 export const CLIENT_LOGOS = CLIENTS.map(c => c.name);
 
 export const REVIEWS = [
-  { name: "Maria G.", role: "Business Owner", text: "ASHTECH Technologies rebuilt our website and took over our SEO. Within a few months we were getting consistent enquiries from Google that we simply never received before. Communication is clear and they explain everything in plain language." },
+  { name: "Maria G.", role: "Business Owner", text: "Qulift Technologies rebuilt our website and took over our SEO. Within a few months we were getting consistent enquiries from Google that we simply never received before. Communication is clear and they explain everything in plain language." },
   { name: "Daniel R.", role: "Founder", text: "Professional, responsive, and genuinely invested in results. They designed our site exactly how we envisioned it and delivered on time. The ongoing social media work keeps bringing new followers who actually become customers." },
   { name: "Priya S.", role: "Marketing Manager", text: "We hired them for SEO after two disappointing agency experiences. The difference was obvious from the first report — real work, real rankings, no jargon. Highly recommend for any small business serious about growth." },
   { name: "Carlos M.", role: "Director", text: "From the first call they understood our audience better than we expected. The new website loads fast, looks premium, and the enquiry form finally converts. Five stars, well earned." },
-  { name: "Amelia T.", role: "Salon Owner", text: "Our bookings from Google have grown steadily since ASHTECH took over our SEO and Instagram. They're patient, proactive, and always one step ahead with ideas." },
+  { name: "Amelia T.", role: "Salon Owner", text: "Our bookings from Google have grown steadily since Qulift took over our SEO and Instagram. They're patient, proactive, and always one step ahead with ideas." },
 ];
 
 export const PORTFOLIO = CLIENTS.map(c => ({

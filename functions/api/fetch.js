@@ -7,7 +7,7 @@
 const MAX_BYTES = 5 * 1024 * 1024;
 const TIMEOUT_MS = 15000;
 const MAX_REDIRECTS = 5;
-const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 ASHTECH-SEO-Audit/1.0";
+const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 Qulift-SEO-Audit/1.0";
 const PASS_HEADERS = ["content-type", "x-robots-tag", "content-encoding", "strict-transport-security", "cache-control", "server", "last-modified", "content-length", "link", "vary"];
 
 class FetchError extends Error {

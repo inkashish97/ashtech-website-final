@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
-import { TrendingUp } from "lucide-react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Nav, Footer, Floaters } from "./components/layout.jsx";
 import { HomePage } from "./pages/Home.jsx";
 import { ServicesIndexPage } from "./pages/ServicesIndex.jsx";
@@ -14,35 +13,60 @@ import { BlogPostPage } from "./pages/BlogPost.jsx";
 import { FaqPage } from "./pages/Faq.jsx";
 import { ContactPage } from "./pages/Contact.jsx";
 
-export default function App() {
-  const [theme, setTheme] = useState("light");
-  const [route, setRoute] = useState(() => {
-    // Lets other pages (e.g. the SEO Audit Tool) link to /#contact, /#services, ...
-    const h = window.location.hash.slice(1);
-    return ["services", "about", "portfolio", "case-studies", "industries", "blog", "faq", "contact"].includes(h) ? { page: h, param: null } : { page: "home", param: null };
-  });
-  const [loading, setLoading] = useState(true);
+import { pathFor, routeFor, lk } from "./router.js";
+import { getSeo, routeExists, NOT_FOUND_SEO } from "./seo/meta.js";
+import { useSeo } from "./seo/useSeo.js";
 
-  useEffect(() => { const t = setTimeout(() => setLoading(false), 1400); return () => clearTimeout(t); }, []);
+function NotFoundPage({ nav }) {
+  return (
+    <section className="section" style={{ minHeight: "60vh", display: "grid", placeItems: "center", textAlign: "center" }}>
+      <div className="wrap">
+        <p className="mono" style={{ color: "var(--accent)", letterSpacing: ".12em" }}>404</p>
+        <h1 style={{ margin: "10px 0 14px" }}>This page doesn't exist</h1>
+        <p style={{ color: "var(--muted)", maxWidth: 520, margin: "0 auto 26px" }}>The link may be old or mistyped. Try one of these instead:</p>
+        <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+          <a className="btn btn-primary" {...lk(nav, "home")}>Home</a>
+          <a className="btn btn-ghost" {...lk(nav, "services")}>Services</a>
+          <a className="btn btn-ghost" {...lk(nav, "blog")}>Blog</a>
+          <a className="btn btn-ghost" {...lk(nav, "contact")}>Contact</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function resolve(route) {
+  return route.page !== "404" && routeExists(route) ? route : { page: "404", param: null };
+}
+
+export default function App({ initialRoute }) {
+  const [theme, setTheme] = useState("light");
+  const [route, setRoute] = useState(() => resolve(initialRoute || routeFor(window.location.pathname, window.location.hash)));
+
+  useEffect(() => {
+    // Move old hash links (/#contact) to their real URL.
+    if (window.location.hash && route.page !== "home" && route.page !== "404" && window.location.pathname === "/")
+      window.history.replaceState(null, "", pathFor(route.page, route.param));
+    const onPop = () => setRoute(resolve(routeFor(window.location.pathname, window.location.hash)));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const nav = useCallback((page, param = null) => {
-    setRoute({ page, param });
+    const path = pathFor(page, param);
+    if (window.location.pathname !== path) window.history.pushState(null, "", path);
+    setRoute(resolve({ page, param }));
     window.scrollTo({ top: 0 });
   }, []);
 
   const { page, param } = route;
+  const seo = useMemo(() => (page === "404" ? NOT_FOUND_SEO : getSeo(route)), [page, param]);
+  useSeo(seo);
+
   return (
     <div className="ne-root" data-theme={theme}>
-      {loading && (
-        <div className="loading-screen">
-          <div style={{ textAlign: "center" }}>
-            <div className="load-mark" style={{ margin: "0 auto 16px" }}><TrendingUp size={28} /></div>
-            <div style={{ fontFamily: "Sora", fontWeight: 800, fontSize: 20 }}>ASHTECH<span style={{ color: "var(--accent)" }}> Technologies</span></div>
-          </div>
-        </div>
-      )}
       <Nav nav={nav} page={page} theme={theme} setTheme={setTheme} />
-      <main>
+      <main id="main">
         {page === "home" && <HomePage nav={nav} />}
         {page === "services" && <ServicesIndexPage nav={nav} />}
         {page === "service" && <ServicePage slug={param} nav={nav} />}
@@ -55,6 +79,7 @@ export default function App() {
         {page === "case-study" && <CaseStudyPage slug={param} nav={nav} />}
         {page === "faq" && <FaqPage nav={nav} />}
         {page === "contact" && <ContactPage nav={nav} />}
+        {page === "404" && <NotFoundPage nav={nav} />}
       </main>
       <Footer nav={nav} />
       <Floaters nav={nav} />

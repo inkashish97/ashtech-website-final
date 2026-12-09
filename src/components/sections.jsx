@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from "react";
+import { lk } from "../router.js";
 import { Search, MapPin, Bot, Target, TrendingUp, Mail, ArrowRight, ArrowUpRight, Phone, Star, Quote, Plus, Minus, CheckCircle2, Send } from "lucide-react";
-import { Counter, Reveal, SectionHead } from "./ui.jsx";
+import { Counter, Reveal, SectionHead, shot } from "./ui.jsx";
+
+const LOGO_SIZES = {
+  "/logos/dilvin-australia.png": [238, 112], "/logos/luna-de-miel.png": [111, 87], "/logos/mabel-immigration.png": [201, 54],
+  "/logos/mandalin-collective-beauty.png": [570, 160], "/logos/nexo-auto-glass.png": [623, 147], "/logos/quiero-ser-italiano.png": [163, 160],
+  "/logos/sky-riders-transport.png": [202, 160], "/logos/urban-craft-renovation.png": [467, 146],
+};
 import { CASE_STUDIES } from "../content/case-studies/index.js";
 import { CLIENTS, PORTFOLIO, REVIEWS } from "../data/clients.js";
 import { ALL_SERVICES, FEATURED_SERVICES, SERVICE_CATEGORIES } from "../data/services.js";
@@ -90,8 +97,8 @@ export function Hero({ nav }) {
             and performance marketing.
           </p>
           <div style={{ display: "flex", gap: 14, marginTop: 30, flexWrap: "wrap" }}>
-            <button className="btn btn-primary" onClick={() => nav("contact")}>Get a Free Proposal <ArrowRight size={17} /></button>
-            <button className="btn btn-ghost" onClick={() => nav("services")}>Explore Services</button>
+            <a className="btn btn-primary" {...lk(nav, "contact")}>Get a Free Proposal <ArrowRight size={17} /></a>
+            <a className="btn btn-ghost" {...lk(nav, "services")}>Explore Services</a>
           </div>
           <div className="hero-stats">
             <div className="hero-stat"><b>850+</b><span>Projects delivered</span></div>
@@ -122,7 +129,7 @@ export function LogoMarquee() {
           <div className="marquee-track" style={{ gap: 22 }}>
             {logos.map((c, i) => (
               <span className="client-chip" key={i} title={c.name}>
-                <img className="client-logo" src={c.logo} alt={`${c.name} logo`} loading="lazy" />
+                <img className="client-logo" src={c.logo} alt={`${c.name} logo — Qulift Technologies client`} width={LOGO_SIZES[c.logo]?.[0]} height={LOGO_SIZES[c.logo]?.[1]} loading="lazy" decoding="async" />
                 {c.logoType === "mark" && <span className="client-name">{c.name}</span>}
               </span>
             ))}
@@ -194,18 +201,18 @@ export function ServicesSection({ nav }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 20, flexWrap: "wrap", marginBottom: 40 }}>
           <SectionHead eyebrow="Our Services" title="Everything you need to grow, under one roof"
             lead="Thirty specialized services across five disciplines — combined into one accountable growth engine." />
-          <Reveal delay={100}><button className="btn btn-ghost" onClick={() => nav("services")}>All services <ArrowRight size={16} /></button></Reveal>
+          <Reveal delay={100}><a className="btn btn-ghost" {...lk(nav, "services")}>All services <ArrowRight size={16} /></a></Reveal>
         </div>
         <div className="feat-rail">
           {featured.map((s, i) => (
             <Reveal key={s.slug} delay={i * 70}>
-              <button className="feat-card" onClick={() => nav("service", s.slug)}>
+              <a className="feat-card" {...lk(nav, "service", s.slug)}>
                 <span className="feat-bar" style={{ background: s.grad }} />
                 <span className="feat-ic" style={{ background: s.grad }}><s.icon size={24} strokeWidth={1.7} /></span>
                 <h3>{s.name}</h3>
                 <p>{s.desc}</p>
                 <span className="svc-link">Explore <ArrowRight size={15} /></span>
-              </button>
+              </a>
             </Reveal>
           ))}
         </div>
@@ -247,9 +254,9 @@ export function IndustriesSection({ nav }) {
         <div className="grid-4" style={{ marginTop: 44 }}>
           {INDUSTRIES.map((ind, i) => (
             <Reveal key={ind.name} delay={i * 40}>
-              <button className="card card-hover industry-chip" style={{ width: "100%", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--ink)" }} onClick={() => nav("industries")}>
+              <a className="card card-hover industry-chip" style={{ width: "100%", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--ink)" }} {...lk(nav, "industries")}>
                 <ind.icon size={19} style={{ color: "var(--primary)" }} /> {ind.name}
-              </button>
+              </a>
             </Reveal>
           ))}
         </div>
@@ -306,7 +313,7 @@ export function PortfolioSection({ nav, limit = 3 }) {
       <div className="wrap">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20, marginBottom: 40 }}>
           <SectionHead eyebrow="Portfolio" title="Recent work we're proud of" />
-          <Reveal delay={100}><button className="btn btn-ghost" onClick={() => nav("portfolio")}>View portfolio <ArrowRight size={16} /></button></Reveal>
+          <Reveal delay={100}><a className="btn btn-ghost" {...lk(nav, "portfolio")}>View portfolio <ArrowRight size={16} /></a></Reveal>
         </div>
         <div className="grid-3">
           {PORTFOLIO.slice(0, limit).map((p, i) => (
@@ -314,7 +321,7 @@ export function PortfolioSection({ nav, limit = 3 }) {
               <div className="card card-hover folio-card">
                 <div className="folio-thumb-wrap">
                   <span className="tag">{p.tag}</span>
-                  <img className="folio-img" src={p.img} alt={p.title + " website screenshot"} loading="lazy" />
+                  <img className="folio-img" {...shot(p.img)} alt={`${p.title} website — ${p.services.join(", ")} by Qulift Technologies`} />
                 </div>
                 <div className="folio-body">
                   <h3>{p.title}</h3><p>{p.desc}</p>
@@ -387,19 +394,19 @@ export function CaseStudiesSection({ nav, limit = 2 }) {
       <div className="wrap">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20, marginBottom: 40 }}>
           <SectionHead eyebrow="Case Studies" title="Proof, not promises" />
-          <Reveal delay={100}><button className="btn btn-ghost" onClick={() => nav("case-studies")}>All case studies <ArrowRight size={16} /></button></Reveal>
+          <Reveal delay={100}><a className="btn btn-ghost" {...lk(nav, "case-studies")}>All case studies <ArrowRight size={16} /></a></Reveal>
         </div>
         <div className="grid-2">
           {CASE_STUDIES.slice(0, limit).map((c, i) => (
             <Reveal key={c.title} delay={i * 90}>
-              <div className="card card-hover" style={{ padding: 30, height: "100%", display: "flex", flexDirection: "column", gap: 12, cursor: "pointer" }} onClick={() => nav("case-study", c.slug)}>
+              <a className="card card-hover" style={{ padding: 30, height: "100%", display: "flex", flexDirection: "column", gap: 12, cursor: "pointer" }} {...lk(nav, "case-study", c.slug)}>
                 <span className="mono" style={{ fontSize: 11.5, letterSpacing: ".1em", color: "var(--accent)", textTransform: "uppercase" }}>{c.tag}</span>
                 <h3 style={{ fontSize: 21 }}>{c.title}</h3>
                 <p style={{ color: "var(--muted)", fontSize: 15, flex: 1 }}>{c.desc}</p>
                 <div style={{ borderTop: "1px dashed var(--border)", paddingTop: 16 }}>
                   <span className="svc-link">Read case study <ArrowRight size={15} /></span>
                 </div>
-              </div>
+              </a>
             </Reveal>
           ))}
         </div>
@@ -429,7 +436,7 @@ export function FaqSection({ faqs = HOME_FAQS, title = "Frequently asked questio
         {showMore && nav && (
           <Reveal delay={80}>
             <div style={{ textAlign: "center", marginTop: 34 }}>
-              <button className="btn btn-ghost" onClick={() => nav("faq")}>Show More FAQs <ArrowRight size={16} /></button>
+              <a className="btn btn-ghost" {...lk(nav, "faq")}>Show More FAQs <ArrowRight size={16} /></a>
             </div>
           </Reveal>
         )}
@@ -447,8 +454,8 @@ export function CtaBanner({ nav }) {
             <h2>Ready to turn your website into your best salesperson?</h2>
             <p>Get a free growth audit — we'll show you exactly where your traffic, leads, and revenue are leaking, and how to fix it.</p>
             <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", position: "relative" }}>
-              <button className="btn btn-primary" onClick={() => nav("contact")}>Get Free Proposal <ArrowRight size={16} /></button>
-              <button className="btn btn-ghost" onClick={() => nav("contact")}>Book Strategy Call <Phone size={15} /></button>
+              <a className="btn btn-primary" {...lk(nav, "contact")}>Get Free Proposal <ArrowRight size={16} /></a>
+              <a className="btn btn-ghost" {...lk(nav, "contact")}>Book Strategy Call <Phone size={15} /></a>
             </div>
           </div>
         </Reveal>
@@ -561,7 +568,7 @@ export function ContactSection() {
           <p className="lead">Share a few details and we'll come back within one business day with a custom proposal — including channel recommendations, timelines, and forecasted outcomes.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 30 }}>
             {[
-              { icon: Mail, t: "hello@ashtechtechnologies.com" },
+              { icon: Mail, t: "hello@qulift.com" },
               { icon: Phone, t: "+91 98765 43210" },
               { icon: MapPin, t: "Gurugram · Bengaluru · Remote worldwide" },
             ].map(r => (

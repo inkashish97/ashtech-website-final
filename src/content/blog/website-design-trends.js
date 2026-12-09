@@ -5,7 +5,7 @@ export const post = {
   "title": "Website Design Trends Every Business Should Know",
   "date": "Jun 11, 2026",
   "mins": 6,
-  "author": "ASHTECH Editorial Team",
+  "author": "Qulift Editorial Team",
   "grad": "linear-gradient(135deg,#7A5AF8,#F5A524)",
   "excerpt": "Trends worth adopting, trends worth skipping, and the fundamentals that outlast them all.",
   "sections": [

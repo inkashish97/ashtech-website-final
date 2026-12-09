@@ -202,7 +202,7 @@ export const CATEGORY_COPY = {
 
 export const DEEP_CONTENT = {
   "search-engine-optimization": {
-    intro: "Search engine optimization is the highest-leverage marketing investment most businesses will ever make — because it targets people who are already looking for you. At ASHTECH Technologies, SEO isn't a checklist of meta tags; it's a complete system spanning technical health, content that genuinely answers your buyers' questions, authority your competitors can't copy, and — increasingly — visibility inside AI-generated answers. The result is a channel that gets cheaper per customer every quarter it runs.",
+    intro: "Search engine optimization is the highest-leverage marketing investment most businesses will ever make — because it targets people who are already looking for you. At Qulift Technologies, SEO isn't a checklist of meta tags; it's a complete system spanning technical health, content that genuinely answers your buyers' questions, authority your competitors can't copy, and — increasingly — visibility inside AI-generated answers. The result is a channel that gets cheaper per customer every quarter it runs.",
     sections: [
       { h: "SEO in 2026: Google rankings and AI answers together", ps: [
         "Search has split into two battlegrounds. The first is the classic Google results page, where rankings still drive the majority of high-intent traffic worldwide. The second is AI-generated answers — Google's AI Overviews, ChatGPT, Perplexity — where assistants cite a handful of trusted sources instead of listing ten links. A modern SEO program has to win both, because your buyers now move between them without noticing.",
@@ -216,7 +216,7 @@ export const DEEP_CONTENT = {
         "A clinic competing for one city, a brand competing nationally, and a company selling into five countries need three different playbooks. Local SEO lives and dies on your Google Business Profile, reviews, and genuinely local landing pages. National campaigns are won with topical authority — owning a subject so thoroughly that Google treats your site as the reference. International SEO adds hreflang, market-specific keyword research, and content adapted to how people in each country actually search.",
         "We run all three across India, the USA, Canada, Australia, the UK, Italy and wider Europe, Africa, and Asia. That matters more than it sounds: buyers in Mumbai, Toronto, and Milan don't phrase the same need the same way, and campaigns that ignore this quietly waste months targeting phrases nobody types.",
       ]},
-      { h: "What makes ASHTECH's SEO different", ps: [
+      { h: "What makes Qulift's SEO different", ps: [
         "Most agencies sell SEO as a mysterious monthly retainer. We sell it as visible work: you see every task, every page shipped, every link earned. Our team includes the developers who build sites, which means technical recommendations don't sit in a document for six months — they get implemented, usually within the same sprint.",
         "And we're honest about timelines. SEO shows early movement in six to ten weeks and meaningful business impact within a quarter — anyone promising page one in thirty days is planning to burn your domain with shortcuts that get sites penalized. We'd rather set real expectations and beat them.",
       ]},

@@ -2,7 +2,7 @@
 export const slug = "search-engine-optimization";
 
 export const content = {
-  "intro": "Search engine optimization is the highest-leverage marketing investment most businesses will ever make — because it targets people who are already looking for you. At ASHTECH Technologies, SEO isn't a checklist of meta tags; it's a complete system spanning technical health, content that genuinely answers your buyers' questions, authority your competitors can't copy, and — increasingly — visibility inside AI-generated answers. The result is a channel that gets cheaper per customer every quarter it runs.",
+  "intro": "Search engine optimization is the highest-leverage marketing investment most businesses will ever make — because it targets people who are already looking for you. At Qulift Technologies, SEO isn't a checklist of meta tags; it's a complete system spanning technical health, content that genuinely answers your buyers' questions, authority your competitors can't copy, and — increasingly — visibility inside AI-generated answers. The result is a channel that gets cheaper per customer every quarter it runs.",
   "audience": "We run search engine optimization programs for businesses across India, the USA, Canada, Australia, the UK, Italy and wider Europe, Africa, and Asia — adapting keywords, creative, and messaging to how buyers in your market actually search and shop, with reporting in your timezone and your currency.",
   "benefits": [
     "High-intent traffic from people actively searching for what you sell — without paying for every click",
@@ -83,7 +83,7 @@ export const content = {
       ]
     },
     {
-      "h": "What makes ASHTECH's SEO different",
+      "h": "What makes Qulift's SEO different",
       "ps": [
         "Most agencies sell SEO as a mysterious monthly retainer. We sell it as visible work: you see every task, every page shipped, every link earned. Our team includes the developers who build sites, which means technical recommendations don't sit in a document for six months — they get implemented, usually within the same sprint.",
         "And we're honest about timelines. SEO shows early movement in six to ten weeks and meaningful business impact within a quarter — anyone promising page one in thirty days is planning to burn your domain with shortcuts that get sites penalized. We'd rather set real expectations and beat them."

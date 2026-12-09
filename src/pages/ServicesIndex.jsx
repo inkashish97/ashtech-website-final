@@ -1,12 +1,11 @@
 import React, { useState } from "react";
+import { lk } from "../router.js";
 import { ArrowRight } from "lucide-react";
 import { CtaBanner } from "../components/sections.jsx";
 import { PageHero, Reveal } from "../components/ui.jsx";
 import { SERVICE_CATEGORIES } from "../data/services.js";
-import { usePageMeta } from "../hooks/usePageMeta.js";
 
 export function ServicesIndexPage({ nav }) {
-  usePageMeta("Our Services | ASHTECH Technologies", "SEO, paid advertising, social media, website design & development, graphic design, and AI automation \u2014 one accountable growth engine.");
   const [filter, setFilter] = useState("all");
   const cats = filter === "all" ? SERVICE_CATEGORIES : SERVICE_CATEGORIES.filter(c => c.id === filter);
   return (
@@ -30,12 +29,12 @@ export function ServicesIndexPage({ nav }) {
               <div className="grid-3">
                 {cat.items.map((s, i) => (
                   <Reveal key={s.slug} delay={i * 40}>
-                    <button className="card card-hover svc-card" style={{ width: "100%", textAlign: "left" }} onClick={() => nav("service", s.slug)}>
+                    <a className="card card-hover svc-card" style={{ width: "100%", textAlign: "left" }} {...lk(nav, "service", s.slug)}>
                       <span className="ic"><s.icon size={20} /></span>
                       <h3>{s.name}</h3>
                       <p>{s.blurb}</p>
                       <span className="svc-link">Learn more <ArrowRight size={15} /></span>
-                    </button>
+                    </a>
                   </Reveal>
                 ))}
               </div>
