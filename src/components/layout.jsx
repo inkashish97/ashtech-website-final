@@ -3,6 +3,7 @@ import { lk } from "../router.js";
 import { Bot, Menu, X, Sun, Moon, ChevronDown, ChevronRight, ArrowRight, MessageCircle, ArrowUp, CheckCircle2, Send } from "lucide-react";
 import { SERVICE_CATEGORIES } from "../data/services.js";
 import { BOT_REPLIES, NAV_PAGES } from "../data/site.js";
+import { SocialLinks } from "./ui.jsx";
 
 export function Nav({ nav, page, theme, setTheme }) {
   const [scrolled, setScrolled] = useState(false);
@@ -134,6 +135,7 @@ export function Footer({ nav }) {
             <p style={{ color: "var(--muted)", fontSize: 14, marginTop: 12, maxWidth: 260 }}>
               A data-driven digital marketing and AI solutions agency helping ambitious brands rank higher, convert better, and scale faster.
             </p>
+            <SocialLinks className="footer-social" />
           </div>
           {cols.map(c => (
             <div key={c.h}>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { lk } from "../router.js";
 import { Search, MapPin, Bot, Target, TrendingUp, Mail, ArrowRight, ArrowUpRight, Phone, Star, Quote, Plus, Minus, CheckCircle2, Send } from "lucide-react";
-import { Counter, Reveal, SectionHead, shot } from "./ui.jsx";
+import { Counter, Reveal, SectionHead, shot, SocialLinks } from "./ui.jsx";
 
 const LOGO_SIZES = {
   "/logos/dilvin-australia.png": [238, 112], "/logos/luna-de-miel.png": [111, 87], "/logos/mabel-immigration.png": [201, 54],
@@ -577,6 +577,10 @@ export function ContactSection() {
                 {r.t}
               </div>
             ))}
+          </div>
+          <div style={{ marginTop: 26 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--muted)", marginBottom: 10 }}>Follow Qulift</div>
+            <SocialLinks />
           </div>
         </Reveal>
         <Reveal delay={120}><ContactForm /></Reveal>

@@ -8,6 +8,7 @@ import { SERVICE_CONTENT } from "../content/services/index.js";
 import { BLOG_POSTS } from "../content/blog/index.js";
 import { CASE_DETAILS } from "../content/case-studies/index.js";
 import { FULL_FAQS, HOME_FAQS } from "../data/site.js";
+import { SOCIAL_LINKS } from "../data/social.js";
 
 export const BRAND = "Qulift Technologies";
 const SHORT = "Qulift";
@@ -111,6 +112,7 @@ const ORGANIZATION = {
   description: "Digital marketing and web development agency: SEO, AI search optimization, paid ads, social media, websites and AI automation.",
   areaServed: AREAS,
   knowsAbout: ["Search engine optimization", "Generative engine optimization", "Google Ads", "Meta Ads", "Social media marketing", "Web development", "UI/UX design", "Marketing automation"],
+  sameAs: SOCIAL_LINKS.map(l => l.url),
   contactPoint: { "@type": "ContactPoint", contactType: "sales", email: EMAIL, availableLanguage: ["English", "Hindi", "Spanish"] },
 };
 const WEBSITE = { "@type": "WebSite", "@id": SITE_ID, url: SITE_URL + "/", name: BRAND, publisher: { "@id": ORG_ID }, inLanguage: "en" };
@@ -264,6 +266,7 @@ export function llmsTxt() {
     `# ${BRAND}`, "",
     `> ${BRAND} (Qulift) is a digital marketing and web development agency serving businesses in India, the USA, Canada, the UK, Australia, Europe, Africa, Latin America and Asia. Services cover SEO, AI search optimization (AEO/GEO), Google, Meta, LinkedIn and Microsoft Ads, social media marketing, website design and development (WordPress, React, Shopify), UI/UX and graphic design, AI chatbots, marketing automation, content and email marketing, and analytics.`, "",
     `Contact: ${EMAIL}. Free proposals and strategy calls via ${SITE_URL}/contact/. Month-to-month engagements after an initial 3-month commitment for strategy-heavy work; clients own all accounts, data and code.`, "",
+    `Social: ${SOCIAL_LINKS.map(l => `[${l.name}](${l.url})`).join(", ")}.`, "",
     "## Main pages",
     line("Home", "/", "overview, results, process and FAQs"),
     line("Services", "/services/", "every service by category"),

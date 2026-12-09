@@ -1,3 +1,5 @@
+import { Instagram, Facebook, Linkedin } from "lucide-react";
+import { SOCIAL_LINKS } from "../data/social.js";
 import React, { useState, useEffect, useRef } from "react";
 import { lk } from "../router.js";
 import { Sparkles, Globe, Megaphone, MonitorPlay, TrendingUp, MousePointerClick, Palette, Workflow, BarChart3, ChevronRight, MessageCircle, Star, Users, Rocket, LineChart, Zap } from "lucide-react";
@@ -117,4 +119,20 @@ export function shot(src, { eager = false, sizes = "(max-width: 760px) 100vw, 42
     src, srcSet: `${src.replace(/\.jpg$/, "-640.jpg")} 640w, ${src} 1280w`, sizes,
     width: 1280, height: 720, decoding: "async", loading: eager ? "eager" : "lazy",
   };
+}
+
+const SOCIAL_ICONS = { instagram: Instagram, facebook: Facebook, linkedin: Linkedin };
+export function SocialLinks({ size = 17, className = "" }) {
+  return (
+    <div className={`social-links ${className}`}>
+      {SOCIAL_LINKS.map(l => {
+        const Icon = SOCIAL_ICONS[l.key];
+        return (
+          <a key={l.key} className="social-link" href={l.url} target="_blank" rel="noopener me" aria-label={`Qulift Technologies on ${l.name}`} title={l.name}>
+            <Icon size={size} aria-hidden="true" />
+          </a>
+        );
+      })}
+    </div>
+  );
 }
