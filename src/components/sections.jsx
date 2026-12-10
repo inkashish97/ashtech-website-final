@@ -466,18 +466,28 @@ export function CtaBanner({ nav }) {
 
 /* ============================ CONTACT FORM ============================ */
 
-/* Cloudflare Turnstile: loads the widget script once, only on pages that show the form. */
+/* Cloudflare Turnstile: loads the widget script once, only on pages that show the form.
+   "interaction-only" keeps it invisible unless Cloudflare needs the visitor to click. If verification keeps
+   failing (some extensions and privacy settings cause error 300xxx), `failed` lets the enquiry go through anyway
+   so a real lead is never blocked; the server marks those leads as unverified. */
 function useTurnstile(ref) {
   const [token, setToken] = useState("");
+  const [failed, setFailed] = useState(false);
+  const tokenRef = useRef("");
   const widget = useRef(null);
+  const keep = (t) => { tokenRef.current = t || ""; setToken(t || ""); if (t) setFailed(false); };
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !ref.current) return;
     let cancelled = false;
     const render = () => {
       if (cancelled || !ref.current || widget.current != null) return;
+      const theme = ref.current.closest("[data-theme]")?.getAttribute("data-theme") === "dark" ? "dark" : "light";
       widget.current = window.turnstile.render(ref.current, {
-        sitekey: TURNSTILE_SITE_KEY, theme: "auto", size: "flexible",
-        callback: setToken, "expired-callback": () => setToken(""), "error-callback": () => setToken(""),
+        sitekey: TURNSTILE_SITE_KEY, theme, size: "flexible", appearance: "interaction-only",
+        retry: "auto", "retry-interval": 3000, "refresh-expired": "auto",
+        callback: keep, "expired-callback": () => keep(""),
+        "error-callback": () => { keep(""); setFailed(true); },
+        "unsupported-callback": () => setFailed(true),
       });
     };
     if (window.turnstile) render();
@@ -489,17 +499,24 @@ function useTurnstile(ref) {
         const sc = document.createElement("script");
         sc.id = "cf-turnstile-js"; sc.async = true; sc.defer = true;
         sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsLoaded";
+        sc.onerror = () => setFailed(true);
         document.head.appendChild(sc);
       }
     }
     return () => { cancelled = true; if (widget.current != null && window.turnstile) { window.turnstile.remove(widget.current); widget.current = null; } };
   }, [ref]);
-  const reset = () => { setToken(""); if (widget.current != null && window.turnstile) window.turnstile.reset(widget.current); };
-  return [token, reset];
+  const reset = () => { keep(""); if (widget.current != null && window.turnstile) window.turnstile.reset(widget.current); };
+  // Wait briefly for a token that is still being issued; resolves "" if none arrives.
+  const waitForToken = async (ms = 6000) => {
+    const end = Date.now() + ms;
+    while (!tokenRef.current && Date.now() < end) await new Promise(r => setTimeout(r, 250));
+    return tokenRef.current;
+  };
+  return { token, failed, reset, waitForToken };
 }
 
 const SEND_ERRORS = {
-  captcha: "Please complete the security check, then send again.",
+  captcha: "The security check didn't pass. Please tick the box above if shown, then send again.",
   invalid: "Add your name, a valid email, and the service you need — then send again.",
 };
 
@@ -510,7 +527,7 @@ export function ContactForm({ compact }) {
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
   const tsRef = useRef(null);
-  const [tsToken, resetTs] = useTurnstile(tsRef);
+  const ts = useTurnstile(tsRef);
   const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
 
   const submit = async (kind) => {
@@ -520,12 +537,12 @@ export function ContactForm({ compact }) {
     if (!form.service) errs.service = true;
     setErrors(errs); setSendError("");
     if (Object.keys(errs).length || sending) return;
-    if (TURNSTILE_SITE_KEY && !tsToken) { setSendError(SEND_ERRORS.captcha); return; }
     setSending(true);
     try {
+      const turnstileToken = TURNSTILE_SITE_KEY ? (ts.token || await ts.waitForToken(ts.failed ? 0 : 6000)) : "";
       const r = await fetch("/api/contact", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, kind, page: location.pathname, turnstileToken: tsToken }),
+        body: JSON.stringify({ ...form, kind, page: location.pathname, turnstileToken, turnstileFailed: !!TURNSTILE_SITE_KEY && !turnstileToken }),
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.error || "send_failed");
@@ -533,7 +550,7 @@ export function ContactForm({ compact }) {
       (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", form_kind: kind, service: form.service });
     } catch (e) {
       setSendError(SEND_ERRORS[e.message] || "Sorry, your enquiry couldn't be sent. Please try again in a minute, or message us on LinkedIn.");
-      resetTs();
+      ts.reset();
     } finally { setSending(false); }
   };
 
@@ -605,7 +622,7 @@ export function ContactForm({ compact }) {
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
         <label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={set("website")} /></label>
       </div>
-      {TURNSTILE_SITE_KEY && <div ref={tsRef} style={{ marginTop: 18, minHeight: 65 }} />}
+      {TURNSTILE_SITE_KEY && <div ref={tsRef} style={{ marginTop: 14 }} />}
       {Object.keys(errors).length > 0 && (
         <p style={{ color: "#E5484D", fontSize: 13.5, marginTop: 12 }}>{SEND_ERRORS.invalid}</p>
       )}

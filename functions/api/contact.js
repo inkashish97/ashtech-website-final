@@ -29,6 +29,17 @@ function allowedOrigin(request) {
   } catch { return false; }
 }
 
+// Leads sent when the visitor's browser could not complete Turnstile: allowed (a real lead is worth more than
+// a little spam) but limited per IP and marked [unverified]. Best effort, per Cloudflare isolate.
+const unverifiedHits = new Map();
+function unverifiedLimited(ip, perHour = 3) {
+  const now = Date.now(), list = (unverifiedHits.get(ip) || []).filter(t => now - t < 3600000);
+  if (list.length >= perHour) { unverifiedHits.set(ip, list); return true; }
+  list.push(now); unverifiedHits.set(ip, list);
+  if (unverifiedHits.size > 5000) unverifiedHits.clear();
+  return false;
+}
+
 async function turnstileOk(secret, token, ip) {
   if (!secret) return true; // not configured yet: rely on the honeypot only
   if (!token) return false;
@@ -54,7 +65,7 @@ function leadEmail(f, meta) {
   const rows = [
     ["Name", f.name], ["Email", f.email], ["Phone", f.phone], ["Company", f.company], ["Country", f.country],
     ["Service", f.service], ["Budget", f.budget], ["Request type", f.kind === "call" ? "Strategy call" : "Free proposal"],
-    ["Page", f.page], ["Visitor country (IP)", meta.ipCountry], ["Received", meta.when],
+    ["Page", f.page], ["Spam check", meta.unverified ? "Not completed (visitor's browser could not run Cloudflare Turnstile)" : "Passed"], ["Visitor country (IP)", meta.ipCountry], ["Received", meta.when],
   ].filter(([, v]) => v);
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#0A1030">
   <h2 style="margin:0 0 12px">New enquiry from ${esc(f.name)}</h2>
@@ -99,18 +110,24 @@ export async function onRequestPost({ request, env }) {
   if (!f.name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email) || !f.service) return json({ ok: false, error: "invalid" }, 422);
 
   const ip = request.headers.get("CF-Connecting-IP") || "";
-  if (!(await turnstileOk(env.TURNSTILE_SECRET_KEY, body.turnstileToken, ip))) return json({ ok: false, error: "captcha" }, 400);
+  let unverified = false;
+  if (env.TURNSTILE_SECRET_KEY && !body.turnstileToken && body.turnstileFailed === true) {
+    if (unverifiedLimited(ip || "unknown")) return json({ ok: false, error: "captcha" }, 400);
+    unverified = true;
+  } else if (!(await turnstileOk(env.TURNSTILE_SECRET_KEY, body.turnstileToken, ip))) {
+    return json({ ok: false, error: "captcha" }, 400);
+  }
   if (!env.RESEND_API_KEY) return json({ ok: false, error: "not_configured" }, 503);
 
   const from = env.MAIL_FROM || DEFAULT_FROM;
   const to = (env.LEAD_TO || DEFAULT_TO).split(",").map(s => s.trim()).filter(Boolean);
-  const meta = { ipCountry: request.cf?.country || "", when: new Date().toUTCString() };
+  const meta = { ipCountry: request.cf?.country || "", when: new Date().toUTCString(), unverified };
 
   try {
     const lead = leadEmail(f, meta);
     await sendEmail(env.RESEND_API_KEY, {
       from, to, reply_to: f.email,
-      subject: `New lead: ${f.name}${f.company ? ` (${f.company})` : ""} — ${f.service}`,
+      subject: `${unverified ? "[unverified] " : ""}New lead: ${f.name}${f.company ? ` (${f.company})` : ""} — ${f.service}`,
       html: lead.html, text: lead.text,
     });
   } catch (e) {
