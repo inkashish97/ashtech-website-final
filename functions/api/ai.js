@@ -6,10 +6,14 @@
    Abuse limits: own-site origin + tool header, small bodies, capped output, and a per-IP minute limit.
    On the Workers Free plan, usage past the daily free allowance fails instead of being billed. */
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
-const LABEL = "Llama 3.1 8B (Qulift cloud)";
+// Tried in order: if Cloudflare retires a model (error 5028) or it is unavailable, the next one is used.
+const MODELS = [
+  ["@cf/meta/llama-3.1-8b-instruct-fp8", "Llama 3.1 8B (Qulift cloud)"],
+  ["@cf/meta/llama-3.2-3b-instruct", "Llama 3.2 3B (Qulift cloud)"],
+  ["@cf/meta/llama-4-scout-17b-16e-instruct", "Llama 4 Scout (Qulift cloud)"],
+];
 const MAX_BODY = 24000, MAX_CHARS = 20000, MAX_MESSAGES = 6, MAX_TOKENS = 1024;
-const PER_MINUTE = 6; // per IP, per Cloudflare location; the Cloudflare rate-limit rule backs this up
+const PER_MINUTE = 6; // per IP, per Cloudflare location (best effort; the Free plan daily cap is the hard limit)
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
@@ -35,7 +39,7 @@ function limited(ip) {
 }
 
 export function onRequestGet({ env }) {
-  return env.AI ? json({ ok: true, model: MODEL, label: LABEL }) : json({ ok: false, error: "not_configured" }, 503);
+  return env.AI ? json({ ok: true, model: MODELS[0][0], label: MODELS[0][1] }) : json({ ok: false, error: "not_configured" }, 503);
 }
 
 export async function onRequestPost({ request, env }) {
@@ -53,14 +57,20 @@ export async function onRequestPost({ request, env }) {
   const chars = messages.reduce((n, m) => n + m.content.length, 0);
   if (!messages.length || chars > MAX_CHARS) return json({ ok: false, error: "bad_request" }, 400);
 
-  try {
-    const stream = await env.AI.run(MODEL, { messages, stream: true, max_tokens: MAX_TOKENS, temperature: 0.4 });
-    return new Response(stream, { headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" } });
-  } catch (e) {
-    console.error("workers ai failed", e.message);
-    const quota = /limit|quota|neuron|429/i.test(e.message);
-    return json({ ok: false, error: quota ? "daily_limit" : "ai_failed" }, quota ? 429 : 502);
+  let last = "";
+  for (const [model, label] of MODELS) {
+    try {
+      const stream = await env.AI.run(model, { messages, stream: true, max_tokens: MAX_TOKENS, temperature: 0.4 });
+      return new Response(stream, { headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-AI-Model": label } });
+    } catch (e) {
+      last = String(e && e.message || e);
+      console.error("workers ai failed", model, last);
+      if (/neuron|daily|allocation|quota|rate limit|429/i.test(last)) return json({ ok: false, error: "daily_limit" }, 429);
+      if (!/5028|deprecat|not found|no such model|5007|unknown model/i.test(last)) break; // a real error: don't burn more quota
+    }
   }
+  // 500, not 502: Cloudflare replaces 502 bodies with its own error page.
+  return json({ ok: false, error: "ai_failed" }, 500);
 }
 
 export const onRequest = () => json({ ok: false, error: "method_not_allowed" }, 405);
