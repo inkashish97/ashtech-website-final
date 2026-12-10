@@ -12,6 +12,8 @@ import { BlogPage } from "./pages/Blog.jsx";
 import { BlogPostPage } from "./pages/BlogPost.jsx";
 import { FaqPage } from "./pages/Faq.jsx";
 import { ContactPage } from "./pages/Contact.jsx";
+import { LegalPage } from "./pages/Legal.jsx";
+import { CookieBanner } from "./components/consent.jsx";
 
 import { pathFor, routeFor, lk } from "./router.js";
 import { getSeo, routeExists, NOT_FOUND_SEO } from "./seo/meta.js";
@@ -60,7 +62,10 @@ export default function App({ initialRoute }) {
   }, []);
 
   const { page, param } = route;
-  const seo = useMemo(() => (page === "404" ? NOT_FOUND_SEO : getSeo(route)), [page, param]);
+  // Bumped when a lazily loaded service page finishes loading, so its FAQ schema is added to <head>.
+  const [contentTick, setContentTick] = useState(0);
+  const bumpContent = useCallback(() => setContentTick(t => t + 1), []);
+  const seo = useMemo(() => (page === "404" ? NOT_FOUND_SEO : getSeo(route)), [page, param, contentTick]);
   useSeo(seo);
 
   return (
@@ -69,7 +74,7 @@ export default function App({ initialRoute }) {
       <main id="main">
         {page === "home" && <HomePage nav={nav} />}
         {page === "services" && <ServicesIndexPage nav={nav} />}
-        {page === "service" && <ServicePage slug={param} nav={nav} />}
+        {page === "service" && <ServicePage slug={param} nav={nav} onContent={bumpContent} />}
         {page === "about" && <AboutPage nav={nav} />}
         {page === "portfolio" && <PortfolioPage nav={nav} />}
         {page === "case-studies" && <CaseStudiesPage nav={nav} />}
@@ -79,10 +84,12 @@ export default function App({ initialRoute }) {
         {page === "case-study" && <CaseStudyPage slug={param} nav={nav} />}
         {page === "faq" && <FaqPage nav={nav} />}
         {page === "contact" && <ContactPage nav={nav} />}
+        {["privacy-policy", "terms", "cookie-policy"].includes(page) && <LegalPage slug={page} nav={nav} />}
         {page === "404" && <NotFoundPage nav={nav} />}
       </main>
       <Footer nav={nav} />
       <Floaters nav={nav} />
+      <CookieBanner nav={nav} />
     </div>
   );
 }

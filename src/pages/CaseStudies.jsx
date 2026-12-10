@@ -20,7 +20,7 @@ export function CaseStudiesPage({ nav }) {
                     <span className="tag">{d.client.tag}</span>
                     <img className="folio-img" {...shot(d.img)} alt={`${d.client.name} website — ${d.client.services.join(", ")} case study by Qulift Technologies`} style={{ height: 220 }} />
                   </div>
-                  <div style={{ padding: "20px 26px 0", fontFamily: "Sora", fontWeight: 800, fontSize: 22, letterSpacing: "-.01em" }}>{d.client.name}</div>
+                  <div style={{ padding: "20px 26px 0", fontFamily: "var(--font-head)", fontWeight: 800, fontSize: 22, letterSpacing: "-.01em" }}>{d.client.name}</div>
                   <div style={{ padding: 26, display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                       {d.client.services.map(sv => <span key={sv} className="mono" style={{ fontSize: 11, border: "1px solid var(--border)", borderRadius: 999, padding: "4px 10px", color: "var(--muted)" }}>{sv}</span>)}

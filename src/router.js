@@ -7,6 +7,7 @@ const STATIC = {
   home: "/", services: "/services/", about: "/about/", portfolio: "/portfolio/",
   "case-studies": "/case-studies/", industries: "/industries/", blog: "/blog/",
   faq: "/faq/", contact: "/contact/",
+  "privacy-policy": "/privacy-policy/", terms: "/terms/", "cookie-policy": "/cookie-policy/",
 };
 
 export function pathFor(page, param = null) {

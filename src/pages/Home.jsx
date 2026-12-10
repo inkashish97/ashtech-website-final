@@ -1,6 +1,8 @@
 import React from "react";
-import { CaseStudiesSection, ContactSection, CtaBanner, FaqSection, Hero, IndustriesSection, LogoMarquee, PortfolioSection, ProcessSection, ResultsSection, SeoToolSection, ServicesSection, TestimonialsSection, WhySection } from "../components/sections.jsx";
+import { CaseStudiesSection, ContactSection, FaqSection, Hero, IndustriesSection, LogoMarquee, ProcessSection, ResultsSection, SeoToolSection, ServicesSection, TestimonialsSection, WhySection } from "../components/sections.jsx";
 
+/* Order: hero, trusted clients, the free SEO audit tool, services and case studies, then how we work,
+   social proof, sectors, FAQs and the enquiry form. */
 export function HomePage({ nav }) {
   return (
     <>
@@ -8,15 +10,13 @@ export function HomePage({ nav }) {
       <LogoMarquee />
       <SeoToolSection />
       <ServicesSection nav={nav} />
-      <WhySection />
-      <IndustriesSection nav={nav} />
-      <ProcessSection />
-      <ResultsSection />
-      <PortfolioSection nav={nav} />
-      <TestimonialsSection />
       <CaseStudiesSection nav={nav} />
+      <ResultsSection />
+      <ProcessSection />
+      <WhySection />
+      <TestimonialsSection />
+      <IndustriesSection nav={nav} />
       <FaqSection showMore nav={nav} />
-      <CtaBanner nav={nav} />
       <ContactSection />
     </>
   );

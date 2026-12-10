@@ -6,7 +6,7 @@ export const post = {
   "date": "Jun 19, 2026",
   "mins": 6,
   "author": "Qulift Editorial Team",
-  "grad": "linear-gradient(135deg,#0FB5A6,#4C4DDC)",
+  "grad": "linear-gradient(135deg,#3B82F6,#2453F5)",
   "excerpt": "The honest answer is 'it depends on where your customer is' — here's a practical framework for choosing where your first ad dollar goes.",
   "sections": [
     {

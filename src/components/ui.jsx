@@ -116,7 +116,8 @@ export function PageHero({ crumbs, title, lead, body, aside, nav, children }) {
 /* Responsive, CLS-safe props for portfolio screenshots (1280px originals + 640px versions). */
 export function shot(src, { eager = false, sizes = "(max-width: 760px) 100vw, 420px" } = {}) {
   return {
-    src, srcSet: `${src.replace(/\.jpg$/, "-640.jpg")} 640w, ${src} 1280w`, sizes,
+    // WebP for every modern browser; the JPG in src is the fallback for anything that can't use srcset.
+    src, srcSet: `${src.replace(/\.jpg$/, "-640.webp")} 640w, ${src.replace(/\.jpg$/, ".webp")} 1280w`, sizes,
     width: 1280, height: 720, decoding: "async", loading: eager ? "eager" : "lazy",
   };
 }

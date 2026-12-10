@@ -17,10 +17,11 @@ export const PROCESS = [
 ];
 
 export const STATS = [
-  { n: 312, suffix: "%", label: "Avg. organic traffic growth" },
-  { n: 4.8, suffix: "x", label: "Average return on ad spend", decimals: 1 },
-  { n: 850, suffix: "+", label: "Projects delivered" },
-  { n: 97, suffix: "%", label: "Client retention rate" },
+  // Only facts we can stand behind. Replace with verified client results when available.
+  { n: 7, suffix: "", label: "Target markets served" },
+  { n: 30, suffix: "+", label: "Specialist services" },
+  { n: 8, suffix: "", label: "Published client case studies" },
+  { n: 1, suffix: " day", label: "Proposal turnaround" },
 ];
 
 export const FULL_FAQS = [
@@ -72,5 +73,5 @@ export const BOT_REPLIES = {
   "Get a proposal": "Perfect — I'll take you to our proposal form. Fill in your goals and budget and our strategists will send a custom plan within one business day.",
   "Schedule a consultation": "Our free 30-minute strategy calls cover your goals, competitors, and the channels we'd prioritize. Head to the contact page and hit 'Book Strategy Call' to pick a slot.",
   "Learn about services": "We offer 30 services across five areas: SEO (including AI SEO & GEO), Paid Advertising, Social Media, Web Development, and AI & Automation. Open the Services menu to explore any of them in detail.",
-  "Connect with a human": "Of course! Email us at hello@qulift.com or WhatsApp +91 98765 43210 — a real strategist (not a bot) replies within business hours.",
+  "Connect with a human": "Of course! Email us at hello@qulift.com — a real strategist (not a bot) replies within business hours.",
 };

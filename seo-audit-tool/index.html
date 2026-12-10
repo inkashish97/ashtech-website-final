@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Consent Mode v2 defaults: opt-in for EU/EEA, UK and Switzerland; opt-out elsewhere. Must run before GTM. -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('set','ads_data_redaction',true);
+try{var c=JSON.parse(localStorage.getItem('qulift-consent')||'null');if(c){var v=c.analytics?'granted':'denied';gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});}}catch(e){}</script>
 <!-- Google Tag Manager (only on the live domain, so local testing doesn't pollute analytics) -->
 <script>if(/(^|\.)qulift\.com$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -16,7 +22,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-MC2C3X6F');}</script>
 <!-- End Google Tag Manager -->
 <title>Free SEO Audit Tool — On-Page, Technical & AI SEO | Qulift</title>
-<meta name="description" content="Free all-in-one SEO audit: on-page, technical, content, keywords, backlinks, AI visibility, social tags, accessibility and local SEO, with private AI recommendations from a local model.">
+<meta name="description" content="Free SEO audit tool: check on-page, technical, content, backlinks, AI visibility, accessibility and local SEO for any URL, with private AI recommendations.">
 <link rel="canonical" href="https://qulift.com/seo-audit-tool/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="keywords" content="free SEO audit tool, website SEO checker, on-page SEO checker, technical SEO audit, AI visibility checker">
@@ -50,21 +56,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @keyframes spin { to { transform: rotate(360deg); } }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; }
-  .brand-grad { background: linear-gradient(120deg, #4C4DDC 0%, #7A5AF8 52%, #0FB5A6 100%); }
-  .grad-text { background: linear-gradient(120deg, #4C4DDC 0%, #7A5AF8 52%, #0FB5A6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand-grad { background: linear-gradient(120deg, #1E5BFF 0%, #4A47F6 50%, #7A3CFF 100%); }
+  .grad-text { background: linear-gradient(120deg, #2453F5 0%, #7A3CFF 52%, #3B82F6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero-bg { position: absolute; inset: 0; background:
       radial-gradient(700px 380px at 12% 0%, rgba(76,77,220,.14), transparent 70%),
       radial-gradient(600px 360px at 90% 10%, rgba(15,181,166,.14), transparent 70%),
       radial-gradient(500px 300px at 50% 100%, rgba(122,90,248,.10), transparent 70%); }
   .hero-bg::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(15,23,42,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.04) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); }
-  .eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #4C4DDC; }
+  .eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2453F5; }
   .feat { display: flex; gap: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; transition: transform .2s, box-shadow .2s; }
   .feat:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(18,20,43,.08); }
   .feat h3 { font-weight: 700; color: #0f172a; font-size: 15.5px; }
   .feat p { font-size: 13.5px; color: #64748b; margin-top: 2px; }
   .feat-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
   .feat-ic svg { width: 21px; height: 21px; }
-  .tick { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #4C4DDC; background: #ECECFC; }
+  .tick { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #2453F5; background: #ECECFC; }
   .mock-bar { display: grid; grid-template-columns: 84px 1fr 26px; align-items: center; gap: 10px; color: #475569; }
   .mock-bar > div { height: 8px; border-radius: 99px; background: #f1f5f9; overflow: hidden; }
   .mock-bar i { display: block; height: 100%; border-radius: 99px; }
@@ -73,11 +79,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .step-n { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: #0FA396; letter-spacing: .08em; }
   .step h3 { margin-top: 8px; font-size: 18px; font-weight: 700; color: #0f172a; }
   .step p { margin-top: 6px; font-size: 14px; color: #64748b; }
-  .btn-grad { display: inline-flex; align-items: center; gap: 8px; border-radius: 12px; padding: 12px 22px; font-weight: 600; font-size: 14px; color: #fff; background: linear-gradient(120deg, #4C4DDC 0%, #7A5AF8 52%, #0FB5A6 100%); box-shadow: 0 10px 24px rgba(76,77,220,.3); transition: transform .2s; }
+  .btn-grad { display: inline-flex; align-items: center; gap: 8px; border-radius: 12px; padding: 12px 22px; font-weight: 600; font-size: 14px; color: #fff; background: linear-gradient(120deg, #2453F5 0%, #7A3CFF 52%, #3B82F6 100%); box-shadow: 0 10px 24px rgba(76,77,220,.3); transition: transform .2s; }
   .btn-grad:hover { transform: translateY(-2px); }
   .faq { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0 18px; }
   .faq summary { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; font-weight: 600; color: #0f172a; }
-  .faq summary .chev { font-size: 20px; line-height: 1; color: #4C4DDC; }
+  .faq summary .chev { font-size: 20px; line-height: 1; color: #2453F5; }
   .faq[open] summary .chev { transform: rotate(45deg); }
   .faq p { padding-bottom: 16px; font-size: 14px; color: #475569; }
   #results:not(.hidden) { padding-top: 8px; padding-bottom: 8px; }
@@ -100,7 +106,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <header class="bg-white/85 backdrop-blur border-b border-slate-200/80 sticky top-0 z-30">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
     <a href="#top" class="flex items-center gap-2 min-w-0">
-      <img src="/brand/qulift-mark-128.png" alt="Qulift Technologies" width="36" height="36" class="w-9 h-9 shrink-0">
+      <img src="/brand/qulift-mark-128.webp" alt="Qulift Technologies" width="36" height="36" class="w-9 h-9 shrink-0">
       <div class="min-w-0">
         <div class="font-semibold text-slate-900 leading-tight truncate">SEO Audit Tool</div>
         <div class="text-xs text-slate-500 leading-tight">by Qulift Technologies</div>
@@ -327,7 +333,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="absolute -inset-6 brand-grad opacity-10 blur-3xl rounded-[40px]"></div>
       <div class="relative bg-white rounded-2xl border border-slate-200 shadow-2xl shadow-indigo-900/10 p-5 sm:p-6">
         <div class="flex items-center gap-5">
-          <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0"><circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#mockg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="72" transform="rotate(-90 60 60)"/><defs><linearGradient id="mockg" x1="0" x2="1"><stop offset="0" stop-color="#4C4DDC"/><stop offset="1" stop-color="#0FB5A6"/></linearGradient></defs><text x="60" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="#0f172a">77</text><text x="60" y="78" text-anchor="middle" font-size="11" fill="#64748b">/ 100</text></svg>
+          <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0"><circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#mockg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="72" transform="rotate(-90 60 60)"/><defs><linearGradient id="mockg" x1="0" x2="1"><stop offset="0" stop-color="#2453F5"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><text x="60" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="#0f172a">77</text><text x="60" y="78" text-anchor="middle" font-size="11" fill="#64748b">/ 100</text></svg>
           <div class="min-w-0">
             <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Overall SEO score</div>
             <div class="text-lg font-bold text-slate-900">Good, with quick wins</div>
@@ -398,7 +404,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <footer class="border-t border-slate-200 bg-white">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row gap-3 md:items-center justify-between text-xs text-slate-500">
-    <div>© <span id="year">2026</span> Qulift Technologies · SEO Audit Tool · <a href="https://www.instagram.com/qulift/" target="_blank" rel="noopener me" class="hover:text-indigo-600">Instagram</a> · <a href="https://www.facebook.com/qulift/" target="_blank" rel="noopener me" class="hover:text-indigo-600">Facebook</a> · <a href="https://www.linkedin.com/company/qulift" target="_blank" rel="noopener me" class="hover:text-indigo-600">LinkedIn</a></div>
+    <div>© <span id="year">2026</span> Qulift Technologies · SEO Audit Tool · <a href="/privacy-policy/" class="hover:text-indigo-600">Privacy</a> · <a href="/terms/" class="hover:text-indigo-600">Terms</a> · <a href="https://www.instagram.com/qulift/" target="_blank" rel="noopener me" class="hover:text-indigo-600">Instagram</a> · <a href="https://www.facebook.com/qulift/" target="_blank" rel="noopener me" class="hover:text-indigo-600">Facebook</a> · <a href="https://www.linkedin.com/company/qulift" target="_blank" rel="noopener me" class="hover:text-indigo-600">LinkedIn</a></div>
     <p class="md:max-w-2xl md:text-right">Pasted HTML never leaves your browser. AI runs locally through Ollama. URL audits fetch pages directly through the local helper (or a public proxy when it is not running) and, if enabled, use Google PageSpeed Insights.</p>
   </div>
 </footer>
@@ -472,5 +478,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="js/builtin.js?v=13"></script>
 <script src="js/sample.js?v=13"></script>
 <script src="js/ui.js?v=13"></script>
+
+<!-- Cookie consent (shares the qulift-consent choice with the main site) -->
+<div id="cookieBanner" class="hidden fixed left-3 right-3 bottom-3 sm:left-4 sm:right-auto sm:max-w-md z-50 bg-white border border-slate-200 rounded-2xl shadow-xl p-4" role="dialog" aria-label="Cookie preferences">
+  <p class="text-sm text-slate-600">We use essential storage to run this tool and, with your permission, analytics and advertising cookies. <a href="/cookie-policy/" class="text-indigo-600 underline">Cookie Policy</a></p>
+  <div class="flex gap-2 mt-3">
+    <button type="button" data-consent="0" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:border-indigo-500">Reject non-essential</button>
+    <button type="button" data-consent="1" class="px-4 py-2 rounded-xl brand-grad text-white text-sm font-semibold">Accept all</button>
+  </div>
+</div>
+<script>
+(function(){var b=document.getElementById('cookieBanner');var k='qulift-consent';var c=null;try{c=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
+if(!c)b.classList.remove('hidden');
+b.addEventListener('click',function(e){var t=e.target.closest('[data-consent]');if(!t)return;var g=t.getAttribute('data-consent')==='1',v=g?'granted':'denied';
+try{localStorage.setItem(k,JSON.stringify({analytics:g,ads:g,ts:new Date().toISOString()}));}catch(err){}
+gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});dataLayer.push({event:'consent_update',consent_analytics:v,consent_ads:v});b.classList.add('hidden');});})();
+</script>
 </body>
 </html>

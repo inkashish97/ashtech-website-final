@@ -13,7 +13,7 @@ export const study = {
     ],
     "tag": "SEO + Social",
     "desc": "Search visibility and social content for a beauty collective — bringing bookings in through Google and Instagram alike.",
-    "grad": "linear-gradient(135deg,#7A5AF8,#0FB5A6)"
+    "grad": "linear-gradient(135deg,#7A3CFF,#3B82F6)"
   },
   "img": "/portfolio/mandalin-collective-beauty.jpg",
   "overview": "Search visibility and social content for a beauty collective — bringing bookings in through Google and Instagram alike.",

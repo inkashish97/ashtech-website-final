@@ -334,9 +334,10 @@ export const PRICING_TIERS = [
 ];
 
 export const FEATURED_SERVICES = [
-  { slug: "search-engine-optimization", name: "Search Engine Optimization", desc: "Rank for the searches your buyers make — on Google and inside AI answers.", grad: "linear-gradient(135deg,#4C4DDC,#7A5AF8)" },
-  { slug: "google-ads-management", name: "Paid Advertising", desc: "Google, Meta, LinkedIn & Microsoft ads accountable to one number: cost per customer.", grad: "linear-gradient(135deg,#0FB5A6,#4C4DDC)" },
-  { slug: "website-design-development", name: "Website Design & Development", desc: "Fast, conversion-first websites engineered to rank from day one.", grad: "linear-gradient(135deg,#7A5AF8,#F5A524)" },
-  { slug: "ai-chatbot-development", name: "AI & Automation", desc: "Chatbots, workflows, and AI search visibility with measurable ROI.", grad: "linear-gradient(135deg,#F5A524,#0FB5A6)" },
-  { slug: "graphic-design", name: "Graphic Design", desc: "Logos, branding, social creatives, and collateral that build recognition.", grad: "linear-gradient(135deg,#4C4DDC,#0FB5A6)" },
+  { slug: "search-engine-optimization", name: "Search Engine Optimization", desc: "Rank for the searches your buyers make — on Google and inside AI answers.", grad: "linear-gradient(135deg,#2453F5,#7A3CFF)" },
+  { slug: "google-ads-management", name: "Paid Advertising", desc: "Google, Meta, LinkedIn & Microsoft ads accountable to one number: cost per customer.", grad: "linear-gradient(135deg,#3B82F6,#2453F5)" },
+  { slug: "social-media-marketing", name: "Social Media Marketing", desc: "Instagram, Facebook, LinkedIn & YouTube content and community that build brand and pipeline.", grad: "linear-gradient(135deg,#7A3CFF,#2453F5)" },
+  { slug: "website-design-development", name: "Website Design & Development", desc: "Fast, conversion-first websites engineered to rank from day one.", grad: "linear-gradient(135deg,#7A3CFF,#F5A524)" },
+  { slug: "ai-chatbot-development", name: "AI & Automation", desc: "Chatbots, workflows, and AI search visibility with measurable ROI.", grad: "linear-gradient(135deg,#F5A524,#3B82F6)" },
+  { slug: "graphic-design", name: "Graphic Design", desc: "Logos, branding, social creatives, and collateral that build recognition.", grad: "linear-gradient(135deg,#2453F5,#3B82F6)" },
 ];

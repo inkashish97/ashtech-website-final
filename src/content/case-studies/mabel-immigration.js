@@ -14,7 +14,7 @@ export const study = {
     ],
     "tag": "Web + SEO + Social",
     "desc": "Full digital presence for an immigration consultancy — a modern website, search visibility for high-intent visa queries, and a social pipeline that builds trust with applicants.",
-    "grad": "linear-gradient(135deg,#4C4DDC,#7A5AF8)"
+    "grad": "linear-gradient(135deg,#2453F5,#7A3CFF)"
   },
   "img": "/portfolio/mabel-immigration.jpg",
   "overview": "Full digital presence for an immigration consultancy — a modern website, search visibility for high-intent visa queries, and a social pipeline that builds trust with applicants.",

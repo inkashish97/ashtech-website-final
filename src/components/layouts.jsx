@@ -5,6 +5,7 @@ import { CtaBanner, FaqSection, ProcessSection, TestimonialsSection } from "./se
 import { PageHero, Reveal, SectionHead, ServiceArt, shot } from "./ui.jsx";
 import { PRICING_TIERS, ALL_SERVICES } from "../data/services.js";
 import { BLOG_POSTS } from "../content/blog/index.js";
+import { SERVICE_SEO } from "../data/serviceSeo.js";
 
 /* Internal links between blog posts and the services they discuss. */
 const TAG_SERVICES = {
@@ -25,7 +26,7 @@ export function ServiceLayout({ s, c, cat, related, nav }) {
     <>
       <PageHero nav={nav}
         crumbs={[{ label: "Services", page: "services" }, { label: s.name }]}
-        title={<>{s.name} <span className="grad-text">that pays for itself</span></>}
+        title={<>{(SERVICE_SEO[s.slug] || {}).h1 || s.name} <span className="grad-text">{(SERVICE_SEO[s.slug] || {}).accent || "that pays for itself"}</span></>}
         lead={s.blurb} body={[c.intro, c.audience]} aside={<ServiceArt s={s} />}>
         <a className="btn btn-primary" {...lk(nav, "contact")}>Get Free Proposal <ArrowRight size={16} /></a>
         <a className="btn btn-ghost" {...lk(nav, "contact")}>Book Strategy Call</a>
@@ -225,7 +226,7 @@ export function CaseStudyLayout({ d, others, nav }) {
   return (
     <>
       <PageHero nav={nav} crumbs={[{ label: "Case Studies", page: "case-studies" }, { label: d.client.name }]}
-        title={<>{d.client.name} <span className="grad-text">case study</span></>} lead={d.overview}>
+        title={<>{d.client.name} <span className="grad-text">{d.client.services.length > 2 ? d.client.services.slice(0, -1).join(", ") + " & " + d.client.services.at(-1) : d.client.services.join(" & ")} case study</span></>} lead={d.overview}>
         <a className="btn btn-primary" href={d.client.url} target="_blank" rel="noopener noreferrer">Visit website <ArrowUpRight size={16} /></a>
         <a className="btn btn-ghost" {...lk(nav, "contact")}>Start your project</a>
       </PageHero>

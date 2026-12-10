@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import { lk } from "../router.js";
-import { Bot, Menu, X, Sun, Moon, ChevronDown, ChevronRight, ArrowRight, MessageCircle, ArrowUp, CheckCircle2, Send } from "lucide-react";
+import { Bot, Menu, X, Sun, Moon, ChevronDown, ChevronRight, ArrowRight, ArrowUp, CheckCircle2, Send } from "lucide-react";
 import { SERVICE_CATEGORIES } from "../data/services.js";
 import { BOT_REPLIES, NAV_PAGES } from "../data/site.js";
 import { SocialLinks } from "./ui.jsx";
+import { openCookieSettings } from "./consent.jsx";
 
 export function Nav({ nav, page, theme, setTheme }) {
   const [scrolled, setScrolled] = useState(false);
@@ -27,8 +28,8 @@ export function Nav({ nav, page, theme, setTheme }) {
       <header className={`nav ${scrolled ? "scrolled" : ""}`}>
         <div className="wrap nav-inner">
           <a className="logo site-logo" {...lk(go, "home")} aria-label="Qulift Technologies home">
-            <img className="logo-light" src="/brand/qulift-logo.png" alt="Qulift Technologies" width="142" height="38" fetchpriority="high" />
-            <img className="logo-dark" src="/brand/qulift-logo-white.png" alt="" aria-hidden="true" width="142" height="38" />
+            <img className="logo-light" src="/brand/qulift-logo.webp" alt="Qulift Technologies" width="142" height="38" fetchpriority="high" />
+            <img className="logo-dark" src="/brand/qulift-logo-white.webp" alt="" aria-hidden="true" width="142" height="38" />
           </a>
 
           <nav className="nav-links" style={{ position: "relative" }}>
@@ -129,8 +130,8 @@ export function Footer({ nav }) {
         <div className="footer-grid">
           <div>
             <a className="logo site-logo footer-logo" {...lk(nav, "home")} aria-label="Qulift Technologies home">
-              <img className="logo-light" src="/brand/qulift-logo-tagline.png" alt="Qulift Technologies — Elevate What's Possible" width="200" height="64" loading="lazy" />
-              <img className="logo-dark" src="/brand/qulift-logo-tagline-white.png" alt="" aria-hidden="true" width="200" height="64" loading="lazy" />
+              <img className="logo-light" src="/brand/qulift-logo-tagline.webp" alt="Qulift Technologies — Elevate What's Possible" width="200" height="64" loading="lazy" />
+              <img className="logo-dark" src="/brand/qulift-logo-tagline-white.webp" alt="" aria-hidden="true" width="200" height="64" loading="lazy" />
             </a>
             <p style={{ color: "var(--muted)", fontSize: 14, marginTop: 12, maxWidth: 260 }}>
               A data-driven digital marketing and AI solutions agency helping ambitious brands rank higher, convert better, and scale faster.
@@ -158,7 +159,13 @@ export function Footer({ nav }) {
         </div>
         <div style={{ borderTop: "1px solid var(--border)", marginTop: 44, paddingTop: 22, display: "flex", justifyContent: "space-between", gap: 14, flexWrap: "wrap", color: "var(--faint)", fontSize: 13 }}>
           <span>© 2026 Qulift Technologies. All rights reserved.</span>
-          <span className="mono" style={{ fontSize: 11.5 }}>Privacy · Terms · Sitemap</span>
+          <span className="footer-legal">
+            <a {...lk(nav, "privacy-policy")}>Privacy Policy</a>
+            <a {...lk(nav, "terms")}>Terms</a>
+            <a {...lk(nav, "cookie-policy")}>Cookie Policy</a>
+            <button type="button" onClick={openCookieSettings}>Cookie settings</button>
+            <a href="/sitemap.xml">Sitemap</a>
+          </span>
         </div>
       </div>
     </footer>
@@ -186,7 +193,7 @@ export function Chatbot({ open, setOpen, nav }) {
       <div className="chat-head">
         <span style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(255,255,255,.2)", display: "grid", placeItems: "center" }}><Bot size={19} /></span>
         <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 700, fontFamily: "Sora", fontSize: 15 }}>Qulift Assistant</div>
+          <div style={{ fontWeight: 700, fontFamily: "var(--font-head)", fontSize: 15 }}>Qulift Assistant</div>
           <div style={{ fontSize: 12, opacity: .85 }}>Typically replies instantly</div>
         </div>
         <button onClick={() => setOpen(false)} style={{ background: "none", border: "none", color: "#fff" }} aria-label="Close chat"><X size={19} /></button>
@@ -220,11 +227,11 @@ export function Floaters({ nav }) {
         {showTop && (
           <button className="fab fab-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><ArrowUp size={18} /></button>
         )}
-        <button className="fab fab-wa" aria-label="WhatsApp us" title="WhatsApp us"><MessageCircle size={23} /></button>
+        {/* WhatsApp button returns once a real business number is set (the old one was a placeholder). */}
         <button className="fab fab-bot" aria-label="Open chat assistant" onClick={() => setChatOpen(o => !o)}>{chatOpen ? <X size={22} /> : <Bot size={23} />}</button>
       </div>
       <div className="consult-bar">
-        <span style={{ fontWeight: 700, fontFamily: "Sora", fontSize: 14 }}>Free growth consultation</span>
+        <span style={{ fontWeight: 700, fontFamily: "var(--font-head)", fontSize: 14 }}>Free growth consultation</span>
         <a className="btn btn-primary btn-sm" {...lk(nav, "contact")}>Book now <ArrowRight size={14} /></a>
       </div>
     </>

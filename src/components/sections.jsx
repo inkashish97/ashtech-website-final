@@ -55,27 +55,27 @@ export function SerpDemo() {
         <svg viewBox="0 0 300 60" width="100%" height="60">
           <defs>
             <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#4C4DDC" /><stop offset="100%" stopColor="#0FB5A6" />
+              <stop offset="0%" stopColor="#2453F5" /><stop offset="100%" stopColor="#3B82F6" />
             </linearGradient>
             <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0FB5A6" stopOpacity=".22" /><stop offset="100%" stopColor="#0FB5A6" stopOpacity="0" />
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity=".22" /><stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path d="M0,52 C40,50 60,44 90,40 C130,34 150,30 190,20 C230,10 260,8 300,4 L300,60 L0,60 Z" fill="url(#fill)" />
           <path d="M0,52 C40,50 60,44 90,40 C130,34 150,30 190,20 C230,10 260,8 300,4" fill="none" stroke="url(#lg)" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="300" cy="4" r="4" fill="#0FB5A6" />
+          <circle cx="300" cy="4" r="4" fill="#3B82F6" />
         </svg>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--faint)" }} className="mono">
-          <span>ORGANIC TRAFFIC</span><span style={{ color: "var(--accent)", fontWeight: 600 }}>▲ 312% YoY</span>
+          <span>ORGANIC TRAFFIC</span><span style={{ color: "var(--accent)", fontWeight: 600 }}>▲ Trending up</span>
         </div>
       </div>
       <div className="serp-float" style={{ top: -18, right: -14 }}>
         <span style={{ width: 32, height: 32, borderRadius: 10, background: "var(--accent-soft)", color: "var(--accent)", display: "grid", placeItems: "center" }}><Target size={16} /></span>
-        4.8x ROAS
+        ROAS tracked weekly
       </div>
       <div className="serp-float" style={{ bottom: -16, left: -14, animationDelay: "1.4s" }}>
         <span style={{ width: 32, height: 32, borderRadius: 10, background: "var(--primary-soft)", color: "var(--primary)", display: "grid", placeItems: "center" }}><Bot size={16} /></span>
-        AI cited · 214 answers
+        Cited in AI answers
       </div>
     </div>
   );
@@ -87,23 +87,23 @@ export function Hero({ nav }) {
       <div className="hero-bg" />
       <div className="wrap hero-grid">
         <Reveal>
-          <span className="hero-pill"><span className="pulse-dot" /> Accepting 4 new growth partners this quarter</span>
+          <span className="hero-pill"><span className="pulse-dot" /> USA · UK · Canada · Australia · Singapore · Finland · India</span>
           <h1>
-            Grow your business with <span className="grad-text">data-driven marketing</span> & AI solutions
+            Digital marketing, <span className="grad-text">SEO & web development</span> agency for growing brands
           </h1>
           <p className="lead" style={{ fontSize: 18 }}>
-            We help startups, SMBs, and enterprises increase traffic, generate qualified leads,
-            and scale revenue through SEO, paid advertising, web development, AI automation,
-            and performance marketing.
+            We help businesses in the USA, UK, Canada, Australia, Singapore, Finland and India
+            win more customers through SEO and AI search visibility, Google and Meta ads,
+            conversion-focused websites and marketing automation.
           </p>
           <div style={{ display: "flex", gap: 14, marginTop: 30, flexWrap: "wrap" }}>
             <a className="btn btn-primary" {...lk(nav, "contact")}>Get a Free Proposal <ArrowRight size={17} /></a>
             <a className="btn btn-ghost" {...lk(nav, "services")}>Explore Services</a>
           </div>
           <div className="hero-stats">
-            <div className="hero-stat"><b>850+</b><span>Projects delivered</span></div>
-            <div className="hero-stat"><b>4.8x</b><span>Average ROAS</span></div>
-            <div className="hero-stat"><b>97%</b><span>Client retention</span></div>
+            <div className="hero-stat"><b>7</b><span>Markets served</span></div>
+            <div className="hero-stat"><b>30+</b><span>Specialist services</span></div>
+            <div className="hero-stat"><b>1 day</b><span>Proposal turnaround</span></div>
           </div>
         </Reveal>
         <Reveal delay={150}><SerpDemo /></Reveal>
@@ -129,7 +129,7 @@ export function LogoMarquee() {
           <div className="marquee-track" style={{ gap: 22 }}>
             {logos.map((c, i) => (
               <span className="client-chip" key={i} title={c.name}>
-                <img className="client-logo" src={c.logo} alt={`${c.name} logo — Qulift Technologies client`} width={LOGO_SIZES[c.logo]?.[0]} height={LOGO_SIZES[c.logo]?.[1]} loading="lazy" decoding="async" />
+                <img className="client-logo" src={c.logo.replace(/\.png$/, ".webp")} alt={`${c.name} logo — Qulift Technologies client`} width={LOGO_SIZES[c.logo]?.[0]} height={LOGO_SIZES[c.logo]?.[1]} loading="lazy" decoding="async" />
                 {c.logoType === "mark" && <span className="client-name">{c.name}</span>}
               </span>
             ))}
@@ -170,12 +170,12 @@ export function SeoToolSection() {
                 <svg viewBox="0 0 120 120" width="104" height="104" aria-hidden>
                   <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface-2)" strokeWidth="11" />
                   <circle cx="60" cy="60" r="50" fill="none" stroke="url(#seoToolGrad)" strokeWidth="11" strokeLinecap="round" strokeDasharray="314" strokeDashoffset="72" transform="rotate(-90 60 60)" />
-                  <defs><linearGradient id="seoToolGrad" x1="0" x2="1"><stop offset="0" stopColor="#4C4DDC" /><stop offset="1" stopColor="#0FB5A6" /></linearGradient></defs>
+                  <defs><linearGradient id="seoToolGrad" x1="0" x2="1"><stop offset="0" stopColor="#2453F5" /><stop offset="1" stopColor="#3B82F6" /></linearGradient></defs>
                   <text x="60" y="66" textAnchor="middle" fontSize="30" fontWeight="800" fill="var(--ink)" fontFamily="Sora">77</text>
                 </svg>
                 <div>
                   <div className="mono" style={{ fontSize: 11, color: "var(--faint)", letterSpacing: ".08em" }}>SEO SCORE</div>
-                  <div style={{ fontFamily: "Sora", fontWeight: 700, fontSize: 17 }}>Good, with quick wins</div>
+                  <div style={{ fontFamily: "var(--font-head)", fontWeight: 700, fontSize: 17 }}>Good, with quick wins</div>
                   <div className="seo-tool-pills"><span className="ok">41 passed</span><span className="warn">12 warnings</span><span className="bad">3 critical</span></div>
                 </div>
               </div>
@@ -200,7 +200,7 @@ export function ServicesSection({ nav }) {
       <div className="wrap">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 20, flexWrap: "wrap", marginBottom: 40 }}>
           <SectionHead eyebrow="Our Services" title="Everything you need to grow, under one roof"
-            lead="Thirty specialized services across five disciplines — combined into one accountable growth engine." />
+            lead="30+ specialist services across SEO, paid ads, social media, web development and AI — combined into one accountable growth engine." />
           <Reveal delay={100}><a className="btn btn-ghost" {...lk(nav, "services")}>All services <ArrowRight size={16} /></a></Reveal>
         </div>
         <div className="feat-rail">
@@ -349,14 +349,14 @@ export function TestimonialsSection() {
   return (
     <section className="section" style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
       <div className="wrap" style={{ maxWidth: 820 }}>
-        <SectionHead center eyebrow="Reviews" title="Rated 5.0 on Google" lead="Real reviews from real clients on our Google Business Profile." />
+        <SectionHead center eyebrow="Reviews" title="What clients say about Qulift" lead="Reviews from clients on our Google Business Profile." />
         <Reveal delay={40}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, flexWrap: "wrap", marginTop: 24 }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 999, padding: "10px 18px", boxShadow: "var(--shadow)" }}>
-              <span style={{ fontFamily: "Sora", fontWeight: 800, fontSize: 18 }}>
+              <span style={{ fontFamily: "var(--font-head)", fontWeight: 800, fontSize: 18 }}>
                 <span style={{ color: "#4285F4" }}>G</span><span style={{ color: "#EA4335" }}>o</span><span style={{ color: "#FBBC05" }}>o</span><span style={{ color: "#4285F4" }}>g</span><span style={{ color: "#34A853" }}>l</span><span style={{ color: "#EA4335" }}>e</span>
               </span>
-              <span style={{ fontWeight: 800, fontFamily: "Sora", fontSize: 17 }}>5.0</span>
+              <span style={{ fontWeight: 800, fontFamily: "var(--font-head)", fontSize: 17 }}>5.0</span>
               <span className="stars" style={{ display: "inline-flex" }}>{[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}</span>
             </span>
             <a className="btn btn-ghost btn-sm" href="https://share.google/unekhdzzbDgMLVeIS" target="_blank" rel="noopener noreferrer">
@@ -515,7 +515,7 @@ export function ContactForm({ compact }) {
         </div>
         <div className="field">
           <label>Phone</label>
-          <input className="input" value={form.phone} onChange={set("phone")} placeholder="+91 98765 43210" />
+          <input className="input" value={form.phone} onChange={set("phone")} placeholder="Phone with country code" />
         </div>
         <div className="field">
           <label>Country</label>
@@ -569,8 +569,7 @@ export function ContactSection() {
           <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 30 }}>
             {[
               { icon: Mail, t: "hello@qulift.com" },
-              { icon: Phone, t: "+91 98765 43210" },
-              { icon: MapPin, t: "Gurugram · Bengaluru · Remote worldwide" },
+              { icon: MapPin, t: "Serving the USA, UK, Canada, Australia, Singapore, Finland & India" },
             ].map(r => (
               <div key={r.t} style={{ display: "flex", gap: 12, alignItems: "center", color: "var(--muted)", fontSize: 15 }}>
                 <span style={{ width: 38, height: 38, borderRadius: 11, background: "var(--primary-soft)", color: "var(--primary)", display: "grid", placeItems: "center" }}><r.icon size={17} /></span>

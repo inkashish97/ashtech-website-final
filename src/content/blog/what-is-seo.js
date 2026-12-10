@@ -6,7 +6,7 @@ export const post = {
   "date": "Jun 28, 2026",
   "mins": 7,
   "author": "Qulift Editorial Team",
-  "grad": "linear-gradient(135deg,#4C4DDC,#7A5AF8)",
+  "grad": "linear-gradient(135deg,#2453F5,#7A3CFF)",
   "excerpt": "A plain-language guide to search engine optimization — what it actually involves, what it costs, and why it compounds like no other channel.",
   "sections": [
     {

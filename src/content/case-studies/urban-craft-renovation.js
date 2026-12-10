@@ -12,7 +12,7 @@ export const study = {
     ],
     "tag": "Web Development",
     "desc": "Portfolio-driven website for a renovation contractor, designed to turn project galleries into qualified enquiries.",
-    "grad": "linear-gradient(135deg,#4C4DDC,#0FB5A6)"
+    "grad": "linear-gradient(135deg,#2453F5,#3B82F6)"
   },
   "img": "/portfolio/urban-craft-renovation.jpg",
   "overview": "Portfolio-driven website for a renovation contractor, designed to turn project galleries into qualified enquiries.",

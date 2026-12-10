@@ -6,7 +6,7 @@ export const post = {
   "date": "May 22, 2026",
   "mins": 7,
   "author": "Qulift Editorial Team",
-  "grad": "linear-gradient(135deg,#4C4DDC,#0FB5A6)",
+  "grad": "linear-gradient(135deg,#2453F5,#3B82F6)",
   "excerpt": "How local businesses win the map pack and turn nearby searches into calls — without tricks that stop working next update.",
   "sections": [
     {

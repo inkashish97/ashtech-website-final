@@ -12,7 +12,7 @@ export const study = {
     ],
     "tag": "Web Development",
     "desc": "A clean, conversion-focused website for a Canadian transport company — built for quote requests and mobile-first booking.",
-    "grad": "linear-gradient(135deg,#F5A524,#4C4DDC)"
+    "grad": "linear-gradient(135deg,#F5A524,#2453F5)"
   },
   "img": "/portfolio/sky-riders-transport.jpg",
   "overview": "A clean, conversion-focused website for a Canadian transport company — built for quote requests and mobile-first booking.",

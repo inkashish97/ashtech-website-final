@@ -13,7 +13,7 @@ export const study = {
     ],
     "tag": "Web + Social",
     "desc": "Brand website and social presence for an artisanal hidromiel (mead) producer — storytelling-led design with a growing community.",
-    "grad": "linear-gradient(135deg,#F5A524,#7A5AF8)"
+    "grad": "linear-gradient(135deg,#F5A524,#7A3CFF)"
   },
   "img": "/portfolio/luna-de-miel.jpg",
   "overview": "Brand website and social presence for an artisanal hidromiel (mead) producer — storytelling-led design with a growing community.",

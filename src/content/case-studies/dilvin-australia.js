@@ -12,7 +12,7 @@ export const study = {
     ],
     "tag": "Social Media",
     "desc": "Social media management for a women's fashion label — content strategy, creative direction, and audience growth on Instagram.",
-    "grad": "linear-gradient(135deg,#7A5AF8,#F5A524)"
+    "grad": "linear-gradient(135deg,#7A3CFF,#F5A524)"
   },
   "img": "/portfolio/dilvin-australia.jpg",
   "overview": "Social media management for a women's fashion label — content strategy, creative direction, and audience growth on Instagram.",

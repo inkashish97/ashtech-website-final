@@ -6,7 +6,7 @@ export const post = {
   "date": "May 14, 2026",
   "mins": 6,
   "author": "Qulift Editorial Team",
-  "grad": "linear-gradient(135deg,#0FB5A6,#7A5AF8)",
+  "grad": "linear-gradient(135deg,#3B82F6,#7A3CFF)",
   "excerpt": "The honest case for digital marketing when budgets are tight — where to start, what to skip, and how to know it's working.",
   "sections": [
     {

@@ -4,7 +4,8 @@
    case studies are picked up automatically. */
 import { SITE_URL, pathFor } from "../router.js";
 import { ALL_SERVICES, SERVICE_CATEGORIES, serviceContent } from "../data/services.js";
-import { SERVICE_CONTENT } from "../content/services/index.js";
+import { getServiceContent } from "../content/services/loader.js";
+import { SERVICE_SEO } from "../data/serviceSeo.js";
 import { BLOG_POSTS } from "../content/blog/index.js";
 import { CASE_DETAILS } from "../content/case-studies/index.js";
 import { FULL_FAQS, HOME_FAQS } from "../data/site.js";
@@ -37,6 +38,24 @@ function toIso(d) {
 }
 
 const STATIC_PAGES = {
+  "privacy-policy": {
+    title: "Privacy Policy | Qulift Technologies",
+    description: "How Qulift Technologies collects, uses and protects personal data, with rights under GDPR, UK GDPR, CCPA, PIPEDA, the Australian Privacy Act, PDPA and DPDP.",
+    keywords: ["Qulift privacy policy", "GDPR", "data protection"],
+    type: "WebPage", crumb: "Privacy Policy",
+  },
+  terms: {
+    title: "Terms of Use | Qulift Technologies",
+    description: "The terms that apply when you use qulift.com and the free Qulift SEO Audit Tool, including intellectual property, liability and links to other sites.",
+    keywords: ["Qulift terms of use"],
+    type: "WebPage", crumb: "Terms of Use",
+  },
+  "cookie-policy": {
+    title: "Cookie Policy | Qulift Technologies",
+    description: "Which cookies qulift.com uses, how Google Consent Mode v2 works on the site, and how to accept or reject analytics and advertising cookies at any time.",
+    keywords: ["Qulift cookie policy", "Consent Mode v2"],
+    type: "WebPage", crumb: "Cookie Policy",
+  },
   home: {
     title: "Digital Marketing, SEO & Web Development Agency | Qulift",
     description: "Qulift Technologies is a digital marketing and web development agency. SEO, Google & Meta Ads, social media, websites and AI automation that grow revenue.",
@@ -140,12 +159,13 @@ export function getSeo(route) {
 
   if (page === "service") {
     const s = findService(param);
-    const c = SERVICE_CONTENT[s.slug] || serviceContent(s);
+    const c = getServiceContent(s.slug) || serviceContent(s);
     name = s.name;
-    title = brandTitle(`${s.name} Services`);
-    description = clip(`${s.blurb} ${s.name} services from Qulift Technologies for businesses worldwide. Get a free proposal.`);
+    const k = SERVICE_SEO[s.slug];
+    title = brandTitle(k ? k.title : `${s.name} Services`);
+    description = clip(`${s.blurb} ${k ? k.h1 : s.name + " services"} for businesses in the USA, UK, Canada, Australia, Singapore, Finland and India.`);
     const n = s.name.toLowerCase();
-    keywords = [n, `${n} services`, `${n} agency`, `${n} company`, s.category.toLowerCase(), "Qulift Technologies"];
+    keywords = k ? [...k.kw, "Qulift Technologies"] : [n, `${n} services`, `${n} agency`, `${n} company`, s.category.toLowerCase(), "Qulift Technologies"];
     extra.push({
       "@type": "Service", "@id": abs(pathFor(page, param)) + "#service", name: s.name, serviceType: s.name,
       description: s.blurb, provider: { "@id": ORG_ID }, areaServed: AREAS, category: s.category,
@@ -239,6 +259,7 @@ export function allRoutes() {
     r("portfolio", null, 0.6), r("industries", null, 0.6), r("about", null, 0.6),
     r("blog", null, 0.7, "weekly", latestPost), ...BLOG_POSTS.map(b => r("post", b.slug, 0.7, "yearly", toIso(b.date))),
     r("faq", null, 0.5), r("contact", null, 0.7),
+    r("privacy-policy", null, 0.2, "yearly"), r("terms", null, 0.2, "yearly"), r("cookie-policy", null, 0.2, "yearly"),
   ];
 }
 

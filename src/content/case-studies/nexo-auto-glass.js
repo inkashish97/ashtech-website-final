@@ -12,7 +12,7 @@ export const study = {
     ],
     "tag": "SEO",
     "desc": "Local and organic SEO for an auto glass repair business — ranking for repair and replacement searches in its service areas.",
-    "grad": "linear-gradient(135deg,#0FB5A6,#F5A524)"
+    "grad": "linear-gradient(135deg,#3B82F6,#F5A524)"
   },
   "img": "/portfolio/nexo-auto-glass.jpg",
   "overview": "Local and organic SEO for an auto glass repair business — ranking for repair and replacement searches in its service areas.",

@@ -14,7 +14,7 @@ export const study = {
     ],
     "tag": "Web + SEO + Social",
     "desc": "Website, organic search, and social growth for an Italian citizenship assistance service targeting Spanish-speaking audiences.",
-    "grad": "linear-gradient(135deg,#0FB5A6,#4C4DDC)"
+    "grad": "linear-gradient(135deg,#3B82F6,#2453F5)"
   },
   "img": "/portfolio/quiero-ser-italiano.jpg",
   "overview": "Website, organic search, and social growth for an Italian citizenship assistance service targeting Spanish-speaking audiences.",
