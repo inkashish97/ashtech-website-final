@@ -272,7 +272,11 @@
         var data = line.slice(5).trim();
         if (!data || data === '[DONE]') return;
         var obj; try { obj = JSON.parse(data); } catch (e) { return; }
-        if (typeof obj.response === 'string' && obj.response) { full += obj.response; onText(S.stripThinking(full)); }
+        // Workers AI sends number tokens as JSON numbers (e.g. "response": 5), so take the OpenAI-style delta text
+        // when present and otherwise stringify the response field.
+        var d = obj.choices && obj.choices[0] && obj.choices[0].delta;
+        var piece = d && typeof d.content === 'string' ? d.content : (obj.response == null ? '' : String(obj.response));
+        if (piece) { full += piece; onText(S.stripThinking(full)); }
       }
       for (;;) {
         var chunk = await reader.read();

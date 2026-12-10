@@ -1,5 +1,5 @@
 /* Cloudflare Pages Function: /api/ai — hosted AI for the SEO Audit Tool, used when the visitor has no local Ollama.
-   Runs Meta Llama 3.1 8B on Cloudflare Workers AI through the `AI` binding
+   Runs Meta Llama (3.2 3B, with fallbacks) on Cloudflare Workers AI through the `AI` binding
    (Pages → Settings → Bindings → Workers AI, variable name AI).
    GET  → { ok, model, label } so the tool can tell whether hosted AI is available.
    POST → { messages: [{role, content}] } → streamed text/event-stream from Workers AI.
@@ -8,8 +8,8 @@
 
 // Tried in order: if Cloudflare retires a model (error 5028) or it is unavailable, the next one is used.
 const MODELS = [
-  ["@cf/meta/llama-3.1-8b-instruct-fp8", "Llama 3.1 8B (Qulift cloud)"],
   ["@cf/meta/llama-3.2-3b-instruct", "Llama 3.2 3B (Qulift cloud)"],
+  ["@cf/meta/llama-3.1-8b-instruct-fp8", "Llama 3.1 8B (Qulift cloud)"],
   ["@cf/meta/llama-4-scout-17b-16e-instruct", "Llama 4 Scout (Qulift cloud)"],
 ];
 const MAX_BODY = 24000, MAX_CHARS = 20000, MAX_MESSAGES = 6, MAX_TOKENS = 1024;
