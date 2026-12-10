@@ -297,7 +297,8 @@ export function llmsTxt() {
     line("Industries", "/industries/", "sectors served"),
     line("FAQ", "/faq/", "pricing, timelines, contracts and reporting"),
     line("Contact", "/contact/", "free proposal and strategy call"),
-    line("Free SEO Audit Tool", "/seo-audit-tool/", "instant on-page, technical, content and AI-visibility audit of any URL"), "",
+    line("Free SEO Audit Tool", "/seo-audit-tool/", "instant on-page, technical, content and AI-visibility audit of any URL"),
+    line("Free AI Visibility Checker", "/ai-visibility-checker/", "GEO and AEO audit, AI crawler access check, and AI brand mention and citation tracking"), "",
   ];
   SERVICE_CATEGORIES.forEach(cat => {
     out.push(`## Services: ${cat.label}`);

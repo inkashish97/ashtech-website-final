@@ -64,7 +64,7 @@ async function sendEmail(key, msg) {
 function leadEmail(f, meta) {
   const rows = [
     ["Name", f.name], ["Email", f.email], ["Phone", f.phone], ["Company", f.company], ["Country", f.country],
-    ["Service", f.service], ["Budget", f.budget], ["Request type", f.kind === "call" ? "Strategy call" : "Free proposal"],
+    ["Service", f.service], ["Budget", f.budget], ["Request type", f.kind === "call" ? "Strategy call" : f.kind === "review" ? "Free AI visibility review" : "Free proposal"],
     ["Page", f.page], ["Spam check", meta.unverified ? "Not completed (visitor's browser could not run Cloudflare Turnstile)" : "Passed"], ["Visitor country (IP)", meta.ipCountry], ["Received", meta.when],
   ].filter(([, v]) => v);
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#0A1030">
@@ -81,17 +81,18 @@ function leadEmail(f, meta) {
 
 function clientEmail(f) {
   const first = oneLine(f.name).split(" ")[0] || "there";
-  const what = f.kind === "call" ? "strategy call request" : "proposal request";
+  const what = f.kind === "call" ? "strategy call request" : f.kind === "review" ? "free AI visibility review request" : "proposal request";
+  const service = f.kind === "review" ? "" : f.service; // the review name already says what was requested
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#0A1030;max-width:560px">
   <p>Hi ${esc(first)},</p>
-  <p>Thank you for contacting <strong>Qulift Technologies</strong>. We have received your ${what}${f.service ? ` for <strong>${esc(f.service)}</strong>` : ""}.</p>
+  <p>Thank you for contacting <strong>Qulift Technologies</strong>. We have received your ${what}${service ? ` for <strong>${esc(service)}</strong>` : ""}.</p>
   <p><strong>Our team will contact you within 24 hours</strong> to understand your goals and share the next steps.</p>
   <p>If you'd like to add anything in the meantime, simply reply to this email.</p>
   <p style="margin-top:24px">Best regards,<br>Team Qulift Technologies<br><a href="${SITE}" style="color:#2453F5">qulift.com</a></p>
   <hr style="border:none;border-top:1px solid #E3E8F4;margin:24px 0">
   <p style="font-size:12px;color:#8B90AC">You are receiving this because this email address was entered in the enquiry form on qulift.com. If this wasn't you, please ignore this message.</p>
 </div>`;
-  const text = `Hi ${first},\n\nThank you for contacting Qulift Technologies. We have received your ${what}${f.service ? ` for ${f.service}` : ""}.\n\nOur team will contact you within 24 hours to understand your goals and share the next steps.\n\nIf you'd like to add anything in the meantime, simply reply to this email.\n\nBest regards,\nTeam Qulift Technologies\n${SITE}`;
+  const text = `Hi ${first},\n\nThank you for contacting Qulift Technologies. We have received your ${what}${service ? ` for ${service}` : ""}.\n\nOur team will contact you within 24 hours to understand your goals and share the next steps.\n\nIf you'd like to add anything in the meantime, simply reply to this email.\n\nBest regards,\nTeam Qulift Technologies\n${SITE}`;
   return { html, text };
 }
 

@@ -29,7 +29,9 @@ export function ServiceLayout({ s, c, cat, related, nav }) {
         title={<>{(SERVICE_SEO[s.slug] || {}).h1 || s.name} <span className="grad-text">{(SERVICE_SEO[s.slug] || {}).accent || "that pays for itself"}</span></>}
         lead={s.blurb} body={[c.intro, c.audience]} aside={<ServiceArt s={s} />}>
         <a className="btn btn-primary" {...lk(nav, "contact")}>Get Free Proposal <ArrowRight size={16} /></a>
-        <a className="btn btn-ghost" {...lk(nav, "contact")}>Book Strategy Call</a>
+        {["ai-seo-aeo", "generative-engine-optimization"].includes(s.slug)
+          ? <a className="btn btn-ghost" href="/ai-visibility-checker/">Check your AI visibility free</a>
+          : <a className="btn btn-ghost" {...lk(nav, "contact")}>Book Strategy Call</a>}
       </PageHero>
 
       <section className="section" style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
@@ -190,6 +192,7 @@ export function BlogLayout({ b, related, nav }) {
                   {servicesForTag(b.tag).map(sv => (
                     <a key={sv.slug} className="btn btn-ghost btn-sm" {...lk(nav, "service", sv.slug)}>{sv.name} <ArrowRight size={14} /></a>
                   ))}
+                  {b.tag === "AI SEO" && <a className="btn btn-ghost btn-sm" href="/ai-visibility-checker/">Free AI Visibility Checker <ArrowUpRight size={14} /></a>}
                   {/SEO/.test(b.tag) && <a className="btn btn-ghost btn-sm" href="/seo-audit-tool/">Free SEO Audit Tool <ArrowUpRight size={14} /></a>}
                 </div>
               </div>

@@ -122,7 +122,7 @@ export function Footer({ nav }) {
       ["Website Development", "service", "website-design-development"], ["All Services", "services"],
     ].map(([label, page, param]) => ({ label, ...lk(nav, page, param) })) },
     { h: "Company", links: [["About", "about"], ["Portfolio", "portfolio"], ["Case Studies", "case-studies"], ["Industries", "industries"], ["Contact", "contact"]].map(([label, p]) => ({ label, ...lk(nav, p) })) },
-    { h: "Resources", links: [{ label: "Free SEO Audit Tool", href: "/seo-audit-tool/" }, ...[["Blog", "blog"], ["FAQ", "faq"], ["Get a Proposal", "contact"]].map(([label, p]) => ({ label, ...lk(nav, p) }))] },
+    { h: "Resources", links: [{ label: "AI Visibility Checker", href: "/ai-visibility-checker/" }, { label: "Free SEO Audit Tool", href: "/seo-audit-tool/" }, ...[["Blog", "blog"], ["FAQ", "faq"], ["Get a Proposal", "contact"]].map(([label, p]) => ({ label, ...lk(nav, p) }))] },
   ];
   return (
     <footer className="footer">

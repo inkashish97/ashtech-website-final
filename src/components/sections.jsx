@@ -140,54 +140,65 @@ export function LogoMarquee() {
   );
 }
 
+const FREE_TOOLS = [
+  {
+    href: "/seo-audit-tool/", name: "SEO Audit Tool", cta: "Run a free SEO audit",
+    text: "Get an SEO score for any page, then see exactly what to fix first to rank higher on Google.",
+    tags: ["On-page SEO", "Technical SEO", "Keywords", "Content", "Backlinks"],
+    button: "Run audit", label: "SEO score", score: 77, verdict: "Good, with quick wins",
+    pills: [["ok", "41 passed"], ["warn", "12 warnings"], ["bad", "3 critical"]],
+    bars: [["On-page", 86], ["Technical", 74], ["Content", 81], ["AI visibility", 58]],
+  },
+  {
+    href: "/ai-visibility-checker/", name: "AI Visibility Checker", cta: "Check my AI visibility",
+    text: "Find out if ChatGPT, Google AI, Perplexity, Gemini and Copilot can find, read and cite your website.",
+    tags: ["GEO audit", "AEO audit", "AI crawlers", "Competitors", "Prompt ideas"],
+    button: "Check", label: "AI readiness", score: 68, verdict: "Ready, with gaps to fix",
+    pills: [["ok", "Crawlers allowed"], ["warn", "5 to improve"], ["bad", "1 high priority"]],
+    bars: [["GEO", 72], ["AEO", 54], ["Technical", 88], ["AI crawlers", 60]],
+  },
+];
+
 export function SeoToolSection() {
-  const areas = ["On-page SEO", "Technical SEO", "Content", "Keywords", "Backlinks", "AI visibility", "Social tags", "Accessibility", "Local SEO"];
-  const bars = [["On-page", 86], ["Technical", 74], ["AI visibility", 58], ["Content", 81]];
   return (
     <section className="section-tight seo-tool-band">
       <div className="wrap">
-        <Reveal>
-          <div className="seo-tool">
-            <div className="seo-tool-copy">
-              <span className="eyebrow">Free tool</span>
-              <h2 className="h2" style={{ marginTop: 6 }}>Website <span className="grad-text">SEO Audit Tool</span></h2>
-              <p className="lead">
-                Get an instant SEO score for any page. Our AI-powered audit checks on-page SEO, technical health,
-                content, keywords, backlinks, social tags and how visible you are in ChatGPT, Perplexity and Google AI Overviews,
-                then tells you exactly what to fix first.
-              </p>
-              <div className="seo-tool-tags">
-                {areas.map(a => <span key={a}><CheckCircle2 size={14} /> {a}</span>)}
-              </div>
-              <div style={{ display: "flex", gap: 14, marginTop: 28, flexWrap: "wrap" }}>
-                <a className="btn btn-primary" href="/seo-audit-tool/">Try the SEO Audit Tool <ArrowRight size={17} /></a>
-                <span className="seo-tool-note">Free · No sign-up · Results in seconds</span>
-              </div>
-            </div>
-            <a className="seo-tool-card" href="/seo-audit-tool/" aria-label="Open the Website SEO Audit Tool">
-              <div className="seo-tool-url"><Search size={14} /><span>yourwebsite.com</span><b>Run Audit</b></div>
-              <div className="seo-tool-score">
-                <svg viewBox="0 0 120 120" width="104" height="104" aria-hidden>
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface-2)" strokeWidth="11" />
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="url(#seoToolGrad)" strokeWidth="11" strokeLinecap="round" strokeDasharray="314" strokeDashoffset="72" transform="rotate(-90 60 60)" />
-                  <defs><linearGradient id="seoToolGrad" x1="0" x2="1"><stop offset="0" stopColor="#2453F5" /><stop offset="1" stopColor="#3B82F6" /></linearGradient></defs>
-                  <text x="60" y="66" textAnchor="middle" fontSize="30" fontWeight="800" fill="var(--ink)" fontFamily="Sora">77</text>
-                </svg>
-                <div>
-                  <div className="mono" style={{ fontSize: 11, color: "var(--faint)", letterSpacing: ".08em" }}>SEO SCORE</div>
-                  <div style={{ fontFamily: "var(--font-head)", fontWeight: 700, fontSize: 17 }}>Good, with quick wins</div>
-                  <div className="seo-tool-pills"><span className="ok">41 passed</span><span className="warn">12 warnings</span><span className="bad">3 critical</span></div>
+        <SectionHead eyebrow="Free tools" title={<>Is your website ready for <span className="grad-text">Google and AI?</span></>}
+          lead="Two free reports for your website. No sign-up needed." />
+        <div className="tool-grid">
+          {FREE_TOOLS.map((t, i) => (
+            <Reveal key={t.href} delay={i * 90}>
+              <article className="seo-tool">
+                <div className="seo-tool-card" aria-hidden="true">
+                  <div className="seo-tool-url"><Search size={14} /><span>yourwebsite.com</span><b>{t.button}</b></div>
+                  <div className="seo-tool-score">
+                    <svg viewBox="0 0 120 120" width="104" height="104">
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface-2)" strokeWidth="11" />
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="var(--primary)" strokeWidth="11" strokeLinecap="round" strokeDasharray="314" strokeDashoffset={314 * (1 - t.score / 100)} transform="rotate(-90 60 60)" />
+                      <text x="60" y="70" textAnchor="middle" fontSize="30" fontWeight="800" fill="var(--ink)" style={{ fontFamily: "var(--font-head)" }}>{t.score}</text>
+                    </svg>
+                    <div>
+                      <div className="seo-tool-label">{t.label} (example)</div>
+                      <div style={{ fontFamily: "var(--font-head)", fontWeight: 700, fontSize: 17 }}>{t.verdict}</div>
+                      <div className="seo-tool-pills">{t.pills.map(([c, x]) => <span className={c} key={x}>{x}</span>)}</div>
+                    </div>
+                  </div>
+                  <div className="seo-tool-bars">
+                    {t.bars.map(([n, v]) => (
+                      <div key={n}><span>{n}</span><i><em style={{ width: v + "%", background: v >= 80 ? "var(--accent)" : "var(--amber)" }} /></i><b>{v}</b></div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div className="seo-tool-bars">
-                {bars.map(([n, v]) => (
-                  <div key={n}><span>{n}</span><i><em style={{ width: v + "%", background: v >= 80 ? "var(--accent)" : "var(--amber)" }} /></i><b>{v}</b></div>
-                ))}
-              </div>
-              <div className="seo-tool-ai"><Bot size={15} /> AI assistant: new titles, FAQs and schema, ready to paste</div>
-            </a>
-          </div>
-        </Reveal>
+                <h3>{t.name}</h3>
+                <p>{t.text}</p>
+                <div className="seo-tool-tags">
+                  {t.tags.map(x => <span key={x}><CheckCircle2 size={14} /> {x}</span>)}
+                </div>
+                <a className="btn btn-primary" href={t.href}>{t.cta} <ArrowRight size={17} /></a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

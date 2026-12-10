@@ -4,32 +4,57 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 
-/* Serves the standalone SEO Audit Tool (seo-audit-tool/) at /seo-audit-tool/ in dev and copies it
-   into dist/seo-audit-tool/ on build. Only the page and its scripts are published (not server.py or the README). */
-const TOOL_DIR = fileURLToPath(new URL("./seo-audit-tool", import.meta.url));
-const TOOL_BASE = "/seo-audit-tool/";
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8" };
-const isToolFile = rel => rel === "index.html" || /^js\/[\w.-]+\.js$/.test(rel);
+/* Serves the standalone tools (seo-audit-tool/, ai-visibility-checker/) in dev and copies them into dist/ on build.
+   Only each tool's page, stylesheet, scripts and fonts are published (not server.py or the README). */
+const at = p => fileURLToPath(new URL(p, import.meta.url));
+const TOOLS = ["seo-audit-tool", "ai-visibility-checker"];
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2" };
+const FONTS = {
+  "fonts/sora.woff2": "@fontsource-variable/sora/files/sora-latin-wght-normal.woff2",
+  "fonts/instrument-sans.woff2": "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2",
+};
+const toolFile = (tool, rel) => {
+  if (tool === "ai-visibility-checker" && FONTS[rel]) return at("./node_modules/" + FONTS[rel]);
+  return rel === "index.html" || rel === "style.css" || /^js\/[\w.-]+\.js$/.test(rel) ? join(at("./" + tool), rel) : null;
+};
 
-function seoAuditTool() {
+function tools() {
   return {
-    name: "seo-audit-tool",
+    name: "standalone-tools",
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = (req.url || "").split("?")[0];
-        if (path === "/seo-audit-tool") { res.statusCode = 301; res.setHeader("Location", TOOL_BASE); return res.end(); }
-        if (!path.startsWith(TOOL_BASE)) return next();
-        const rel = decodeURIComponent(path.slice(TOOL_BASE.length)) || "index.html";
-        const file = join(TOOL_DIR, rel);
-        if (!isToolFile(rel) || !existsSync(file)) return next();
+        const tool = TOOLS.find(t => path === "/" + t || path.startsWith("/" + t + "/"));
+        if (!tool) return next();
+        if (path === "/" + tool) { res.statusCode = 301; res.setHeader("Location", "/" + tool + "/"); return res.end(); }
+        const rel = decodeURIComponent(path.slice(tool.length + 2)) || "index.html";
+        const file = toolFile(tool, rel);
+        if (!file || !existsSync(file)) return next();
         res.setHeader("Content-Type", TYPES[rel.slice(rel.lastIndexOf("."))]);
         res.setHeader("Cache-Control", "no-store");
         res.end(readFileSync(file));
       });
+      // The hosted page-fetch service, so the tools work in dev without third-party proxies.
+      server.middlewares.use(async (req, res, next) => {
+        const m = /^\/api\/(fetch|health)(\?|$)/.exec(req.url || "");
+        if (!m || req.method !== "GET") return next();
+        try {
+          const fn = await import(new URL("./functions/api/" + m[1] + ".js", import.meta.url).href);
+          const r = await fn.onRequestGet({ request: new Request("http://" + req.headers.host + req.url, { headers: req.headers }), env: {} });
+          res.statusCode = r.status;
+          r.headers.forEach((v, k) => res.setHeader(k, v));
+          res.end(await r.text());
+        } catch (e) { next(e); }
+      });
     },
     generateBundle() {
-      const files = ["index.html", ...readdirSync(join(TOOL_DIR, "js")).map(f => "js/" + f)].filter(isToolFile);
-      files.forEach(rel => this.emitFile({ type: "asset", fileName: "seo-audit-tool/" + rel, source: readFileSync(join(TOOL_DIR, rel)) }));
+      TOOLS.forEach(tool => {
+        const rels = ["index.html", "style.css", ...readdirSync(join(at("./" + tool), "js")).map(f => "js/" + f), ...Object.keys(FONTS)];
+        rels.forEach(rel => {
+          const file = toolFile(tool, rel);
+          if (file && existsSync(file)) this.emitFile({ type: "asset", fileName: tool + "/" + rel, source: readFileSync(file) });
+        });
+      });
     },
   };
 }
@@ -53,7 +78,7 @@ function seoFiles() {
       // Pages: render on the server like the production prerender, so dev matches the live site.
       server.middlewares.use(async (req, res, next) => {
         const path = (req.url || "").split("?")[0];
-        if (req.method !== "GET" || /\.[a-z0-9]+$/i.test(path) || /^\/(@|src\/|node_modules\/|seo-audit-tool|api\/)/.test(path)) return next();
+        if (req.method !== "GET" || /\.[a-z0-9]+$/i.test(path) || /^\/(@|src\/|node_modules\/|seo-audit-tool|ai-visibility-checker|api\/)/.test(path)) return next();
         try {
           const ssr = await server.ssrLoadModule("/src/entry-server.jsx");
           let route = ssr.routeFor(path);
@@ -71,5 +96,5 @@ function seoFiles() {
 }
 
 export default defineConfig({
-  plugins: [react(), seoAuditTool(), seoFiles()],
+  plugins: [react(), tools(), seoFiles()],
 });

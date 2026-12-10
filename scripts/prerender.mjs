@@ -29,7 +29,7 @@ for (const r of routes) {
 write("404.html", page(ssr.NOT_FOUND_SEO, ssr.render({ page: "404", param: null })));
 
 const today = new Date().toISOString().slice(0, 10);
-write("sitemap.xml", ssr.sitemapXml(today, [{ loc: "https://qulift.com/seo-audit-tool/", lastmod: today, changefreq: "monthly", priority: 0.8 }]));
+write("sitemap.xml", ssr.sitemapXml(today, [{ loc: "https://qulift.com/seo-audit-tool/", lastmod: today, changefreq: "monthly", priority: 0.8 }, { loc: "https://qulift.com/ai-visibility-checker/", lastmod: today, changefreq: "monthly", priority: 0.9 }]));
 write("robots.txt", ssr.robotsTxt());
 write("llms.txt", ssr.llmsTxt());
 
