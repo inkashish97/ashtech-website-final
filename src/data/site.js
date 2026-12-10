@@ -65,7 +65,10 @@ export const KEYWORDS = ["best crm for startups", "shopify seo agency", "b2b lea
 
 export const BUDGETS = ["Under $1,000 / mo", "$1,000 – $3,000 / mo", "$3,000 – $10,000 / mo", "$10,000 – $25,000 / mo", "$25,000+ / mo"];
 
-export const COUNTRIES = ["India", "United States", "United Kingdom", "UAE", "Australia", "Canada", "Singapore", "Other"];
+export const COUNTRIES = ["United States", "United Kingdom", "Canada", "Australia", "Singapore", "Finland", "India", "UAE", "Other"];
+
+/* Cloudflare Turnstile site key (public). Leave empty to hide the widget; the form then relies on its honeypot. */
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAGo24I1O-8537yip";
 
 export const BOT_REPLIES = {
   "Request an SEO audit": "Great choice! Our free SEO audit covers technical health, rankings, content gaps, and quick wins. Share your website URL in the contact form and select 'Search Engine Optimization' — we'll deliver the audit within 3 business days.",

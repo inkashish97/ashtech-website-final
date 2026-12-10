@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { lk } from "../router.js";
 import { Search, MapPin, Bot, Target, TrendingUp, Mail, ArrowRight, ArrowUpRight, Phone, Star, Quote, Plus, Minus, CheckCircle2, Send } from "lucide-react";
 import { Counter, Reveal, SectionHead, shot, SocialLinks } from "./ui.jsx";
@@ -11,7 +11,7 @@ const LOGO_SIZES = {
 import { CASE_STUDIES } from "../content/case-studies/index.js";
 import { CLIENTS, PORTFOLIO, REVIEWS } from "../data/clients.js";
 import { ALL_SERVICES, FEATURED_SERVICES, SERVICE_CATEGORIES } from "../data/services.js";
-import { BUDGETS, COUNTRIES, HOME_FAQS, INDUSTRIES, KEYWORDS, PROCESS, STATS, WHY_US } from "../data/site.js";
+import { BUDGETS, COUNTRIES, TURNSTILE_SITE_KEY, HOME_FAQS, INDUSTRIES, KEYWORDS, PROCESS, STATS, WHY_US } from "../data/site.js";
 
 export function SerpDemo() {
   const [kw, setKw] = useState(0);
@@ -466,20 +466,75 @@ export function CtaBanner({ nav }) {
 
 /* ============================ CONTACT FORM ============================ */
 
+/* Cloudflare Turnstile: loads the widget script once, only on pages that show the form. */
+function useTurnstile(ref) {
+  const [token, setToken] = useState("");
+  const widget = useRef(null);
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !ref.current) return;
+    let cancelled = false;
+    const render = () => {
+      if (cancelled || !ref.current || widget.current != null) return;
+      widget.current = window.turnstile.render(ref.current, {
+        sitekey: TURNSTILE_SITE_KEY, theme: "auto", size: "flexible",
+        callback: setToken, "expired-callback": () => setToken(""), "error-callback": () => setToken(""),
+      });
+    };
+    if (window.turnstile) render();
+    else {
+      window.__tsQueue = window.__tsQueue || [];
+      window.__tsQueue.push(render);
+      if (!document.getElementById("cf-turnstile-js")) {
+        window.__tsLoaded = () => (window.__tsQueue || []).splice(0).forEach(fn => fn());
+        const sc = document.createElement("script");
+        sc.id = "cf-turnstile-js"; sc.async = true; sc.defer = true;
+        sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsLoaded";
+        document.head.appendChild(sc);
+      }
+    }
+    return () => { cancelled = true; if (widget.current != null && window.turnstile) { window.turnstile.remove(widget.current); widget.current = null; } };
+  }, [ref]);
+  const reset = () => { setToken(""); if (widget.current != null && window.turnstile) window.turnstile.reset(widget.current); };
+  return [token, reset];
+}
+
+const SEND_ERRORS = {
+  captcha: "Please complete the security check, then send again.",
+  invalid: "Add your name, a valid email, and the service you need — then send again.",
+};
+
 export function ContactForm({ compact }) {
-  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", country: "", service: "", budget: "", details: "" });
+  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", country: "", service: "", budget: "", details: "", website: "" });
   const [sent, setSent] = useState(null); // "proposal" | "call"
   const [errors, setErrors] = useState({});
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const tsRef = useRef(null);
+  const [tsToken, resetTs] = useTurnstile(tsRef);
   const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
 
-  const submit = (kind) => {
+  const submit = async (kind) => {
     const errs = {};
     if (!form.name.trim()) errs.name = true;
     if (!/^\S+@\S+\.\S+$/.test(form.email)) errs.email = true;
     if (!form.service) errs.service = true;
-    setErrors(errs);
-    if (Object.keys(errs).length) return;
-    setSent(kind);
+    setErrors(errs); setSendError("");
+    if (Object.keys(errs).length || sending) return;
+    if (TURNSTILE_SITE_KEY && !tsToken) { setSendError(SEND_ERRORS.captcha); return; }
+    setSending(true);
+    try {
+      const r = await fetch("/api/contact", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, kind, page: location.pathname, turnstileToken: tsToken }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error(d.error || "send_failed");
+      setSent(kind);
+      (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", form_kind: kind, service: form.service });
+    } catch (e) {
+      setSendError(SEND_ERRORS[e.message] || "Sorry, your enquiry couldn't be sent. Please try again in a minute, or message us on LinkedIn.");
+      resetTs();
+    } finally { setSending(false); }
   };
 
   if (sent) {
@@ -490,16 +545,15 @@ export function ContactForm({ compact }) {
         </span>
         <h3 style={{ fontSize: 22, marginBottom: 8 }}>{sent === "call" ? "Strategy call requested" : "Proposal request received"}</h3>
         <p style={{ color: "var(--muted)", maxWidth: 420, margin: "0 auto" }}>
-          Thanks, {form.name.split(" ")[0]}. Our team will reach out at {form.email} within one business day
-          {sent === "call" ? " with available time slots." : " with your custom proposal."}
+          Thanks, {form.name.split(" ")[0]}. We've emailed a confirmation to {form.email}, and our team will contact you within 24 hours
+          {sent === "call" ? " to schedule your call." : " to discuss your proposal."}
         </p>
-        <p className="mono" style={{ fontSize: 12, color: "var(--faint)", marginTop: 18 }}>Phase 1 demo — form backend connects in Phase 4</p>
       </div>
     );
   }
 
   return (
-    <div className="card" style={{ padding: compact ? 26 : 34 }}>
+    <div className="card" style={{ padding: compact ? 26 : 34, position: "relative" }}>
       <div className="form-grid">
         <div className="field">
           <label>Name *</label>
@@ -547,13 +601,20 @@ export function ContactForm({ compact }) {
           <textarea className="textarea" rows={4} value={form.details} onChange={set("details")} placeholder="Tell us about your goals, timeline, and current challenges…" />
         </div>
       </div>
-      {Object.keys(errors).length > 0 && (
-        <p style={{ color: "#E5484D", fontSize: 13.5, marginTop: 12 }}>Add your name, a valid email, and the service you need — then resend.</p>
-      )}
-      <div style={{ display: "flex", gap: 12, marginTop: 22, flexWrap: "wrap" }}>
-        <button className="btn btn-primary" onClick={() => submit("proposal")}>Get Free Proposal <Send size={15} /></button>
-        <button className="btn btn-ghost" onClick={() => submit("call")}>Book Strategy Call <Phone size={15} /></button>
+      {/* Honeypot: hidden from people, often filled in by bots. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={set("website")} /></label>
       </div>
+      {TURNSTILE_SITE_KEY && <div ref={tsRef} style={{ marginTop: 18, minHeight: 65 }} />}
+      {Object.keys(errors).length > 0 && (
+        <p style={{ color: "#E5484D", fontSize: 13.5, marginTop: 12 }}>{SEND_ERRORS.invalid}</p>
+      )}
+      {sendError && <p role="alert" style={{ color: "#E5484D", fontSize: 13.5, marginTop: 12 }}>{sendError}</p>}
+      <div style={{ display: "flex", gap: 12, marginTop: 22, flexWrap: "wrap" }}>
+        <button className="btn btn-primary" disabled={sending} onClick={() => submit("proposal")}>{sending ? "Sending…" : <>Get Free Proposal <Send size={15} /></>}</button>
+        <button className="btn btn-ghost" disabled={sending} onClick={() => submit("call")}>Book Strategy Call <Phone size={15} /></button>
+      </div>
+      <p style={{ fontSize: 12.5, color: "var(--faint)", marginTop: 14 }}>We reply within 24 hours. Your details are used only to answer your enquiry — see our <a href="/privacy-policy/" style={{ color: "inherit", textDecoration: "underline" }}>privacy policy</a>.</p>
     </div>
   );
 }
@@ -565,7 +626,7 @@ export function ContactSection() {
         <Reveal>
           <span className="eyebrow">Contact</span>
           <h2 className="h2">Tell us where you want to grow</h2>
-          <p className="lead">Share a few details and we'll come back within one business day with a custom proposal — including channel recommendations, timelines, and forecasted outcomes.</p>
+          <p className="lead">Share a few details and our team will contact you within 24 hours with a custom proposal — including channel recommendations, timelines, and forecasted outcomes.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 30 }}>
             {[
               { icon: Mail, t: "hello@qulift.com" },

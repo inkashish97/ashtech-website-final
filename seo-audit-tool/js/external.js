@@ -244,5 +244,47 @@
       return S.stripThinking(full);
     }
   };
+  /* ---------- Hosted AI (Cloudflare Workers AI via /api/ai), used when no local Ollama is reachable ---------- */
+  S.cloudAi = {
+    endpoint: '/api/ai',
+    usable: function () { return /^https?:$/.test(location.protocol); },
+    check: async function () {
+      var res = await S.fetchWithTimeout(this.endpoint, 5000);
+      var j = await res.json().catch(function () { return {}; });
+      if (!res.ok || !j.ok) throw new Error(j.error || ('HTTP ' + res.status));
+      return j;
+    },
+    chat: async function (messages, onText, signal) {
+      var res = await fetch(this.endpoint, {
+        method: 'POST', signal: signal,
+        headers: { 'Content-Type': 'application/json', 'X-SEO-Tool': '1' },
+        body: JSON.stringify({ messages: messages })
+      });
+      if (!res.ok) {
+        var j = await res.json().catch(function () { return {}; });
+        var why = { rate_limited: 'too many requests in a minute, please wait a moment', daily_limit: "today's free AI allowance is used up, please try again tomorrow", forbidden: 'request not allowed' }[j.error];
+        throw new Error(why || ('the cloud AI returned HTTP ' + res.status));
+      }
+      var reader = res.body.getReader(), dec = new TextDecoder(), buf = '', full = '';
+      function handle(line) {
+        line = line.trim();
+        if (line.indexOf('data:') !== 0) return;
+        var data = line.slice(5).trim();
+        if (!data || data === '[DONE]') return;
+        var obj; try { obj = JSON.parse(data); } catch (e) { return; }
+        if (typeof obj.response === 'string' && obj.response) { full += obj.response; onText(S.stripThinking(full)); }
+      }
+      for (;;) {
+        var chunk = await reader.read();
+        if (chunk.done) break;
+        buf += dec.decode(chunk.value, { stream: true });
+        var lines = buf.split('\n');
+        buf = lines.pop();
+        lines.forEach(handle);
+      }
+      if (buf.trim()) handle(buf);
+      return S.stripThinking(full);
+    }
+  };
   S.stripThinking = function (s) { return String(s).replace(/<think>[\s\S]*?(<\/think>|$)/g, '').replace(/^\s+/, ''); };
 })(window.SEO);

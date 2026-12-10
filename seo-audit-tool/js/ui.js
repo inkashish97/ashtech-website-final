@@ -12,7 +12,7 @@
     S.store.set('settings', copy);
   }
 
-  var state = { report: null, ctx: null, html: null, url: null, auditId: 0, active: 'onpage', opened: {}, serp: 'desktop', allActions: false, ai: { connected: false, models: [], checked: false, error: '' }, outputs: [] };
+  var state = { report: null, ctx: null, html: null, url: null, auditId: 0, active: 'onpage', opened: {}, serp: 'desktop', allActions: false, ai: { connected: false, models: [], checked: false, error: '', provider: '', label: '' }, outputs: [] };
 
   /* ---------- Tabs & alerts ---------- */
   function setTab(name) {
@@ -261,17 +261,25 @@
   }
 
   /* ---------- AI assistant ---------- */
+  /* Local Ollama first (private, on this computer); otherwise the hosted Workers AI model. */
   async function checkOllama() {
-    state.ai.error = '';
+    state.ai.error = ''; state.ai.provider = ''; state.ai.label = '';
     try {
       var models = await S.ollama.listModels();
       state.ai.models = models;
       state.ai.connected = models.length > 0;
       if (!models.length) state.ai.error = 'Ollama is running but has no models yet.';
       if (models.length && models.indexOf(S.settings.model) === -1) { S.settings.model = models[0]; saveSettings(); }
+      if (models.length) { state.ai.provider = 'ollama'; state.ai.label = S.settings.model; }
     } catch (e) {
       state.ai.connected = false; state.ai.models = [];
       state.ai.error = 'Could not reach Ollama at ' + S.ollama.base() + '.';
+    }
+    if (!state.ai.connected && S.cloudAi.usable()) {
+      try {
+        var c = await S.cloudAi.check();
+        state.ai.connected = true; state.ai.provider = 'cloud'; state.ai.label = c.label || 'Qulift cloud AI';
+      } catch (e) { /* hosted AI not available here: stay in instant mode */ }
     }
     state.ai.checked = true;
     renderAiChip();
@@ -282,14 +290,19 @@
   function renderAiChip() {
     var chip = $('#aiChip');
     chip.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-3 py-1 border ' + (state.ai.connected ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-slate-600 bg-slate-50 border-slate-200');
-    chip.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + (state.ai.connected ? 'bg-emerald-500' : 'bg-slate-400') + '"></span><span class="truncate max-w-[140px] sm:max-w-[220px]">' + esc(state.ai.connected ? 'AI: ' + S.settings.model : (state.ai.checked ? 'AI offline' : 'Checking AI…')) + '</span>';
+    chip.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + (state.ai.connected ? 'bg-emerald-500' : 'bg-slate-400') + '"></span><span class="truncate max-w-[140px] sm:max-w-[220px]">' + esc(state.ai.connected ? (state.ai.provider === 'cloud' ? 'AI: Qulift cloud' : 'AI: ' + S.settings.model) : (state.ai.checked ? 'AI offline' : 'Checking AI…')) + '</span>';
   }
 
   function renderAi() {
     var ok = state.ai.connected;
     var setup = '<ol class="list-decimal pl-5 space-y-1 text-[13px]"><li>Download and install Ollama from <strong>ollama.com</strong> (free).</li><li>Open Terminal and run <code class="bg-white rounded px-1">ollama pull llama3.1:8b</code> (or <code class="bg-white rounded px-1">qwen2.5:7b</code>, <code class="bg-white rounded px-1">gemma3:12b</code>).</li><li>Keep Ollama running, then click "Check again".</li></ol>' +
-      (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : '<p class="text-xs mt-2">This page is not opened from localhost, so also start Ollama with <code class="bg-white rounded px-1">OLLAMA_ORIGINS="' + esc(location.protocol === 'file:' ? '*' : location.origin) + '"</code> so your browser may connect to it.</p>');
-    $('#aiStatus').innerHTML = ok
+      (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : '<p class="text-xs mt-2">This page is not opened from localhost, so also start Ollama with <code class="bg-white rounded px-1">OLLAMA_ORIGINS="' + esc(location.protocol === 'file:' ? '*' : location.origin) + '"</code> so your browser may connect to it. In Chrome or Edge, also allow <strong>Local network access</strong> for this site: click the icon to the left of the address bar → Site settings → Local network access → Allow, then reload.</p>');
+    var cloudOk = ok && state.ai.provider === 'cloud';
+    $('#aiStatus').innerHTML = cloudOk
+      ? '<div class="flex flex-wrap items-center gap-2 text-sm"><span class="inline-flex items-center gap-1.5 text-emerald-700 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Connected to Qulift cloud AI</span><span class="text-slate-400">·</span><span class="text-slate-600">Model: <code class="text-xs bg-slate-100 rounded px-1.5 py-0.5">' + esc(state.ai.label) + '</code></span></div>' +
+        '<p class="text-xs text-slate-400 mt-1">Runs on Cloudflare Workers AI. A summary of this audit (not your pasted HTML) is sent to write each answer and is not stored by us. For fully private AI on your own computer, connect Ollama.</p>' +
+        '<details class="mt-1 text-xs text-slate-500"><summary class="cursor-pointer text-indigo-700 font-medium">How to connect Ollama instead</summary><div class="mt-2">' + setup + '</div><button type="button" class="check-ollama mt-2 rounded-lg border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-800 text-xs font-medium px-3 py-1.5">Check for Ollama</button></details>'
+      : ok
       ? '<div class="flex flex-wrap items-center gap-2 text-sm"><span class="inline-flex items-center gap-1.5 text-emerald-700 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Connected to local Ollama</span><span class="text-slate-400">·</span><span class="text-slate-600">Model: <code class="text-xs bg-slate-100 rounded px-1.5 py-0.5">' + esc(S.settings.model) + '</code></span><button type="button" class="open-settings text-xs text-indigo-600 hover:text-indigo-800 font-medium">Change</button></div><p class="text-xs text-slate-400 mt-1">Runs on this computer. The page data never leaves your machine.</p>'
       : '<div class="rounded-xl border border-indigo-100 bg-indigo-50/60 p-4 text-sm text-slate-700">' +
         '<div class="flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1.5 font-semibold text-indigo-800"><span class="w-2 h-2 rounded-full ' + (state.ai.checked ? 'bg-amber-400' : 'bg-slate-300') + '"></span>' + (state.ai.checked ? 'Instant mode' : 'Checking for a local AI model…') + '</span>' +
@@ -343,10 +356,12 @@
     $('#aiSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
     try {
       var tidy = taskId === 'meta' ? S.fixCharCounts : function (t) { return t; };
-      o.text = tidy(await S.ollama.chat(S.aiMessages(state.report, prompt), function (t) { o.text = tidy(t); updateOutputBody(o); }, o.ctrl.signal));
+      var client = state.ai.provider === 'cloud' ? S.cloudAi : S.ollama;
+      o.text = tidy(await client.chat(S.aiMessages(state.report, prompt), function (t) { o.text = tidy(t); updateOutputBody(o); }, o.ctrl.signal));
       o.status = 'done';
     } catch (e) {
       if (e.name === 'AbortError') o.status = 'stopped';
+      else if (state.ai.provider === 'cloud') { o.status = 'error'; o.error = 'The AI request failed: ' + e.message + '. The instant suggestions still work.'; }
       else { o.status = 'error'; o.error = 'The AI request failed: ' + e.message + '. Check that Ollama is running and the model "' + S.settings.model + '" is installed.'; }
     }
     if (o.auditId === state.auditId) renderOutputs();
@@ -365,7 +380,7 @@
     var n = $('#settingsNote');
     n.textContent = note || '';
     n.classList.toggle('hidden', !note);
-    $('#ollamaMsg').textContent = state.ai.connected ? 'Connected. ' + state.ai.models.length + ' model(s) available.' : (state.ai.error || '');
+    $('#ollamaMsg').textContent = state.ai.provider === 'ollama' ? 'Connected. ' + state.ai.models.length + ' model(s) available.' : state.ai.provider === 'cloud' ? (state.ai.error || 'Ollama not found') + ' Using Qulift cloud AI meanwhile.' : (state.ai.error || '');
     $('#settingsModal').classList.remove('hidden');
     document.body.style.overflow = 'hidden';
   }
@@ -412,7 +427,7 @@
     });
     var done = state.outputs.filter(function (o) { return o.status === 'done' && o.text; });
     if (done.length) {
-      L.push('## AI recommendations (generated locally with ' + S.settings.model + ')');
+      L.push('## AI recommendations (generated ' + (state.ai.provider === 'cloud' ? 'with ' + state.ai.label + ' on Cloudflare Workers AI' : 'locally with ' + S.settings.model) + ')');
       done.slice().reverse().forEach(function (o) { L.push(''); L.push('### ' + o.label); L.push(''); L.push(o.text); });
     }
     L.push('');
@@ -518,7 +533,7 @@
       else if (t.classList.contains('action-link')) goToModule(t.getAttribute('data-module'), t.getAttribute('data-check'));
       else if (t.classList.contains('fetch-backlinks')) fetchBacklinks();
       else if (t.classList.contains('open-settings')) openSettings();
-      else if (t.classList.contains('check-ollama')) { S.toast('Checking for Ollama…'); checkOllama().then(function (ok) { S.toast(ok ? 'Connected to Ollama.' : state.ai.error); }); }
+      else if (t.classList.contains('check-ollama')) { S.toast('Checking for Ollama…'); checkOllama().then(function (ok) { S.toast(!ok ? state.ai.error : state.ai.provider === 'cloud' ? 'Ollama not found — using Qulift cloud AI.' : 'Connected to Ollama.'); }); }
       else if (t.classList.contains('ai-task')) { var task = S.AI_TASKS.filter(function (x) { return x.id === t.getAttribute('data-task'); })[0]; if (task) runAiTask(task.label, task.prompt, task.id); }
       else if (t.classList.contains('serp-btn')) { state.serp = t.getAttribute('data-serp'); renderSerp(); }
       else if (t.classList.contains('load-img')) {
@@ -568,7 +583,7 @@
       $('#ollamaMsg').textContent = 'Checking…';
       await checkOllama();
       fillModelSelect();
-      $('#ollamaMsg').textContent = state.ai.connected ? 'Connected. ' + state.ai.models.length + ' model(s) available.' : state.ai.error;
+      $('#ollamaMsg').textContent = state.ai.provider === 'ollama' ? 'Connected. ' + state.ai.models.length + ' model(s) available.' : state.ai.provider === 'cloud' ? (state.ai.error || 'Ollama not found') + ' Using Qulift cloud AI meanwhile.' : state.ai.error;
     });
     $('#saveSettings').addEventListener('click', function () {
       var urlChanged = S.clean($('#setOllamaUrl').value) !== S.settings.ollamaUrl;

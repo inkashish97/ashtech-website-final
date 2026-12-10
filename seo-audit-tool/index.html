@@ -278,7 +278,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-500 text-white grid place-items-center shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
         </div>
-        <div><h3 class="text-base font-bold text-slate-900 leading-tight">AI SEO Assistant</h3><p class="text-xs text-slate-500">Private recommendations from an AI model running on your computer (Ollama).</p></div>
+        <div><h3 class="text-base font-bold text-slate-900 leading-tight">AI SEO Assistant</h3><p class="text-xs text-slate-500">AI recommendations from a private local model (Ollama) or our hosted model on Cloudflare.</p></div>
       </div>
       <div id="aiStatus" class="mb-4"></div>
       <div id="aiTasks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
@@ -381,7 +381,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <details class="faq"><summary>Is the SEO audit tool really free?<span class="chev">+</span></summary><p>Yes. You can audit as many pages as you like, with no sign-up. Real backlink numbers are optional and use your own DataForSEO account.</p></details>
       <details class="faq"><summary>What is an AI visibility score?<span class="chev">+</span></summary><p>It measures how easily AI assistants such as ChatGPT, Perplexity, Gemini and Google AI Overviews can read, trust and cite your page: crawler access, llms.txt, structured data, answer-first content, facts and entity signals.</p></details>
       <details class="faq"><summary>How is the overall score calculated?<span class="chev">+</span></summary><p>Each area is scored out of 100, then weighted: on-page 20%, technical 20%, content 15%, AI visibility 15%, keywords 10%, links 10%, social 5%, accessibility 5% and local SEO 5% (only when the page is for a local business).</p></details>
-      <details class="faq"><summary>Is my data private?<span class="chev">+</span></summary><p>The analysis runs in your browser. Pasted HTML never leaves your device, and the AI assistant can run on a free local model (Ollama) on your own computer.</p></details>
+      <details class="faq"><summary>Is my data private?<span class="chev">+</span></summary><p>The analysis runs in your browser. Pasted HTML never leaves your device. The AI assistant uses a free local model (Ollama) on your own computer when one is running; otherwise it uses our hosted model on Cloudflare Workers AI, which receives only a summary of the audit.</p></details>
       <details class="faq"><summary>Why did a URL audit fail?<span class="chev">+</span></summary><p>Some sites block automated requests. Open the page in your browser, choose View Source, copy everything and use the "Paste Raw HTML" tab instead.</p></details>
       <details class="faq"><summary>Can Qulift fix the issues for me?<span class="chev">+</span></summary><p>Yes. Our SEO team can turn your report into a plan and implement it, from technical fixes to content and AI visibility.</p></details>
     </div>
@@ -405,7 +405,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <footer class="border-t border-slate-200 bg-white">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row gap-3 md:items-center justify-between text-xs text-slate-500">
     <div>© <span id="year">2026</span> Qulift Technologies · SEO Audit Tool · <a href="/privacy-policy/" class="hover:text-indigo-600">Privacy</a> · <a href="/terms/" class="hover:text-indigo-600">Terms</a> · <a href="https://www.instagram.com/qulift/" target="_blank" rel="noopener me" class="hover:text-indigo-600">Instagram</a> · <a href="https://www.facebook.com/qulift/" target="_blank" rel="noopener me" class="hover:text-indigo-600">Facebook</a> · <a href="https://www.linkedin.com/company/qulift" target="_blank" rel="noopener me" class="hover:text-indigo-600">LinkedIn</a></div>
-    <p class="md:max-w-2xl md:text-right">Pasted HTML never leaves your browser. AI runs locally through Ollama. URL audits fetch pages directly through the local helper (or a public proxy when it is not running) and, if enabled, use Google PageSpeed Insights.</p>
+    <p class="md:max-w-2xl md:text-right">Pasted HTML never leaves your browser. AI runs locally through Ollama when available, otherwise on Cloudflare Workers AI (audit summary only). URL audits fetch pages directly through the local helper (or a public proxy when it is not running) and, if enabled, use Google PageSpeed Insights.</p>
   </div>
 </footer>
 
@@ -470,14 +470,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-sm rounded-lg px-4 py-2.5 shadow-lg max-w-[90vw] text-center"></div>
 
-<script src="js/util.js?v=13"></script>
-<script src="js/parse.js?v=13"></script>
-<script src="js/modules.js?v=13"></script>
-<script src="js/external.js?v=13"></script>
-<script src="js/ai.js?v=13"></script>
-<script src="js/builtin.js?v=13"></script>
-<script src="js/sample.js?v=13"></script>
-<script src="js/ui.js?v=13"></script>
+<script src="js/util.js?v=15"></script>
+<script src="js/parse.js?v=15"></script>
+<script src="js/modules.js?v=15"></script>
+<script src="js/external.js?v=15"></script>
+<script src="js/ai.js?v=15"></script>
+<script src="js/builtin.js?v=15"></script>
+<script src="js/sample.js?v=15"></script>
+<script src="js/ui.js?v=15"></script>
 
 <!-- Cookie consent (shares the qulift-consent choice with the main site) -->
 <div id="cookieBanner" class="hidden fixed left-3 right-3 bottom-3 sm:left-4 sm:right-auto sm:max-w-md z-50 bg-white border border-slate-200 rounded-2xl shadow-xl p-4" role="dialog" aria-label="Cookie preferences">

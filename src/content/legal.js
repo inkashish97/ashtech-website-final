@@ -29,7 +29,7 @@ export const LEGAL_PAGES = {
         "We use essential storage to remember preferences such as dark mode and your cookie choice, and — with your consent where required — analytics and advertising cookies set through Google Tag Manager. Visitors in the EU/EEA, UK and Switzerland see analytics and advertising cookies switched off until they opt in. See our Cookie Policy for details and to change your choice.",
       ] },
       { h: "Who we share information with", ps: [
-        "We do not sell personal information. We share it only with service providers that help us run our business — website hosting and security (Cloudflare), analytics (Google), email and productivity tools — under contracts that require them to protect it, and where the law requires (for example, to tax authorities or in response to a valid legal request).",
+        "We do not sell personal information. We share it only with service providers that help us run our business — website hosting and security, including the Turnstile spam check on our enquiry form and the hosted AI in our SEO audit tool (Cloudflare), analytics (Google), sending enquiry emails and confirmations (Resend), email and productivity tools — under contracts that require them to protect it, and where the law requires (for example, to tax authorities or in response to a valid legal request).",
       ] },
       { h: "International transfers", ps: [
         "Our team and providers may process information outside your country, including in India, the United States and the European Union. Where data protection law requires, we rely on appropriate safeguards such as the European Commission's Standard Contractual Clauses and the UK International Data Transfer Addendum.",
