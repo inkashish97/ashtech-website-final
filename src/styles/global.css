@@ -763,3 +763,4 @@ html, body { overflow-x: hidden; }
   .steps li { padding-left: 52px; } .tabbar { flex-wrap: nowrap; overflow-x: auto; } .tab { white-space: nowrap; }
 }
 @media (max-width: 620px) { .contents { display: none; } }
+.page-hero .reveal { opacity: 1; transform: none; transition: none; }

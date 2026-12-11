@@ -37,7 +37,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVMWX5LR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MC2C3X6F" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+    <!-- Keep Cloudflare from rewriting email addresses: it breaks React hydration. -->
+    <!--email_off-->
     <div id="root"><!--app-html--></div>
+    <!--/email_off-->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
