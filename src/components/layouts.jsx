@@ -1,10 +1,13 @@
 import React, { useEffect } from "react";
 import { lk } from "../router.js";
-import { PenTool, ArrowRight, ArrowUpRight, CheckCircle2, Clock, Calendar } from "lucide-react";
-import { CtaBanner, FaqSection, ProcessSection, TestimonialsSection } from "./sections.jsx";
-import { PageHero, Reveal, SectionHead, ServiceArt, shot } from "./ui.jsx";
-import { PRICING_TIERS, ALL_SERVICES } from "../data/services.js";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
+import { CtaBanner, FaqSection, TestimonialsSection } from "./sections.jsx";
+import { PageHero, SectionHead, ServiceArt, shot } from "./ui.jsx";
+import { Blocks, BlogCover, Contents, Rich, slugify } from "./article.jsx";
+import { ALL_SERVICES } from "../data/services.js";
+import { visitUrl } from "../data/clients.js";
 import { BLOG_POSTS } from "../content/blog/index.js";
+import { CASE_DETAILS } from "../content/case-studies/index.js";
 import { SERVICE_SEO } from "../data/serviceSeo.js";
 
 /* Internal links between blog posts and the services they discuss. */
@@ -16,206 +19,168 @@ const TAG_SERVICES = {
   "Local SEO": ["local-seo", "on-page-seo", "off-page-seo"],
   "Growth": ["social-media-marketing", "search-engine-optimization", "email-marketing"],
 };
+/* Two guides to show on every service page in a category. */
+const CATEGORY_TAGS = { seo: ["SEO", "AI SEO", "Local SEO"], ads: ["Paid Ads", "Growth"], social: ["Growth", "Paid Ads"], dev: ["Web Design", "SEO"], ai: ["AI SEO", "Growth"] };
+/* A client's service names, matched to each service category. */
+const CASE_MATCH = { seo: /SEO/, ads: /SEO|Social/, social: /Social/, dev: /Website/, ai: /SEO|Website/ };
+
 const servicesForTag = (tag) => (TAG_SERVICES[tag] || []).map(slug => ALL_SERVICES.find(s => s.slug === slug)).filter(Boolean);
-const postsForService = (slug) => BLOG_POSTS.filter(b => (TAG_SERVICES[b.tag] || []).includes(slug));
+const postsForService = (s) => {
+  const exact = BLOG_POSTS.filter(b => (TAG_SERVICES[b.tag] || []).includes(s.slug));
+  const near = BLOG_POSTS.filter(b => (CATEGORY_TAGS[s.catId] || []).includes(b.tag));
+  return [...new Set([...exact, ...near])].slice(0, 3);
+};
+const serviceLink = (nav, name) => {
+  const slug = { "SEO": "search-engine-optimization", "Social Media Marketing": "social-media-marketing" }[name] || "website-design-development";
+  return lk(nav, "service", slug);
+};
+
+/* Shown for a moment while a page's text loads. */
+export function LoadingPage({ title, lead }) {
+  return (
+    <section className="page-hero" aria-busy="true">
+      <div className="wrap" style={{ minHeight: "60vh" }}><h1>{title}</h1><p className="lead" style={{ marginTop: 18 }}>{lead}</p></div>
+    </section>
+  );
+}
+
+export function PostCard({ b, nav }) {
+  return (
+    <a className="post-card" {...lk(nav, "post", b.slug)}>
+      <BlogCover slug={b.slug} />
+      <span className="post-meta">{b.tag} <i /> {b.mins} min read</span>
+      <h3>{b.title}</h3>
+    </a>
+  );
+}
+
+/* ============================ SERVICE PAGE ============================ */
 
 export function ServiceLayout({ s, c, cat, related, nav }) {
   useEffect(() => { window.scrollTo(0, 0); }, [s.slug]);
+  const seo = SERVICE_SEO[s.slug] || {};
+  const name = seo.h1 || s.name;
+  const sections = c.sections.map(x => ({ ...x, id: slugify(x.h) }));
+  const toc = [{ id: "included", h: "What's included" }, { id: "process", h: "How it works" }, ...sections, { id: "faqs", h: "Common questions" }];
+  const cases = CASE_DETAILS.filter(d => d.client.services.some(x => CASE_MATCH[s.catId].test(x))).slice(0, 2);
+  const tool = ["ai-seo-aeo", "generative-engine-optimization", "content-marketing"].includes(s.slug)
+    ? ["/ai-visibility-checker/", "Check your AI visibility free"] : ["/seo-audit-tool/", "Audit your website free"];
+  const useTool = ["seo", "dev"].includes(s.catId) || s.slug === "content-marketing";
 
   return (
     <>
-      <PageHero nav={nav}
-        crumbs={[{ label: "Services", page: "services" }, { label: s.name }]}
-        title={<>{(SERVICE_SEO[s.slug] || {}).h1 || s.name} <span className="grad-text">{(SERVICE_SEO[s.slug] || {}).accent || "that pays for itself"}</span></>}
-        lead={s.blurb} body={[c.intro, c.audience]} aside={<ServiceArt s={s} />}>
-        <a className="btn btn-primary" {...lk(nav, "contact")}>Get Free Proposal <ArrowRight size={16} /></a>
-        {["ai-seo-aeo", "generative-engine-optimization"].includes(s.slug)
-          ? <a className="btn btn-ghost" href="/ai-visibility-checker/">Check your AI visibility free</a>
-          : <a className="btn btn-ghost" {...lk(nav, "contact")}>Book Strategy Call</a>}
+      <PageHero nav={nav} crumbs={[{ label: "Services", page: "services" }, { label: s.name }]}
+        title={<>{name} <span className="grad-text">{seo.accent}</span></>} lead={c.blurb} body={[<Rich key="i" t={c.intro} nav={nav} />]} aside={<ServiceArt s={s} />}>
+        <a className="btn btn-primary" {...lk(nav, "contact")}>Get a free proposal <ArrowRight size={16} /></a>
+        {useTool ? <a className="btn btn-ghost" href={tool[0]}>{tool[1]}</a> : <a className="btn btn-ghost" {...lk(nav, "contact")}>Book a strategy call</a>}
       </PageHero>
 
-      <section className="section" style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-        <div className="wrap">
-          <SectionHead eyebrow="Benefits" title={`What ${s.name.toLowerCase()} does for your business`} />
-          <div className="grid-2" style={{ marginTop: 36, maxWidth: 900 }}>
-            {c.benefits.map((b, i) => (
-              <Reveal key={b} delay={i * 40}>
-                <div className="check-row"><CheckCircle2 size={19} /><span style={{ fontSize: 15.5 }}>{b}</span></div>
-              </Reveal>
-            ))}
+      <section className="section band">
+        <div className="wrap svc-top">
+          <div>
+            <h2 className="h2">What you get from {s.name === "UI/UX Design" ? "UI/UX design" : /SEO|Ads|AI|LinkedIn|YouTube|Facebook|Instagram|WordPress|React|Shopify/.test(s.name) ? s.name : s.name.toLowerCase()}</h2>
+            <ul className="ticks ticks-lg">{c.benefits.map(b => <li key={b}><CheckCircle2 size={19} aria-hidden="true" /><span><Rich t={b} nav={nav} /></span></li>)}</ul>
+          </div>
+          <div className="svc-brief">
+            <h3>In short</h3>
+            <ul>{c.takeaways.map(t => <li key={t}><Rich t={t} nav={nav} /></li>)}</ul>
+            <h3>Is it right for you?</h3>
+            <p><Rich t={c.audience} nav={nav} /></p>
           </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="wrap">
-          <SectionHead eyebrow="What's Included" title="Every engagement includes" />
-          <div className="grid-3" style={{ marginTop: 40 }}>
-            {c.features.map((f, i) => (
-              <Reveal key={f.t} delay={i * 50}>
-                <div className="card" style={{ padding: 24 }}>
-                  <h3 style={{ fontSize: 16.5, marginBottom: 8 }}>{f.t}</h3>
-                  <p style={{ color: "var(--muted)", fontSize: 14.5 }}>{f.d}</p>
-                </div>
-              </Reveal>
-            ))}
+        <div className="wrap article-grid">
+          <Contents items={toc}>
+            <a className="btn btn-primary" {...lk(nav, "contact")}>Get a free proposal</a>
+          </Contents>
+          <div className="prose">
+            <h2 id="included">What's included</h2>
+            <div className="inc">{c.features.map(f => <div key={f.t}><h3>{f.t}</h3><p><Rich t={f.d} nav={nav} /></p></div>)}</div>
+            <h2 id="process">How it works</h2>
+            <ol className="steps">{c.steps.map(x => <li key={x.t}><h3>{x.t}</h3><p><Rich t={x.d} nav={nav} /></p></li>)}</ol>
+            {sections.map(sec => <section key={sec.id}><h2 id={sec.id}>{sec.h}</h2><Blocks sec={sec} nav={nav} /></section>)}
           </div>
         </div>
       </section>
 
-      <ProcessSection />
-
-      {c.sections && c.sections.length > 0 && (
-        <section className="section-tight">
-          <div className="wrap" style={{ maxWidth: 860 }}>
-            {c.sections.map((sec) => (
-              <Reveal key={sec.h}>
-                <div style={{ marginTop: 46 }}>
-                  <h2 style={{ fontSize: 26, fontWeight: 800, letterSpacing: "-.015em", marginBottom: 14 }}>{sec.h}</h2>
-                  {sec.ps.map((p, i) => <p key={i} style={{ color: "var(--muted)", lineHeight: 1.85, fontSize: 16, marginBottom: 14 }}>{p}</p>)}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
+      <div id="faqs" className="band anchor"><FaqSection faqs={c.faqs} title={`${s.name}: common questions`} nav={nav} /></div>
 
       <section className="section">
         <div className="wrap">
-          <SectionHead center eyebrow="Pricing" title="Simple plans, serious outcomes"
-            lead="Indicative pricing — every proposal is scoped to your goals and market." />
-          <div className="grid-3" style={{ marginTop: 44, alignItems: "stretch" }}>
-            {PRICING_TIERS.map((p, i) => (
-              <Reveal key={p.name} delay={i * 80}>
-                <div className={`card price-card ${p.pop ? "pop" : ""}`} style={{ height: "100%" }}>
-                  {p.pop && <span className="pop-badge">MOST POPULAR</span>}
-                  <h3 style={{ fontSize: 17 }}>{p.name}</h3>
-                  <div className="price">{p.price}<span style={{ fontSize: 15, fontWeight: 500, color: "var(--muted)" }}>{p.per}</span></div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 11, margin: "20px 0 26px", flex: 1 }}>
-                    {p.feats.map(f => <div key={f} className="check-row" style={{ fontSize: 14.5 }}><CheckCircle2 size={17} />{f}</div>)}
-                  </div>
-                  <a className={`btn ${p.pop ? "btn-primary" : "btn-ghost"}`} style={{ justifyContent: "center" }} {...lk(nav, "contact")}>Get started</a>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <FaqSection faqs={c.faqs} title={`${s.name} — common questions`} />
-      <TestimonialsSection />
-
-      <section className="section-tight">
-        <div className="wrap">
-          {postsForService(s.slug).length > 0 && (
-            <div style={{ marginBottom: 40 }}>
-              <h2 style={{ fontSize: 21, marginBottom: 18 }}>Related reading</h2>
-              <div className="grid-3">
-                {postsForService(s.slug).slice(0, 3).map(b => (
-                  <a key={b.slug} className="card card-hover svc-card" {...lk(nav, "post", b.slug)}>
-                    <span className="mono" style={{ fontSize: 12, color: "var(--accent)", fontWeight: 600 }}>{b.tag}</span>
-                    <h3 style={{ fontSize: 16 }}>{b.title}</h3>
-                    <span className="svc-link">Read the guide <ArrowRight size={14} /></span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-          <h2 style={{ fontSize: 21, marginBottom: 18 }}>Related services in {cat.label}</h2>
-          <div className="grid-3">
-            {related.map(r => (
-              <a key={r.slug} className="card card-hover svc-card" style={{ textAlign: "left" }} {...lk(nav, "service", r.slug)}>
-                <span className="ic"><r.icon size={19} /></span>
-                <h3 style={{ fontSize: 16 }}>{r.name}</h3>
-                <span className="svc-link">View <ArrowRight size={14} /></span>
+          <h2 className="h2">Work and guides</h2>
+          <div className="more-grid">
+            {cases.map(d => (
+              <a key={d.slug} className="post-card" {...lk(nav, "case-study", d.slug)}>
+                <img {...shot(d.img)} alt={`${d.client.name} website`} />
+                <span className="post-meta">Case study <i /> {d.client.tag}</span>
+                <h3>{d.client.name}</h3>
               </a>
             ))}
+            {postsForService(s).slice(0, 2).map(b => <PostCard key={b.slug} b={b} nav={nav} />)}
           </div>
+          <h2 className="rel-h">More {cat.label} services</h2>
+          <div className="rel">{related.map(r => <a key={r.slug} {...lk(nav, "service", r.slug)}><r.icon size={18} aria-hidden="true" /> {r.name}</a>)}</div>
         </div>
       </section>
+      <TestimonialsSection />
       <CtaBanner nav={nav} />
     </>
   );
 }
+
+/* ============================ BLOG POST ============================ */
 
 export function BlogLayout({ b, related, nav }) {
   useEffect(() => { window.scrollTo(0, 0); }, [b.slug]);
-  const goTo = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const toc = [...b.sections, ...(b.faqs ? [{ id: "faqs", h: "Common questions" }] : [])];
+  const tool = b.tag === "AI SEO" ? ["/ai-visibility-checker/", "Check your AI visibility", "See whether AI tools can read and cite your site."]
+    : ["/seo-audit-tool/", "Audit your website", "Get a free score and a list of what to fix first."];
   return (
     <>
-      <PageHero nav={nav} crumbs={[{ label: "Blog", page: "blog" }, { label: b.tag }]} title={b.title} lead={b.excerpt} />
-      <section className="section-tight" style={{ paddingTop: 0 }}>
-        <div className="wrap" style={{ maxWidth: 820 }}>
-          <Reveal>
-            <div className="blog-thumb" style={{ background: b.grad, height: 220, borderRadius: 20 }}><PenTool size={44} strokeWidth={1.3} /></div>
-            <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 22, flexWrap: "wrap" }}>
-              <span className="avatar">{b.author.split(" ").map(w => w[0]).slice(0, 2).join("")}</span>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: 14.5 }}>{b.author}</div>
-                <div className="mono" style={{ fontSize: 12, color: "var(--faint)", display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  <span style={{ display: "flex", gap: 5, alignItems: "center" }}><Calendar size={12} />{b.date}</span>
-                  <span style={{ display: "flex", gap: 5, alignItems: "center" }}><Clock size={12} />{b.mins} min read</span>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={60}>
-            <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: "20px 24px", marginTop: 28 }}>
-              <div className="mono" style={{ fontSize: 11.5, letterSpacing: ".12em", color: "var(--accent)", textTransform: "uppercase", marginBottom: 10 }}>Table of contents</div>
-              <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 7 }}>
-                {b.sections.map(sec => (
-                  <li key={sec.id}><a href={`#${sec.id}`} onClick={(e) => { e.preventDefault(); goTo(sec.id); }} style={{ color: "var(--muted)", fontSize: 14.5 }} className="toc-link">{sec.h}</a></li>
-                ))}
-              </ol>
-            </div>
-          </Reveal>
-          {b.sections.map((sec, i) => (
-            <Reveal key={sec.id} delay={40}>
-              <div id={sec.id} style={{ marginTop: 40, scrollMarginTop: 90 }}>
-                <h2 style={{ fontSize: 24, fontWeight: 800, letterSpacing: "-.01em", marginBottom: 14 }}>{sec.h}</h2>
-                {sec.ps.map((p, j) => <p key={j} style={{ color: "var(--muted)", lineHeight: 1.8, fontSize: 16, marginBottom: 14 }}>{p}</p>)}
-              </div>
-            </Reveal>
-          ))}
-          <Reveal>
-            <div style={{ background: "var(--grad)", borderRadius: 20, padding: "30px 32px", color: "#fff", marginTop: 46 }}>
-              <h3 style={{ fontSize: 20, color: "#fff", marginBottom: 8 }}>Want this working for your business?</h3>
-              <p style={{ opacity: .92, fontSize: 15, marginBottom: 18 }}>Get a free growth audit from Qulift Technologies — where you stand, what competitors are doing, and your highest-return next move.</p>
-              <a className="btn" style={{ background: "#fff", color: "var(--primary)" }} {...lk(nav, "contact")}>Get Free Proposal <ArrowRight size={16} /></a>
-            </div>
-          </Reveal>
-          {servicesForTag(b.tag).length > 0 && (
-            <Reveal>
-              <div style={{ marginTop: 34 }}>
-                <h2 style={{ fontSize: 19, marginBottom: 14 }}>Services that put this into practice</h2>
-                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                  {servicesForTag(b.tag).map(sv => (
-                    <a key={sv.slug} className="btn btn-ghost btn-sm" {...lk(nav, "service", sv.slug)}>{sv.name} <ArrowRight size={14} /></a>
-                  ))}
-                  {b.tag === "AI SEO" && <a className="btn btn-ghost btn-sm" href="/ai-visibility-checker/">Free AI Visibility Checker <ArrowUpRight size={14} /></a>}
-                  {/SEO/.test(b.tag) && <a className="btn btn-ghost btn-sm" href="/seo-audit-tool/">Free SEO Audit Tool <ArrowUpRight size={14} /></a>}
-                </div>
-              </div>
-            </Reveal>
-          )}
+      <section className="page-hero post-hero">
+        <div className="wrap">
+          <div>
+            <div className="crumbs"><a {...lk(nav, "home")}>Home</a><span>/</span><a {...lk(nav, "blog")}>Blog</a><span>/</span><span>{b.tag}</span></div>
+            <h1>{b.title}</h1>
+            <p className="lead">{b.excerpt}</p>
+            <p className="post-by"><b>{b.author}</b><span>Updated for 2027</span><span><Clock size={15} aria-hidden="true" /> {b.mins} min read</span></p>
+          </div>
+          <BlogCover slug={b.slug} className="cover-lg" />
         </div>
       </section>
-      <section className="section-tight">
+      <section className="section post-body">
+        <div className="wrap article-grid">
+          <Contents items={toc}>
+            <div className="side-tool"><b>{tool[1]}</b><p>{tool[2]}</p><a className="btn btn-primary btn-sm" href={tool[0]}>Start free</a></div>
+          </Contents>
+          <article className="prose">
+            {b.answer && <p className="answer"><Rich t={b.answer} nav={nav} /></p>}
+            {b.takeaways && <div className="takeaways"><h2>Key takeaways</h2><ul>{b.takeaways.map(t => <li key={t}><Rich t={t} nav={nav} /></li>)}</ul></div>}
+            {b.sections.map(sec => <section key={sec.id}><h2 id={sec.id}>{sec.h}</h2><Blocks sec={sec} nav={nav} /></section>)}
+            {b.faqs && (
+              <section>
+                <h2 id="faqs">Common questions</h2>
+                {b.faqs.map(f => <div className="qa" key={f.q}><h3>{f.q}</h3><p><Rich t={f.a} nav={nav} /></p></div>)}
+              </section>
+            )}
+            {b.sources && b.sources.length > 0 && (
+              <section className="sources"><h2>Sources</h2><ul>{b.sources.map(x => <li key={x.url}><a className="text-link" href={x.url} target="_blank" rel="noopener">{x.t}</a></li>)}</ul></section>
+            )}
+            {servicesForTag(b.tag).length > 0 && (
+              <section>
+                <h2>Services that can help</h2>
+                <div className="rel">{servicesForTag(b.tag).map(sv => <a key={sv.slug} {...lk(nav, "service", sv.slug)}><sv.icon size={18} aria-hidden="true" /> {sv.name}</a>)}</div>
+              </section>
+            )}
+          </article>
+        </div>
+      </section>
+      <section className="section band">
         <div className="wrap">
-          <SectionHead eyebrow="Keep reading" title="Related posts" />
-          <div className="grid-3" style={{ marginTop: 34 }}>
-            {related.map((r, i) => (
-              <Reveal key={r.slug} delay={i * 60}>
-                <a className="card card-hover folio-card" style={{ cursor: "pointer" }} {...lk(nav, "post", r.slug)}>
-                  <div className="blog-thumb" style={{ background: r.grad, height: 130 }}><PenTool size={30} strokeWidth={1.4} /></div>
-                  <div className="folio-body">
-                    <span className="mono" style={{ fontSize: 12, color: "var(--accent)", fontWeight: 600 }}>{r.tag}</span>
-                    <h3 style={{ fontSize: 15.5, marginTop: 6 }}>{r.title}</h3>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
-          </div>
+          <h2 className="h2">Keep reading</h2>
+          <div className="more-grid three">{related.map(r => <PostCard key={r.slug} b={r} nav={nav} />)}</div>
         </div>
       </section>
       <CtaBanner nav={nav} />
@@ -223,73 +188,69 @@ export function BlogLayout({ b, related, nav }) {
   );
 }
 
+/* ============================ CASE STUDY ============================ */
+
 export function CaseStudyLayout({ d, others, nav }) {
   useEffect(() => { window.scrollTo(0, 0); }, [d.slug]);
-  const block = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 18, padding: 28 };
+  const sv = d.client.services;
+  const parts = [
+    d.about && ["about", "About the client", <>{d.about.map(p => <p key={p}><Rich t={p} nav={nav} /></p>)}</>],
+    ["challenge", "The challenge", <>
+      <p><Rich t={d.challenge} nav={nav} /></p>
+      {d.challenges && d.challenges.map(x => <div className="qa" key={x.t}><h3>{x.t}</h3><p><Rich t={x.d} nav={nav} /></p></div>)}
+    </>],
+    d.goals && ["goals", "What we set out to do", <ul>{d.goals.map(x => <li key={x}><Rich t={x} nav={nav} /></li>)}</ul>],
+    ["approach", "Our approach", d.approach
+      ? <ol className="steps">{d.approach.map(x => <li key={x.t}><h3>{x.t}</h3><p><Rich t={x.d} nav={nav} /></p></li>)}</ol>
+      : <ul>{d.strategy.map(x => <li key={x}>{x}</li>)}</ul>],
+    d.deliverables && ["delivered", "What we delivered", <ul className="ticks">{d.deliverables.map(x => <li key={x}><CheckCircle2 size={17} aria-hidden="true" /><span><Rich t={x} nav={nav} /></span></li>)}</ul>],
+    d.decisions && ["decisions", "Why we did it this way", <>{d.decisions.map(x => <div className="qa" key={x.t}><h3>{x.t}</h3><p><Rich t={x.d} nav={nav} /></p></div>)}</>],
+    ["outcome", "What changed", <ul className="outcome">{d.results.map(x => <li key={x}><Rich t={x} nav={nav} /></li>)}</ul>],
+    d.measure && ["measure", "How success is measured", <div className="inc">{d.measure.map(x => <div key={x.t}><h3>{x.t}</h3><p><Rich t={x.d} nav={nav} /></p></div>)}</div>],
+    d.lessons && ["lessons", "What similar businesses can use", <ul>{d.lessons.map(x => <li key={x}><Rich t={x} nav={nav} /></li>)}</ul>],
+    d.faqs && ["faqs", "Common questions", <>{d.faqs.map(f => <div className="qa" key={f.q}><h3>{f.q}</h3><p><Rich t={f.a} nav={nav} /></p></div>)}</>],
+  ].filter(Boolean);
   return (
     <>
       <PageHero nav={nav} crumbs={[{ label: "Case Studies", page: "case-studies" }, { label: d.client.name }]}
-        title={<>{d.client.name} <span className="grad-text">{d.client.services.length > 2 ? d.client.services.slice(0, -1).join(", ") + " & " + d.client.services.at(-1) : d.client.services.join(" & ")} case study</span></>} lead={d.overview}>
-        <a className="btn btn-primary" href={d.client.url} target="_blank" rel="noopener noreferrer">Visit website <ArrowUpRight size={16} /></a>
+        title={<>{d.client.name}: <span className="grad-text">{sv.length > 2 ? sv.slice(0, -1).join(", ") + " and " + sv.at(-1) : sv.join(" and ")} case study</span></>} lead={d.overview}
+        aside={<div className="case-hero-img"><img {...shot(d.img, { eager: true, sizes: "(max-width: 1000px) 100vw, 560px" })} fetchpriority="high" alt={`${d.client.name} website`} /></div>}>
+        {visitUrl(d.client.url) && <a className="btn btn-primary" href={d.client.url} target="_blank" rel="noopener noreferrer">Visit {/instagram/.test(d.client.url) ? "Instagram" : "website"} <ArrowUpRight size={16} /></a>}
         <a className="btn btn-ghost" {...lk(nav, "contact")}>Start your project</a>
       </PageHero>
 
-      <section className="section-tight" style={{ paddingTop: 10 }}>
-        <div className="wrap" style={{ maxWidth: 900 }}>
-          <Reveal>
-            <div style={{ borderRadius: 20, overflow: "hidden", border: "1px solid var(--border)", boxShadow: "var(--shadow-lg)" }}>
-              <img {...shot(d.img, { eager: true, sizes: "(max-width: 1100px) 100vw, 1100px" })} fetchpriority="high" alt={`${d.client.name} website — ${d.client.services.join(", ")} by Qulift Technologies`} style={{ width: "100%", height: "auto", display: "block" }} />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-      <section className="section-tight">
-        <div className="wrap" style={{ maxWidth: 900, display: "grid", gap: 20 }}>
-          <Reveal><div style={block}>
-            <h3 style={{ fontSize: 18, marginBottom: 10 }}>The challenge</h3>
-            <p style={{ color: "var(--muted)", lineHeight: 1.75, fontSize: 15.5 }}>{d.challenge}</p>
-          </div></Reveal>
-          <Reveal delay={60}><div style={block}>
-            <h3 style={{ fontSize: 18, marginBottom: 14 }}>Services provided</h3>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {d.client.services.map(sv => <span key={sv} className="mono" style={{ fontSize: 12, border: "1px solid var(--border)", borderRadius: 999, padding: "6px 14px", color: "var(--ink)", background: "var(--surface-2)" }}>{sv}</span>)}
-            </div>
-          </div></Reveal>
-          <Reveal delay={90}><div style={block}>
-            <h3 style={{ fontSize: 18, marginBottom: 14 }}>Our strategy</h3>
-            <div style={{ display: "grid", gap: 12 }}>
-              {d.strategy.map(st => <div key={st} className="check-row"><CheckCircle2 size={18} /><span style={{ fontSize: 15 }}>{st}</span></div>)}
-            </div>
-          </div></Reveal>
-          <Reveal delay={120}><div style={block}>
-            <h3 style={{ fontSize: 18, marginBottom: 14 }}>Technologies & platforms</h3>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {d.tech.map(tc => <span key={tc} className="mono" style={{ fontSize: 12, border: "1px solid var(--border)", borderRadius: 999, padding: "6px 14px", color: "var(--muted)" }}>{tc}</span>)}
-            </div>
-          </div></Reveal>
-          <Reveal delay={150}><div style={{ ...block, background: d.client.grad, border: "none", color: "#fff" }}>
-            <h3 style={{ fontSize: 18, marginBottom: 14, color: "#fff" }}>What changed</h3>
-            <div style={{ display: "grid", gap: 12 }}>
-              {d.results.map(r => <div key={r} style={{ display: "flex", gap: 11, alignItems: "flex-start" }}><CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: 3 }} /><span style={{ fontSize: 15 }}>{r}</span></div>)}
-            </div>
-          </div></Reveal>
+      <section className="section band">
+        <div className="wrap">
+          <dl className="case-facts">
+            {d.industry && <div><dt>Industry</dt><dd>{d.industry}</dd></div>}
+            {d.location && <div><dt>Location</dt><dd>{d.location}</dd></div>}
+            <div><dt>Services</dt><dd>{sv.map((x, i) => <React.Fragment key={x}>{i > 0 && ", "}<a className="text-link" {...serviceLink(nav, x)}>{x}</a></React.Fragment>)}</dd></div>
+            <div><dt>Tools used</dt><dd>{d.tech.join(", ")}</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section className="section-tight">
+      <section className="section">
+        <div className="wrap article-grid">
+          <Contents items={parts.map(([id, h]) => ({ id, h }))}>
+            <a className="btn btn-primary" {...lk(nav, "contact")}>Get a free proposal</a>
+          </Contents>
+          <article className="prose">
+            {parts.map(([id, h, body]) => <section key={id}><h2 id={id}>{h}</h2>{body}</section>)}
+          </article>
+        </div>
+      </section>
+
+      <section className="section band">
         <div className="wrap">
           <SectionHead eyebrow="More work" title="Related case studies" />
-          <div className="grid-3" style={{ marginTop: 34 }}>
-            {others.map((o, i) => (
-              <Reveal key={o.slug} delay={i * 60}>
-                <a className="card card-hover folio-card" style={{ cursor: "pointer" }} {...lk(nav, "case-study", o.slug)}>
-                  <div className="folio-thumb-wrap">
-                    <span className="tag">{o.client.tag}</span>
-                    <img className="folio-img" {...shot(o.img)} alt={`${o.client.name} website — ${o.client.services.join(", ")} case study`} style={{ height: 150 }} />
-                  </div>
-                  <div className="folio-body"><h3 style={{ fontSize: 16.5 }}>{o.client.name}</h3><span className="svc-link" style={{ marginTop: 8 }}>Read case study <ArrowRight size={15} /></span></div>
-                </a>
-              </Reveal>
+          <div className="more-grid three">
+            {others.map(o => (
+              <a key={o.slug} className="post-card" {...lk(nav, "case-study", o.slug)}>
+                <img {...shot(o.img)} alt={`${o.client.name} website`} />
+                <span className="post-meta">{o.client.tag}</span>
+                <h3>{o.client.name}</h3>
+              </a>
             ))}
           </div>
         </div>

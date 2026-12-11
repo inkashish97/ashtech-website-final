@@ -625,7 +625,10 @@
     updateCharCount();
     renderAiChip();
     checkOllama();
-    S.detectHelper().then(renderHelperStatus);
+    // Opened from the homepage form (/seo-audit-tool/?url=...): fill in the address and start the audit.
+    var startUrl = (new URLSearchParams(location.search).get('url') || '').trim().slice(0, 2000);
+    if (startUrl) { history.replaceState(null, '', location.pathname + location.hash); $('#urlInput').value = startUrl; }
+    S.detectHelper().then(renderHelperStatus).then(function () { if (startUrl) $('#urlForm').requestSubmit(); });
     var onSite = /^\/seo-audit-tool(\/|$)/.test(location.pathname);
     if (!onSite) $('#backToSite').classList.remove('lg:inline-flex');
     $('#year').textContent = new Date().getFullYear();

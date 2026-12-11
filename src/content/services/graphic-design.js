@@ -1,93 +1,97 @@
-// Graphic Design — service page content
+// Graphic Design: service page content
 export const slug = "graphic-design";
 
 export const content = {
-  "intro": "People judge your business visually before they read a single word — on your website, in their feed, on a brochure in their hands. Our graphic design services give your brand a consistent, professional face across every touchpoint: logo and identity design, social media creatives, brochures and print collateral, and website UI design. Not decoration — recognition, trust, and the quiet signal that says this business is serious.",
-  "audience": "We run graphic design programs for businesses across India, the USA, Canada, Australia, the UK, Italy and wider Europe, Africa, and Asia — adapting keywords, creative, and messaging to how buyers in your market actually search and shop, with reporting in your timezone and your currency.",
-  "benefits": [
-    "Pages that load in under two seconds on a phone — where most of your visitors are",
-    "SEO-ready architecture from day one: clean structure, schema, and metadata built in",
-    "Conversion-first design: clear value, obvious next steps, trust signals at every decision point",
-    "A site you can update yourself — no developer needed for everyday changes",
-    "Built to scale: add services, locations, languages, or products without rebuilding",
-    "Full ownership of your code, content, and hosting — no platform lock-in"
+  blurb: "Logos, brand identity and campaign creative that look like one company everywhere you show up.",
+  intro: "Graphic design services turn what a business stands for into visuals people recognize: a logo, colors, type, social posts, ads, packaging and print. Qulift builds the brand identity first, then the everyday pieces from it. Consistency is the point. A buyer who sees your van, your Instagram and your invoice should know at once they came from one company.",
+  audience: "Suited to new businesses that need an identity, established ones whose look has drifted across five freelancers, and marketing teams that need a steady supply of ads. It isn't the right service for product screens or app flows. Those belong with [UI/UX design](/services/ui-ux-design/).",
+  takeaways: [
+    "A logo has to survive as a tiny social avatar, so we test it at that size first.",
+    "Vector source files matter most. Without them, every future print job becomes a redraw.",
+    "Three colors and two typefaces, used consistently, beat a large palette nobody follows.",
+    "Templates let your own staff make everyday posts without waiting for a designer."
   ],
-  "features": [
+  benefits: [
+    "Customers recognize you before they read the name on the post",
+    "Ads that state the offer in the first second of scrolling",
+    "Printers, sign makers and developers all get the file type they need",
+    "New staff produce on-brand slides and posts from ready templates",
+    "Proposals and menus that look as good as the work you sell",
+    "Full ownership of final artwork and the editable originals"
+  ],
+  features: [
+    { t: "Logo design", d: "Several distinct directions in black and white first, then color. You receive a primary logo, a stacked version, an icon, and light and dark variants." },
+    { t: "Brand identity system", d: "Colors with web and print values, typefaces you are licensed to use, photo style, icon style and spacing rules, set out in a short guide." },
+    { t: "Social media creatives", d: "Post, Story, Reel cover and carousel designs sized for each platform, supplied as templates in Canva or Figma that your team can edit." },
+    { t: "Ad creative sets", d: "Static and motion variations built around different hooks, so your campaigns can test a message rather than a background color." },
+    { t: "Print and signage", d: "Business cards, brochures, menus, vehicle graphics and exhibition stands, delivered as press-ready files with bleed, correct color mode and outlined fonts." },
+    { t: "Sales documents", d: "Pitch decks, proposals, case study sheets and report layouts that your team can refill in PowerPoint, Google Slides or Word." }
+  ],
+  steps: [
+    { t: "Brief and look-around", d: "A questionnaire and call about buyers, rivals and dislikes. We collect what competitors look like so you don't end up as the fourth blue shield." },
+    { t: "Directions", d: "Two or three separate ideas, each shown on real items such as a shopfront, a phone screen and an invoice. You pick one." },
+    { t: "Refine", d: "Revision rounds on the chosen idea only. We test small sizes, one-color printing, dark backgrounds and contrast before anything is final." },
+    { t: "Package", d: "Organized folders of master files, exports and templates, with the guide. We walk your team through which file goes where." }
+  ],
+  sections: [
     {
-      "t": "Discovery & structure",
-      "d": "We map your customers' journey and your business goals into a sitemap and wireframes before any pixels are drawn."
+      h: "What should a brand identity include?",
+      ps: [
+        "A usable identity covers every place a customer meets you, and that is more than a logo on a white page. When a brand looks scattered, the cause is usually a missing rule and seldom a bad logo. A café in Toronto with one nice mark and no chosen typeface will have five different menus within a year.",
+        "Ask any designer for this minimum set of files. If yours is missing half of it, an identity clean-up may be all you need."
+      ],
+      table: {
+        head: ["Item", "File types to keep", "Where you will use it"],
+        rows: [
+          ["Primary logo and icon", "SVG, PDF, transparent PNG", "Website, email signature, profile pictures"],
+          ["One-color logo", "SVG, PDF", "Embroidery, stamps, engraved signs"],
+          ["Color values", "HEX, RGB, CMYK, Pantone if printing", "Web developers, printers, sign makers"],
+          ["Typefaces", "Font files plus license", "Site, documents, adverts"],
+          ["Social templates", "Canva or Figma source", "Weekly posts made by your own staff"],
+          ["Guidelines", "PDF of a few pages", "Anyone you hire later"]
+        ]
+      }
     },
     {
-      "t": "Custom design",
-      "d": "A distinctive, on-brand design system — not a template your competitors are also using."
+      h: "Do you need a new logo or a tidy-up?",
+      ps: ["Most established businesses need a tidy-up. Recognition takes years to build, and a full rebrand spends some of it. Choose a new logo when the current one genuinely blocks you."],
+      list: [
+        "**Keep it and tidy** if customers recognize it and the trouble is inconsistent colors, stretched versions or missing files.",
+        "**Refresh it** if the idea is sound but fine lines vanish on a phone or it can't print in one color.",
+        "**Replace it** if it resembles a competitor, carries a name you no longer use, or promises something you stopped selling.",
+        "**Pause** if the business itself is about to change. Design follows that decision."
+      ]
     },
     {
-      "t": "Performance-first development",
-      "d": "Clean, modern code optimized for Core Web Vitals, because speed is both a ranking factor and a conversion factor."
+      h: "What changes in graphic design for 2027?",
+      ps: [
+        "AI image tools have made average pictures free, so ordinary stock-style visuals carry less weight. Our advice for 2027 is to spend effort on what a competitor can't type into a prompt box: photographs of your team and finished jobs, a distinctive type and color combination, and diagrams that explain your own process.",
+        "We use AI for rough concepts and background clean-up. We don't hand over an AI-generated logo as final. In several countries, copyright in purely machine-made artwork is doubtful, and a mark you can't defend is a poor asset. Ecommerce clients should also know that [Google asks for AI-made product images to carry metadata](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) saying so in Merchant Center.",
+        "File weight belongs in the same conversation. A beautiful banner that loads slowly costs you visitors, so web graphics leave us as SVG, WebP or AVIF with text kept as live text."
+      ]
     },
     {
-      "t": "On-page SEO & schema",
-      "d": "Titles, metadata, heading structure, and structured data implemented properly on every page from launch day."
+      h: "How is creative work measured?",
+      ps: [
+        "Measure each piece by the job it was made for. Ads are compared on click-through and cost per lead against the previous version, with the audience held steady. Social graphics are judged on saves, shares and profile visits. Landing page images are judged on enquiries.",
+        "Identity is slower. Useful signs include more searches for your business name, fewer off-brand files in circulation, and less time spent making a routine post. We report on ad and social creative alongside the [Meta ads](/services/meta-ads-management/) or [social media](/services/social-media-marketing/) work it supports, so you can see which design earned its place.",
+        "To get a fair answer, change one thing at a time. If a gym in Brisbane swaps the photo, the headline and the offer in the same week, nobody learns which one worked. We run the same offer with two different pictures, keep the better one, then test the headline. After a few rounds you have a short list of rules about your own audience, and that list makes every later brief quicker to write and easier to approve for everyone involved."
+      ]
     },
     {
-      "t": "Analytics & tracking",
-      "d": "Enquiry forms, calls, and key actions measured from day one, so you know exactly what your site produces."
-    },
-    {
-      "t": "Launch, training & support",
-      "d": "A smooth go-live, training for your team, and support that doesn't vanish after the invoice clears."
+      h: "What does graphic design look like for a real brand?",
+      ps: [
+        "Fashion label [Dilvin Australia](/case-studies/dilvin-australia/) needed to stand out in a crowded Instagram feed. Its content was organized into three pillars (product, styling and community) under one consistent creative direction. Mead producer [Luna De Miel](/case-studies/luna-de-miel/) took a different route: the brand story led both the website and the social identity.",
+        "Neither approach would suit a plumber in Austin, whose strongest graphic asset is a readable phone number on a van. Good design begins with where your buyer is standing."
+      ]
     }
   ],
-  "faqs": [
-    {
-      "q": "How long does a website take to build?",
-      "a": "A focused business site typically takes 3–6 weeks from kickoff to launch; larger builds with custom features take longer. You'll get a concrete timeline with milestones in your proposal — and we hit our dates."
-    },
-    {
-      "q": "Will I be able to edit the site myself?",
-      "a": "Yes. We build with editing in mind and train your team, so text, images, and new pages don't require a developer."
-    },
-    {
-      "q": "Will the site be SEO-friendly?",
-      "a": "It's built in from the start — speed, structure, schema, and metadata are part of development, not an afterthought. Many clients pair the build with an ongoing SEO program to compound the advantage."
-    },
-    {
-      "q": "Do you redesign existing websites?",
-      "a": "Yes — much of our work is replacing slow or dated sites while preserving (and usually improving) existing search rankings through careful migration."
-    },
-    {
-      "q": "Do you build for businesses outside India?",
-      "a": "Yes — we've designed and built websites for clients in Canada, the USA, Australia, Europe, and Latin America, with content, currencies, and conventions localized to each market."
-    }
-  ],
-  "sections": [
-    {
-      "h": "Brand identity: more than a logo",
-      "ps": [
-        "A logo is a mark; a brand identity is a system — colors, typography, spacing, iconography, and rules for how they combine — that makes everything you publish recognizably yours. We design identities built to work everywhere they'll actually live: a favicon at 16 pixels, a signboard at 3 meters, a WhatsApp display picture, an invoice header.",
-        "You receive the complete kit: logo variations, color codes, font choices, and a simple brand guide your team (or any future designer) can follow. Consistency is what turns a small business into a memorable one, and it's impossible without the system."
-      ]
-    },
-    {
-      "h": "Social media creatives that stop the scroll",
-      "ps": [
-        "Social feeds are the most competitive visual environment your brand will ever appear in — you get a fraction of a second to earn a pause. We design platform-native creatives: carousels, reels covers, story templates, and post graphics built for how each platform actually displays them, in a visual language consistent with your brand.",
-        "For ongoing clients we build template systems, so your team can produce on-brand posts quickly without starting from a blank canvas each time. The brands that win on social aren't the ones that post the most; they're the ones you recognize instantly in the feed."
-      ]
-    },
-    {
-      "h": "Print, brochures, and collateral that close deals",
-      "ps": [
-        "Digital gets the attention, but deals still close in rooms — and what you leave behind matters. Brochures, company profiles, pitch decks, business cards, packaging, and signage carry your brand into moments no ad can reach. We design print-ready collateral with the same discipline as everything else: clear hierarchy, honest copy support, and files prepared correctly so what comes off the press matches what you approved.",
-        "For clients across different markets, we adapt collateral to local conventions — paper sizes, languages, cultural color associations — so a brochure that works in Mumbai also works in Milan."
-      ]
-    },
-    {
-      "h": "Website UI and design systems",
-      "ps": [
-        "Website design is where graphic design meets conversion psychology. We design interfaces — full sites, landing pages, and reusable UI templates — that look premium and guide visitors toward action. Because our designers work alongside our developers, designs are always technically realistic: what you approve is what gets built, pixel for pixel.",
-        "Every design engagement follows the same rhythm: discovery, concepts, refinement with your feedback, and final delivery in organized, editable files you own outright. Most identity projects complete in two to three weeks; ongoing creative retainers run monthly with an agreed volume. Request a proposal below and we'll scope yours precisely."
-      ]
-    }
+  faqs: [
+    { q: "Who owns the logo and design files?", a: "You do. Once the project is complete you receive the final artwork and the editable originals, ready to give to any printer or designer. Fonts and stock photos carry their own licenses, so we tell you which ones apply and register them in your name where the seller allows it." },
+    { q: "How many logo concepts will I see?", a: "Usually two or three, each taking a truly different idea. Showing ten slight variations tends to push people toward mixing them, which weakens all of them. Concepts arrive on realistic items with a short reason for each, and revisions then focus on the direction you prefer." },
+    { q: "Can you work with our existing brand guidelines?", a: "Yes. Send the guide, fonts and master files and we design within them. If something is missing, such as dark-mode colors or a small-size logo, we suggest an addition for your approval. We won't quietly change a brand that another team is responsible for." },
+    { q: "Can you check whether our logo can be trademarked?", a: "We can do a basic visual search and steer away from obvious clashes, but we aren't lawyers and can't clear a mark. Before you spend on signage, ask a trademark attorney to search the registers in each country where you sell. We supply the artwork formats they need." },
+    { q: "Do you design for print as well as social media?", a: "Yes. Print files are built separately because they need bleed, higher resolution and CMYK or spot colors. We also ask your printer for their template before starting a box, banner or vehicle wrap. Colors look different on paper, so order a proof for anything in quantity." },
+    { q: "How do ongoing design requests work?", a: "You send requests in a shared list with the deadline and size needed. We agree an order each week and work through it. Regular items such as post sets and ad variations are planned ahead, which leaves room for the surprise flyer. Everything is saved to a folder you own." }
   ]
 };

@@ -1,33 +1,21 @@
 import React, { useEffect, useState } from "react";
-import { ALL_SERVICES, SERVICE_CATEGORIES, serviceContent } from "../data/services.js";
-import { getServiceContent, hasServiceContent, loadServiceContent } from "../content/services/loader.js";
-import { ServiceLayout } from "../components/layouts.jsx";
+import { ALL_SERVICES, SERVICE_CATEGORIES } from "../data/services.js";
+import { getServiceContent, loadServiceContent } from "../content/services/loader.js";
+import { ServiceLayout, LoadingPage } from "../components/layouts.jsx";
 
 export function ServicePage({ slug, nav, onContent }) {
   const s = ALL_SERVICES.find(x => x.slug === slug) || ALL_SERVICES[0];
-  const [c, setC] = useState(() => getServiceContent(s.slug) || (hasServiceContent(s.slug) ? null : serviceContent(s)));
+  const [, tick] = useState(0);
   useEffect(() => {
+    if (getServiceContent(s.slug)) return;
     let live = true;
-    const ready = getServiceContent(s.slug);
-    if (ready) { setC(ready); return; }
-    if (!hasServiceContent(s.slug)) { setC(serviceContent(s)); return; }
-    setC(null);
-    loadServiceContent(s.slug).then(x => { if (live) { setC(x || serviceContent(s)); onContent && onContent(); } });
+    loadServiceContent(s.slug).then(() => { if (live) { tick(n => n + 1); onContent && onContent(); } });
     return () => { live = false; };
   }, [s.slug]);
+  const c = getServiceContent(s.slug);
   const cat = SERVICE_CATEGORIES.find(x => x.id === s.catId);
   // Link every sibling service in the category (not just three), so no service page is left with a single inbound link.
   const related = cat.items.filter(x => x.slug !== s.slug);
-  if (!c) {
-    return (
-      <section className="page-hero" aria-busy="true">
-        <div className="hero-bg" />
-        <div className="wrap" style={{ position: "relative", minHeight: "60vh" }}>
-          <h1 className="h1">{s.name}</h1>
-          <p className="lead">{s.blurb}</p>
-        </div>
-      </section>
-    );
-  }
+  if (!c) return <LoadingPage title={s.name} lead={s.blurb} />;
   return <ServiceLayout s={s} c={c} cat={cat} related={related} nav={nav} />;
 }

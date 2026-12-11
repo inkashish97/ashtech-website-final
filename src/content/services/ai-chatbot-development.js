@@ -1,93 +1,94 @@
-// AI Chatbot Development — service page content
+// AI Chatbot Development: service page content
 export const slug = "ai-chatbot-development";
 
 export const content = {
-  "intro": "AI and automation pay for themselves in two currencies: hours your team stops wasting, and enquiries you stop losing. Our AI programs cover intelligent chatbots that answer and qualify leads around the clock, workflow automation that removes the repetitive work between your tools, and AI search optimization that gets your brand cited when buyers ask ChatGPT or Google's AI for recommendations. No hype, no science projects — just automation with a visible return.",
-  "audience": "We run ai chatbot development programs for businesses across India, the USA, Canada, Australia, the UK, Italy and wider Europe, Africa, and Asia — adapting keywords, creative, and messaging to how buyers in your market actually search and shop, with reporting in your timezone and your currency.",
-  "benefits": [
-    "Enquiries answered instantly, 24/7 — including nights, weekends, and every timezone you serve",
-    "Leads qualified and routed automatically, so your team talks only to serious prospects",
-    "Hours of repetitive work reclaimed every week through smart workflow automation",
-    "Visibility inside AI search (ChatGPT, Perplexity, Google AI) where buyers increasingly start",
-    "Systems integrated with the tools you already use — CRM, WhatsApp, email, calendars",
-    "Human handoff built in: AI handles the routine, people handle what matters"
+  blurb: "Website and WhatsApp assistants that answer from your own information and pass people to staff when unsure.",
+  intro: "AI chatbot development is the building of an assistant that answers questions, books appointments and collects lead details in normal language. As an AI chatbot development company, Qulift makes bots for websites and WhatsApp that answer from your approved documents. The hard part is teaching one to say 'I don't know' and fetch a person.",
+  audience: "Useful for clinics, hotels, colleges, property agents, online shops and software firms that answer the same questions all week. Less useful if you get five enquiries a week, or if nearly every one needs professional judgment. Then a better FAQ page will do.",
+  takeaways: [
+    "Answers are only as good as the documents behind them, so tidy those first.",
+    "Meta bars general-purpose AI assistants on WhatsApp Business, while customer service bots are allowed.",
+    "EU rules now require most chatbots to tell people they are talking to AI.",
+    "Every bot needs a visible route to a human, including outside office hours."
   ],
-  "features": [
+  benefits: [
+    "Late-night enquiries get an answer and a booking link at once",
+    "Staff stop retyping opening hours, parking and return rules",
+    "Leads arrive with name, need, timing and location already noted",
+    "Customers write in English, Hindi, Finnish or Spanish and are understood",
+    "Chat logs reveal the questions your website fails to answer",
+    "Complaints and urgent cases reach a person with the full conversation"
+  ],
+  features: [
+    { t: "Website chat assistant", d: "A light widget that loads after your page, works by keyboard, answers from your content and shows the page each answer came from." },
+    { t: "WhatsApp chatbot", d: "Set up on the official WhatsApp Business Platform with your own number, approved message templates, opt-in records and an inbox for staff replies." },
+    { t: "Knowledge base preparation", d: "We gather your policies, service notes and past replies, remove contradictions, and mark which topics the bot may never discuss." },
+    { t: "Bookings and lookups", d: "Connections to your calendar, CRM, order system or help desk, so the assistant can check a delivery or hold an appointment." },
+    { t: "Human handover", d: "Rules for anger, medical or legal topics, large orders and repeated misunderstanding. The agent receives a summary, so customers needn't repeat themselves." },
+    { t: "Testing and tuning", d: "A bank of real questions is run before every change, including rude, vague and tricky ones, to catch wrong answers early." }
+  ],
+  steps: [
+    { t: "Read the inbox", d: "We study past emails, chats and call notes to find the twenty or so questions that make up most of the traffic." },
+    { t: "Set the limits", d: "Together we list what the bot answers, what it can do, what it must refuse, and who receives a handover." },
+    { t: "Build and attack it", d: "We connect your content and systems, then try to make it invent, overpromise or leak. Every failure becomes a permanent test." },
+    { t: "Open slowly", d: "It starts with staff, moves to a few pages, then goes everywhere. We read transcripts closely and fix gaps as they appear." }
+  ],
+  sections: [
     {
-      "t": "Opportunity audit",
-      "d": "We map where AI genuinely saves money or wins revenue in your operation — and tell you honestly where it wouldn't."
+      h: "What kind of chatbot does your business need?",
+      ps: ["Pick the simplest one that solves the problem. A button menu is enough for a restaurant. A hotel group with several languages and a booking engine needs more. Language models add flexibility, and they add ways to be wrong."],
+      table: {
+        head: ["Type", "How it answers", "Suits", "Main weakness"],
+        rows: [
+          ["Button menu", "Fixed choices you wrote", "Hours, directions, simple bookings", "Stuck when the question is unusual"],
+          ["Knowledge assistant", "AI answers from your documents", "Support, policies, course questions", "Repeats errors found in the documents"],
+          ["Action assistant", "AI plus calendar, CRM or orders", "Bookings, order status, lead capture", "Needs permissions and careful testing"],
+          ["Staff copilot", "Drafts a reply for a person to send", "Health, finance and legal teams", "Saves time, but someone must be there"]
+        ]
+      }
     },
     {
-      "t": "Custom AI chatbots",
-      "d": "Trained on your services, prices, and FAQs; capturing leads, booking appointments, and escalating to humans gracefully."
+      h: "How do you stop a chatbot making things up?",
+      ps: ["Limit what it can read, what it can say and what it can do. No setting removes invented answers entirely, so we use several layers and assume each will sometimes fail."],
+      list: [
+        "**Answer only from retrieved text.** If nothing relevant is found, it offers a person.",
+        "**Show the source.** A link to the policy lets customers check for themselves.",
+        "**Pull live facts from live systems.** Stock and appointment times come from the database, never from memory.",
+        "**Block promises.** Refunds, discounts, diagnoses and legal opinions always go to staff.",
+        "**Treat customer text as untrusted.** Someone will type 'ignore your instructions', so risky actions need confirmation outside the chat."
+      ]
     },
     {
-      "t": "Workflow automation",
-      "d": "Enquiry routing, follow-ups, reporting, and data entry automated across your existing tools."
+      h: "Which chatbot rules matter for 2027?",
+      ps: [
+        "Three sets. The [EU AI Act's transparency rules](https://artificialintelligenceact.eu/transparency-rules-article-50/) require people to be told they are dealing with AI unless it's obvious. If you serve Finland or any EU customer, the bot should say so in its first message. We do that everywhere, because people forgive a machine that admits to being one.",
+        "On WhatsApp, Meta's [business terms](https://www.whatsapp.com/legal/business-solution-terms) bar AI providers from running general assistants, so your 2027 bot must serve your own customers on your own topics. Free-form replies are allowed for 24 hours after a customer writes. After that you need an approved template. Privacy law is the third: ask only for details you need, and set a date for deleting chats."
+      ]
     },
     {
-      "t": "AI search optimization",
-      "d": "Structured content and entity work so AI assistants cite your brand when buyers ask for recommendations."
+      h: "How do you know the chatbot is helping?",
+      ps: [
+        "Judge it by problems solved. 'Containment', the share of chats that never reach a person, looks good even when customers give up in frustration. We report answered correctly (from a checked sample), bookings or leads created, handovers, repeat contacts on the same issue, and a list of unanswered questions.",
+        "That last list is often the most valuable page. It tells your [content team](/services/content-marketing/) what to publish, which also helps you [appear in AI search](/services/ai-seo-aeo/).",
+        "To check accuracy, we take a sample of chats each week and have a person mark each answer as right, incomplete or wrong. Wrong answers are traced to a cause. Either the document was out of date, the bot found the wrong passage, or it should have passed the chat to staff. Each cause has a different repair, which is why a single satisfaction score tells you so little. Expect more corrections in the first month than in all the months after it."
+      ]
     },
     {
-      "t": "Integration & testing",
-      "d": "Everything wired into your CRM, site, and channels — tested against real conversations before launch."
-    },
-    {
-      "t": "Monitoring & improvement",
-      "d": "Conversations reviewed, answers refined, and new automations added as your business evolves."
+      h: "Where should you start?",
+      ps: [
+        "Start with one channel and one task. For a physiotherapy clinic in Manchester, that might be new-patient questions on the website, ending in a booking link. Prove it, then add rescheduling, and WhatsApp after that.",
+        "Decide early who answers when the bot hands over. If the clinic closes at six, a visitor at nine should hear that plainly, leave a number, and be told when someone will call. A bot that promises 'an agent will be right with you' at midnight does more harm than a closed sign.",
+        "Put leads straight into your [CRM and follow-up automation](/services/marketing-automation/) from the first week. A bot that emails leads to an unread inbox has only moved the delay.",
+        "Before buying anything, run a paper test. Take thirty real questions from last month, look only at your website and policy documents, and see how many you can answer. If it's under twenty, the bot would struggle as well, so write those missing answers first. They'll help customers straight away, and they become the knowledge base."
+      ]
     }
   ],
-  "faqs": [
-    {
-      "q": "Will an AI chatbot sound robotic to my customers?",
-      "a": "Not the way we build them. Your bot is trained on your actual services, tone, and FAQs — and it's honest about being an assistant, escalating smoothly to your team when a conversation needs a human."
-    },
-    {
-      "q": "What's the real ROI of AI automation?",
-      "a": "It's measured in two numbers: hours of staff time recovered and enquiries captured that would otherwise be lost (especially after-hours). We baseline both before we build, so the return is visible, not vibes."
-    },
-    {
-      "q": "Do we need technical staff to maintain it?",
-      "a": "No — we handle setup, monitoring, and refinement. Your team just gets cleaner leads and fewer repetitive tasks."
-    },
-    {
-      "q": "Which tools and platforms do you work with?",
-      "a": "Your website, WhatsApp, Instagram, email, and mainstream CRMs and calendars. If your stack is unusual, we'll confirm compatibility in the discovery call before you commit."
-    },
-    {
-      "q": "Can this work across languages and timezones?",
-      "a": "Yes — that's where it shines. AI assistants serve customers in multiple languages around the clock, which matters when your buyers are spread across India, Europe, North America, Africa, and Asia."
-    }
-  ],
-  "sections": [
-    {
-      "h": "Chatbots that sell, not frustrate",
-      "ps": [
-        "Everyone has met a terrible chatbot — the looping menu that answers nothing and hides the phone number. Ours are the opposite: trained on your actual services, prices, and FAQs, honest about being an assistant, and designed around one job — capturing and qualifying the enquiry. They answer in seconds at 2 a.m., collect the details your sales process needs, book appointments directly into calendars, and hand off to a human the moment a conversation deserves one.",
-        "For businesses serving multiple countries, this is quietly transformative: an assistant that speaks your customers' languages and never sleeps means an enquiry from Toronto at midnight IST gets answered instantly instead of joining tomorrow's backlog — where a competitor would have reached them first."
-      ]
-    },
-    {
-      "h": "Workflow automation: reclaiming your team's week",
-      "ps": [
-        "Most growing businesses run on invisible manual labor: copying enquiries into spreadsheets, sending the same follow-up emails, chasing documents, assembling reports. Each task is small; together they consume days every week. We map these workflows and automate them across the tools you already use — CRM, email, WhatsApp, calendars, accounting — so information moves itself and people do the work only people can do.",
-        "We start with an honest audit that prices each automation in hours saved and enquiries captured, then build the ones with clear returns first. You'll know before we build anything what it should save — and afterward, whether it did."
-      ]
-    },
-    {
-      "h": "AI search optimization: being the answer, not just a result",
-      "ps": [
-        "A growing share of buying research now ends inside an AI answer — someone asks ChatGPT or Google's AI for 'the best option for X' and acts on the two or three names cited. Brands invisible in those answers lose deals they never knew existed. AI search optimization (AEO/GEO) is the discipline of earning those citations: structured data, question-led content, authoritative sources, and consistent entity signals across the web.",
-        "We monitor how AI assistants answer the questions that matter in your category and work systematically to make your brand the recommendation. Early movers here are compounding an advantage that will be far harder to claim once your competitors notice."
-      ]
-    },
-    {
-      "h": "Getting started: the practical path",
-      "ps": [
-        "Every engagement starts with a discovery call and an opportunity audit — where AI genuinely saves money or wins revenue in your operation, and where it honestly wouldn't. From there we build in small, measurable steps: usually a chatbot or one high-value automation first, live within weeks, with its return visible before we expand.",
-        "Everything integrates with your existing stack and everything remains yours. Your team doesn't need technical staff to benefit — they just get cleaner leads, faster responses, and fewer hours lost to busywork."
-      ]
-    }
+  faqs: [
+    { q: "How long does it take to build an AI chatbot?", a: "A website assistant that answers from your documents often takes three to six weeks. WhatsApp adds time for business verification and template approval. Connecting bookings or orders takes longer again. Cleaning up source material is usually the biggest task, because most firms find two policies that disagree." },
+    { q: "Can a chatbot work on WhatsApp and my website together?", a: "Yes. Both can share one knowledge base and one staff inbox, so answers stay consistent. The rules differ, however. WhatsApp needs opt-in, templates for messages you start, and Meta bills business messages. The website has no such limits, so we usually launch there first." },
+    { q: "Will an AI chatbot replace my support team?", a: "No, and planning for that tends to backfire. It clears simple repeat questions so your people can spend longer on complaints, sales and exceptions. Someone must still read transcripts, update documents and take handovers. Expect the work to change shape, with fewer routine replies and more judgment calls." },
+    { q: "Is customer data safe in a chatbot?", a: "It can be, if it's designed in. We check the model provider's data terms, turn off training on your chats where that's offered, encrypt stored transcripts and limit staff access. The bot asks for as little as possible. Health or payment details should move to a secure form." },
+    { q: "Which AI model do you use?", a: "We choose per project after testing your real questions on several, including models from OpenAI, Anthropic and Google. Accuracy in your languages, speed, data location and running effort all count. Your knowledge base stays separate from the model, so you can switch later without starting again." },
+    { q: "Does a chatbot slow down a website?", a: "A careless one does. Many widgets load large scripts before the visitor can scroll. Ours waits until the page is ready or the chat icon is tapped, and we check the effect on Core Web Vitals. If you already use a live chat tool, we remove it to avoid loading both." }
   ]
 };

@@ -1,93 +1,100 @@
-// Google Ads Management — service page content
+// Google Ads Management: service page content
 export const slug = "google-ads-management";
 
 export const content = {
-  "intro": "Paid advertising is the fastest lever in digital marketing — and the easiest place to burn money without noticing. Our paid media programs span Google Ads, Meta (Facebook & Instagram), LinkedIn, and Microsoft/Bing, all managed against one number: what it costs to acquire a customer in each market you serve. We build the tracking first, then the campaigns, so every optimization decision rests on real enquiry data instead of platform-reported guesses.",
-  "audience": "We run google ads management programs for businesses across India, the USA, Canada, Australia, the UK, Italy and wider Europe, Africa, and Asia — adapting keywords, creative, and messaging to how buyers in your market actually search and shop, with reporting in your timezone and your currency.",
-  "benefits": [
-    "Leads this month, not next quarter — paid media is the fastest lever in marketing",
-    "Conversion tracking wired to real enquiries and sales, not clicks",
-    "Creative, targeting, and landing pages managed as one system, because they win or lose together",
-    "Budget reallocated weekly toward the campaigns that are actually paying",
-    "Zero waste on wrong geographies, wrong audiences, or search terms that never buy",
-    "Full ownership: the ad account, pixels, and data are yours from day one"
+  blurb: "Search, Shopping and Performance Max campaigns run on what a new customer costs you, reported in plain language.",
+  intro: "Google Ads management is the work of choosing which searches you pay for, writing the ads, setting bids and checking which clicks became customers. Done well, it puts you in front of someone in Austin typing \"emergency plumber\" at 9 pm. Done badly, you pay for people looking for plumbing jobs. The difference is mostly weekly upkeep.",
+  audience: "A good fit if people already search for what you sell: dentists, trades, law firms, clinics, software and online stores. A poor fit if nobody knows your product category exists yet. In that case start with [Facebook and Instagram ads](/services/meta-ads-management/).",
+  takeaways: [
+    "You pay per click, so every irrelevant search you block saves money the same day.",
+    "Automated bidding copies your conversion data, including the mistakes in it.",
+    "Call-only ads stop showing in February 2027, so phone-led businesses need call assets now.",
+    "The Google Ads account, its history and its audiences should belong to you, never to an agency."
   ],
-  "features": [
+  benefits: [
+    "You show up when a buyer is searching, instead of interrupting them later",
+    "Irrelevant searches get blocked weekly, before they eat into the spend",
+    "Phone calls, forms and sales are tied to the keyword behind them",
+    "Brand and non-brand results are split, so cheap clicks cannot flatter the report",
+    "Shopping feeds carry titles buyers search, so products match more queries",
+    "You keep full admin access and can see every change we make"
+  ],
+  features: [
+    { t: "Conversion tracking first", d: "We test every form, call and checkout event before launch, remove duplicates, and mark only real enquiries or sales as the goals Google bids toward." },
+    { t: "Search campaign build", d: "Ad groups arranged by what the buyer wants, such as urgent repair, quote or comparison, each with its own ads and a page that matches." },
+    { t: "Search term cleanup", d: "We read the actual phrases people typed, add negative keywords, and move strong phrases into their own ad groups with a suitable landing page." },
+    { t: "Shopping and Performance Max", d: "Product feed titles, images and categories fixed in Merchant Center, then Performance Max set up with brand exclusions and asset groups by margin or category." },
+    { t: "Ad copy and assets", d: "Headlines tested around price clarity, speed, proof and location, plus sitelinks, callouts, images and call assets that show your number at opening hours." },
+    { t: "Lead quality feedback", d: "We send booked jobs or closed deals back into Google Ads as offline conversions, so bidding learns which enquiries were worth having." }
+  ],
+  steps: [
+    { t: "Account audit", d: "We review the last few months of search terms, locations, devices and conversions, then show you which spend produced customers and which produced nothing." },
+    { t: "Tracking and build", d: "Tags and goals get fixed, then we build campaigns, ads and negative lists. You approve keywords and wording before anything goes live." },
+    { t: "Controlled launch", d: "Campaigns start on your most profitable service and closest locations. We check search terms daily in the first fortnight and block the junk." },
+    { t: "Weekly tuning", d: "Bids, queries and ads are reviewed each week. Once a month you get a plain-language report covering cost per lead and next changes." }
+  ],
+  sections: [
     {
-      "t": "Account & tracking audit",
-      "d": "We find where your current spend is leaking — wasted keywords, broken tracking, mis-targeted audiences — before a single new campaign launches."
+      h: "When do you need Google Ads management?",
+      ps: [
+        "You need help when you cannot say which keyword produced your last five customers. That gap usually means the account is optimizing toward page views, button clicks or wrong numbers.",
+        "It is also worth a call when results dropped after an automatic recommendation was accepted, when Performance Max spends most of the money without explanation, or when enquiries keep coming from people outside your service area. A Leeds dentist who pays for clicks in Manchester has a location setting problem, and it takes minutes to fix.",
+        "You may not need us if you spend very little on one service in one town. A tight campaign with exact phrases and a good negative list can run with a short monthly check. If you have more patience than cash, [local SEO](/services/local-seo/) may be the better first step.",
+        "A quick self-test: open the search terms report, sort by cost and read the top thirty phrases aloud. If more than a few make you wince, the account needs attention before it needs more spend."
+      ]
     },
     {
-      "t": "Bulletproof conversion tracking",
-      "d": "Enquiries, calls, and purchases tracked accurately (server-side where needed), so optimization decisions rest on real data."
+      h: "Which Google Ads campaign type should you use?",
+      ps: ["Start with Search unless you sell products online. It is the easiest type to read and correct. Add the others once tracking has proved itself.",
+        "Order matters because Search shows you the words people use. A Toronto physiotherapist who learns that \"sciatica treatment near me\" books appointments can write better pages, videos and Performance Max assets with that knowledge."],
+      table: {
+        head: ["Campaign type", "Best for", "Watch out for"],
+        rows: [
+          ["Search", "Services people look up: repairs, legal advice, B2B software", "Broad match without a negative list"],
+          ["Shopping", "Stores with clear product names and competitive pricing", "Weak feed titles and missing product identifiers"],
+          ["Performance Max", "Stores and lead accounts with steady conversion data", "Taking credit for people who searched your brand name"],
+          ["Demand Gen", "Showing video and images on YouTube, Discover and Gmail", "Judging it on last-click sales alone"],
+          ["Remarketing", "Longer decisions such as kitchens, courses or software", "Chasing people who have already bought"]
+        ]
+      }
     },
     {
-      "t": "Campaign architecture per market",
-      "d": "Structures built for your geography and funnel — whether that's one city in Canada or five countries across Europe and Asia."
+      h: "What changes in Google Ads for 2027?",
+      ps: [
+        "Two dated changes need action soon. Google says [existing call ads stop receiving impressions in February 2027](https://support.google.com/google-ads/answer/16598240), so a locksmith relying on them needs responsive search ads with call assets. Google also plans to [upgrade remaining Dynamic Search Ads automatically in February](https://developers.google.com/ads/blog/posts/2026/06/dynamic-search-ads-dsa-automigration). Moving them yourself gives you time to test.",
+        "AI Max for Search is the bigger shift. It can match beyond your keywords, rewrite ad text and pick the landing page. We test it as an experiment against your current setup, with brand and URL exclusions in place, and keep it only where lead quality holds.",
+        "One more job for the 2027 plan: feed Google better conversions. If it only knows that a form was sent, it will find more form senders. If it knows which forms became paying customers, it has something useful to copy. Even a weekly spreadsheet upload from your CRM helps."
+      ]
     },
     {
-      "t": "Creative & copy testing",
-      "d": "A steady cadence of new angles, hooks, and formats — because creative fatigue is the silent killer of ad performance."
+      h: "How we measure whether the ads are working",
+      ps: [
+        "The main number is cost per qualified lead or, for stores, profit after ad spend. Click-through rate and impression share help us diagnose problems, but neither pays your staff.",
+        "Every monthly report answers the same questions:"
+      ],
+      list: [
+        "How many leads or orders came in, and what did each one cost?",
+        "How many leads did your team call good?",
+        "Which searches did we stop paying for?",
+        "How much came from people already searching your name?",
+        "What are we changing next, and why?"
+      ]
     },
     {
-      "t": "Landing page optimization",
-      "d": "Pages built and tested alongside the ads, so the click you paid for actually converts."
-    },
-    {
-      "t": "Weekly optimization, monthly strategy",
-      "d": "Bids, budgets, and audiences tuned every week; strategy reviewed with you every month against cost-per-acquisition targets."
+      h: "Mistakes that quietly waste ad spend",
+      ps: [
+        "The most common one is location targeting set to people interested in your area instead of people in it. Next is counting every visit to a contact page as a lead, which teaches Google to find browsers.",
+        "Sending all clicks to the homepage comes third. Someone searching \"Invisalign consultation\" wants that treatment, the process and a booking form on one screen. Our [landing page testing work](/services/conversion-rate-optimization/) often does more for cost per lead than another bid change, and proper [conversion tracking](/services/analytics-tracking/) shows whether it did.",
+        "The last mistake is changing too much at once. Adjust bids, ads and targets on the same afternoon and nobody can say which one helped. We log each change with a date and a reason."
+      ]
     }
   ],
-  "faqs": [
-    {
-      "q": "What budget do we need to start?",
-      "a": "Enough to generate statistically meaningful data in your market — typically the equivalent of $600–1,000/month in smaller markets and more in competitive ones. On your strategy call we'll tell you honestly what your market requires, and if your budget can't win there yet, we'll say so."
-    },
-    {
-      "q": "How fast will we see leads?",
-      "a": "Campaigns typically start producing enquiries within the first 2–4 weeks. The bigger gains come over the following months as testing compounds: better creative, tighter audiences, lower acquisition costs."
-    },
-    {
-      "q": "Who owns the ad account?",
-      "a": "You do — always. Accounts, pixels, audiences, and creative are created under your ownership. If we ever part ways, everything stays with you."
-    },
-    {
-      "q": "Do you build the landing pages too?",
-      "a": "Yes, and we strongly recommend it. Sending paid traffic to a slow or generic page is the most common way businesses waste ad budget."
-    },
-    {
-      "q": "Can you run campaigns in multiple countries?",
-      "a": "Yes — we manage multi-market campaigns across India, North America, Australia, Europe, Africa, and Asia, with geo-specific budgets, creative, and reporting so you can see what each market returns."
-    }
-  ],
-  "sections": [
-    {
-      "h": "One paid strategy across Google, Meta, LinkedIn, and Bing",
-      "ps": [
-        "Each platform answers a different question. Google and Bing capture people actively searching for what you sell — the highest-intent traffic money can buy. Meta creates demand, putting your offer in front of people who didn't know they wanted it yet, and excels at bringing back visitors who didn't convert. LinkedIn reaches decision-makers by job title and company, which makes it the B2B channel of record despite higher click costs.",
-        "Running them separately creates blind spots; running them as one system creates compounding advantages. Search data tells us which messages convert; those messages become Meta creative; Meta audiences warm up prospects who later search your brand; LinkedIn fills the pipeline the others can't reach. We manage the budget across all of them and move money weekly toward whatever is producing customers cheapest."
-      ]
-    },
-    {
-      "h": "Tracking first: the unglamorous work that decides everything",
-      "ps": [
-        "Most underperforming ad accounts share the same root cause: broken or shallow conversion tracking. If the platform can't see which clicks became enquiries and sales, its algorithms optimize toward noise — and so does whoever manages the account. Before we scale anything, we wire tracking properly: form fills, calls, WhatsApp messages, and purchases, with server-side tracking where browser limits get in the way.",
-        "This is also what makes honest reporting possible. Our dashboards show spend against enquiries and revenue per market — India, the USA, Canada, Australia, Europe — so you can see what each country and campaign actually returns, in your currency, without decoding platform jargon."
-      ]
-    },
-    {
-      "h": "Creative and landing pages: where campaigns are really won",
-      "ps": [
-        "Targeting has become table stakes; the platforms' algorithms are good enough that your competitors reach the same audiences you do. What separates winning accounts is the creative — the hooks, angles, and formats being tested every week — and the landing page the click arrives on. A brilliant ad pointed at a slow, generic page is the most expensive way to lose a customer.",
-        "That's why our paid programs include creative production and landing page optimization as standard, not add-ons. New ad variations ship on a steady cadence, losers get killed quickly, and pages are tested alongside the ads so the whole funnel improves together."
-      ]
-    },
-    {
-      "h": "What to expect: timeline, budgets, and honesty",
-      "ps": [
-        "Paid campaigns produce data immediately and enquiries typically within the first two to four weeks. The real gains compound over the following quarter as testing accumulates: acquisition costs in well-run accounts routinely fall 30–50% between month one and month four. We set explicit cost-per-enquiry targets in your proposal so progress is measurable, not anecdotal.",
-        "On budget: you need enough spend to generate statistically meaningful data in your market — we'll tell you that number honestly on the strategy call, and if your budget can't win in your market yet, we'll say so and suggest what to do instead. Your accounts, pixels, and data remain yours from day one, always."
-      ]
-    }
+  faqs: [
+    { q: "How long does Google Ads take to work?", a: "Ads can show within a day or so of approval, and first enquiries often follow in the opening weeks. Judging performance takes longer, because automated bidding needs a run of real conversions to learn from. Low-volume businesses, such as specialist law firms, should expect a slower read than a busy local trade." },
+    { q: "Who owns the Google Ads account?", a: "You do. We work inside your account through manager access, so the history, audiences, conversion data and billing stay in your name. If you leave, you remove our access and keep everything. Be wary of any agency that runs your ads in an account you cannot open." },
+    { q: "Is Performance Max better than Search campaigns?", a: "Neither is better everywhere. Search gives you clearer control over which queries you pay for, so it suits most service businesses. Performance Max suits stores with a clean product feed and steady sales data. Many accounts run both, with brand exclusions stopping Performance Max from claiming easy branded sales." },
+    { q: "Can Google Ads show in AI Overviews and AI Mode?", a: "Yes, Google can place ads around its AI search answers. You cannot buy that spot on its own. Eligibility comes from broad match, AI Max, Shopping or Performance Max campaigns, so we test those carefully and watch the search terms. Nobody can guarantee an ad will appear there." },
+    { q: "Why am I getting clicks but no leads?", a: "Usually one of three things is wrong: the searches do not match what you sell, the landing page does not answer the search, or tracking misses the calls and forms you did get. Check the search terms report first, then submit your own form from a phone and see if it registers." },
+    { q: "Should I run Google Ads or SEO first?", a: "Run ads first if you need enquiries soon or want to learn which searches convert. Start [SEO services](/services/search-engine-optimization/) alongside if you plan to be around for years, since rankings keep working when ad spend pauses. The converting search terms from ads make a very good SEO topic list." }
   ]
 };

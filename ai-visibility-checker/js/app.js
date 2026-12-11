@@ -309,6 +309,14 @@
     });
   }
 
+  // Opened from the homepage form (/ai-visibility-checker/?url=...): fill in the address and start the check.
+  var startUrl = (new URLSearchParams(location.search).get('url') || '').trim().slice(0, 2000);
+  if (startUrl) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    $('#fUrl').value = startUrl;
+    window.addEventListener('load', function () { $('#check').requestSubmit(); });
+  }
+
   /* ---------- Lead form ---------- */
   var lead = $('#lead'), ts = { id: null, token: '', failed: false };
   function loadTs() {

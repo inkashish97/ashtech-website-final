@@ -9,7 +9,7 @@ const pub = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 const jobs = [
   ["portfolio", /\.jpg$/i, { quality: 78 }],
   ["logos", /\.png$/i, { quality: 90, alphaQuality: 100 }],
-  ["brand", /^qulift-(logo|logo-white|logo-tagline|logo-tagline-white|mark-128)\.png$/i, { quality: 92, alphaQuality: 100 }],
+  ["brand", /^qulift-(logo|logo-white|logo-tagline|logo-dark|logo-tagline-white|logo-tagline-dark|mark-128)\.png$/i, { quality: 92, alphaQuality: 100 }],
 ];
 let before = 0, after = 0;
 for (const [dir, re, opts] of jobs) {

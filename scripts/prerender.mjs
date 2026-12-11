@@ -10,6 +10,8 @@ const dist = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
 const ssr = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href);
 
+await ssr.primeContent();
+
 const template = readFileSync(join(dist, "index.html"), "utf8");
 if (!template.includes("<!--seo-head-->") || !template.includes("<!--app-html-->")) throw new Error("index.html is missing the prerender markers");
 

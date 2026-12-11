@@ -1,5 +1,6 @@
 import React from "react";
-import { CtaBanner, ProcessSection, ResultsSection, TestimonialsSection, WhySection } from "../components/sections.jsx";
+import { CtaBanner, TestimonialsSection } from "../components/sections.jsx";
+import { ProcessSection, ResultsSection, WhySection } from "../components/home.jsx";
 import { PageHero, Reveal } from "../components/ui.jsx";
 
 export function AboutPage({ nav }) {

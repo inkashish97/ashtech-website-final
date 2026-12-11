@@ -1,93 +1,95 @@
-// Website Design & Development — service page content
+// Website Design and Development: service page content
 export const slug = "website-design-development";
 
 export const content = {
-  "intro": "Your website is the one salesperson who meets every prospect before you do — and most business websites are quietly losing sales through slow load times, confusing layouts, and structures Google struggles to rank. We design and build websites engineered for two outcomes that most agencies treat separately: ranking in search and converting visitors into enquiries. Design, development, and SEO are one team here, which is precisely why it works.",
-  "audience": "We run website design & development programs for businesses across India, the USA, Canada, Australia, the UK, Italy and wider Europe, Africa, and Asia — adapting keywords, creative, and messaging to how buyers in your market actually search and shop, with reporting in your timezone and your currency.",
-  "benefits": [
-    "Pages that load in under two seconds on a phone — where most of your visitors are",
-    "SEO-ready architecture from day one: clean structure, schema, and metadata built in",
-    "Conversion-first design: clear value, obvious next steps, trust signals at every decision point",
-    "A site you can update yourself — no developer needed for everyday changes",
-    "Built to scale: add services, locations, languages, or products without rebuilding",
-    "Full ownership of your code, content, and hosting — no platform lock-in"
+  blurb: "One team for the plan, copy, design, code and SEO of a business website that brings in enquiries.",
+  intro: "Website design and development is the full job of planning, writing, designing, coding and launching a site. Hiring one website design and development company for all of it removes the usual gaps, where the designer never spoke to the SEO person and the copy arrived last. At Qulift, marketers and developers agree the page list together before design starts.",
+  audience: "Meant for owners of service businesses, clinics, consultancies and growing firms who need a new site or a serious redesign and want one point of contact. If your existing site is fine and only lacks visitors, spend on SEO first.",
+  takeaways: [
+    "Decide the pages and their words before the design. Layouts drawn around filler text rarely survive.",
+    "A redesign without redirects is a common way to lose search traffic overnight.",
+    "Every page should answer one question and offer one clear next step.",
+    "Domain, hosting, analytics and code should sit in accounts under your own name."
   ],
-  "features": [
+  benefits: [
+    "Visitors can tell what you do, where and for whom within seconds",
+    "Service and location pages built around searches buyers really make",
+    "Calls, forms and bookings tracked from the hour you launch",
+    "Existing rankings protected by a redirect map you can read",
+    "Pages that work on a slow phone in a car park",
+    "One team answers for the words, the design and the code"
+  ],
+  features: [
+    { t: "Site plan and keywords", d: "A page-by-page map showing the search each page targets, the question it answers and the action it asks for. You approve it before design." },
+    { t: "Copywriting by interview", d: "We interview you, then write the pages in your customers' vocabulary. You correct facts and tone. No filler Latin reaches a layout." },
+    { t: "Custom web design", d: "Mobile screens first, then desktop, based on your real text and photos. Two rounds of changes are planned into the schedule." },
+    { t: "Development and CMS", d: "Built on WordPress, Shopify or Next.js, depending on who will edit it. The choice is explained in writing so you can challenge it." },
+    { t: "SEO foundations", d: "Titles, headings, internal links, schema for your business type, sitemap, image sizes and redirects, all checked before the site is public." },
+    { t: "Tracking and training", d: "GA4, Search Console and call or form events set up in your accounts, plus a recorded lesson on editing your own pages." }
+  ],
+  steps: [
+    { t: "Plan", d: "A workshop on your best customers, most valuable services and competitors. It ends with a page list, a platform choice and a launch date." },
+    { t: "Write and design", d: "Copy and layouts develop side by side. You see the homepage and one service page first, since those set the pattern for the rest." },
+    { t: "Build", d: "Developers code approved pages on a private link. You test on your own phone while we connect forms, maps, bookings and your CRM." },
+    { t: "Launch and watch", d: "We run the pre-launch checklist, switch the domain, and check rankings, broken links and form delivery closely during the first weeks." }
+  ],
+  sections: [
     {
-      "t": "Discovery & structure",
-      "d": "We map your customers' journey and your business goals into a sitemap and wireframes before any pixels are drawn."
+      h: "Which platform should your business website use?",
+      ps: ["Choose by who will update the site and what it has to do. Platform arguments online are mostly about taste. These are the practical differences for a business owner."],
+      table: {
+        head: ["Your situation", "Platform we'd suggest", "Reason"],
+        rows: [
+          ["Plumber, clinic or law firm publishing guides", "[WordPress](/services/wordpress-development/)", "Staff can edit, and it can move hosts"],
+          ["Retailer selling physical products", "[Shopify](/services/shopify-development/)", "Checkout, hosting and tax are handled"],
+          ["Software company with app and marketing site", "[Next.js](/services/react-development/)", "Fast, flexible, shares code with the app"],
+          ["One-page event or test of an idea", "A hosted site builder", "Quick to publish, easy to discard"]
+        ]
+      }
     },
     {
-      "t": "Custom design",
-      "d": "A distinctive, on-brand design system — not a template your competitors are also using."
+      h: "What should every business website include?",
+      ps: ["Start with the pages a nervous buyer checks before calling. A homepage alone can't rank for everything you do, so give each main service its own address. A plumber in Austin needs separate pages for water heaters, leaks and drains, because people search for each one by name."],
+      list: [
+        "**A headline that names the service and area**, readable without scrolling",
+        "**A page per service**, covering what's included, how long it takes and common worries",
+        "**Proof** such as photos of your own jobs, named reviews, licenses and a real address",
+        "**An about page with faces**, since people hire people",
+        "**One obvious action**, repeated: call, book or ask",
+        "**Short answers to common questions**, which both buyers and AI tools can quote"
+      ]
     },
     {
-      "t": "Performance-first development",
-      "d": "Clean, modern code optimized for Core Web Vitals, because speed is both a ranking factor and a conversion factor."
+      h: "What makes a website ready for 2027?",
+      ps: [
+        "It has to be understood by machines as well as visitors. In 2027 a share of your buyers will meet you first as a sentence inside ChatGPT or a Google AI Overview, then click through to check you are real. Google says no special markup is needed for its AI features. What helps is plain text in the HTML, clear facts, and the same name and address everywhere.",
+        "The rest is discipline: fewer scripts, honest photos instead of stock, and pages that meet accessibility standards. Skip any visual trend that slows the page or hides the menu.",
+        "Check how an AI tool describes you today. Ask it who offers your service in your town, then ask about your company by name. If the answer is wrong or missing, the cause is often an old directory listing or a service that your site mentions only in a picture. Fix the source, and add the facts to a page with its own address. Our free AI visibility checker tests whether these tools can read your pages at all."
+      ]
     },
     {
-      "t": "On-page SEO & schema",
-      "d": "Titles, metadata, heading structure, and structured data implemented properly on every page from launch day."
+      h: "How do you know a new website is working?",
+      ps: [
+        "Count enquiries, and then check where they came from. Before launch we note your present calls, forms and search clicks. Afterward we compare the same months where seasonality matters. Speed, rankings and time on page help explain a result, but they aren't the result.",
+        "For transport company [Sky Riders](/case-studies/sky-riders-transport/), the measure was simple because the site had one job: quote requests, mostly on mobile. Agreeing on yours at the start keeps later debates short.",
+        "We suggest reviewing at three points. In the first week, confirm that every form and call reaches you. After a month, look at which pages people land on and where they leave. After a quarter, compare enquiries by service and put more effort into the pages that nearly work. A page ranked eighth with a weak headline is usually a better use of an afternoon than a brand-new page."
+      ]
     },
     {
-      "t": "Analytics & tracking",
-      "d": "Enquiry forms, calls, and key actions measured from day one, so you know exactly what your site produces."
-    },
-    {
-      "t": "Launch, training & support",
-      "d": "A smooth go-live, training for your team, and support that doesn't vanish after the invoice clears."
+      h: "What mistakes ruin a website redesign?",
+      ps: [
+        "The worst one is deleting pages that were quietly earning traffic. Before removing anything, pull the list of landing pages from Search Console. The second is launching with test settings still blocking Google. The third is designing by committee, where every department gets a homepage banner and the customer gets none.",
+        "Use our [website SEO checklist](/blog/website-seo-checklist/) in the week before launch, whoever is building your site.",
+        "A quieter mistake is treating launch as the end. Staff, hours and services change, and a site left alone for two years starts telling customers things that aren't true. Choose a person to own it, and give them an hour each month to read the main pages as if they were a customer. If nobody has that hour, put the site on a maintenance plan."
+      ]
     }
   ],
-  "faqs": [
-    {
-      "q": "How long does a website take to build?",
-      "a": "A focused business site typically takes 3–6 weeks from kickoff to launch; larger builds with custom features take longer. You'll get a concrete timeline with milestones in your proposal — and we hit our dates."
-    },
-    {
-      "q": "Will I be able to edit the site myself?",
-      "a": "Yes. We build with editing in mind and train your team, so text, images, and new pages don't require a developer."
-    },
-    {
-      "q": "Will the site be SEO-friendly?",
-      "a": "It's built in from the start — speed, structure, schema, and metadata are part of development, not an afterthought. Many clients pair the build with an ongoing SEO program to compound the advantage."
-    },
-    {
-      "q": "Do you redesign existing websites?",
-      "a": "Yes — much of our work is replacing slow or dated sites while preserving (and usually improving) existing search rankings through careful migration."
-    },
-    {
-      "q": "Do you build for businesses outside India?",
-      "a": "Yes — we've designed and built websites for clients in Canada, the USA, Australia, Europe, and Latin America, with content, currencies, and conventions localized to each market."
-    }
-  ],
-  "sections": [
-    {
-      "h": "Built for the two moments that matter",
-      "ps": [
-        "Every website visit has two decisive moments. The first lasts about three seconds: does the page load fast, look credible, and answer 'what do you do?' at a glance. The second comes when interest peaks: is the next step — call, form, WhatsApp, booking — obvious and effortless. Everything we design serves those two moments, on the phone screens where most of your visitors actually are.",
-        "This is why our builds obsess over performance. Sub-two-second loads aren't vanity; they're a conversion factor and a Google ranking factor at once. Clean code, optimized images, and disciplined design choices mean your site feels instant in Mumbai, Toronto, Sydney, and Milan alike."
-      ]
-    },
-    {
-      "h": "SEO built in, not bolted on",
-      "ps": [
-        "Most websites get built first and 'SEO'd' later — an expensive way to do things twice. Ours ship search-ready from day one: logical site architecture mapped to what your buyers search, proper heading structure, schema markup, clean URLs, fast Core Web Vitals, and metadata on every page. When a marketing program starts, it builds on a foundation instead of repairing one.",
-        "For businesses serving multiple cities or countries, we structure for growth: location pages, language-ready architecture, and analytics that report each market separately. Adding your next city or country becomes an afternoon's work, not a rebuild."
-      ]
-    },
-    {
-      "h": "Platforms: WordPress, React, Shopify — chosen for you, not us",
-      "ps": [
-        "The right platform depends on your business, not our preferences. WordPress remains the pragmatic choice for content-led service businesses that want easy self-editing. React and modern frameworks power fast, custom experiences where performance and flexibility rule. Shopify and WooCommerce run serious ecommerce without reinventing checkout. We build on all of them and will recommend honestly — including telling you when the cheaper option is the right one.",
-        "Whatever the platform, you own everything: code, content, hosting, and accounts. No proprietary lock-in, no hostage situations if we ever part ways. We also train your team so everyday updates never require a developer."
-      ]
-    },
-    {
-      "h": "Redesigns and migrations without losing your rankings",
-      "ps": [
-        "The most dangerous moment in a website's life is a redesign — done carelessly, it can erase years of accumulated search equity overnight. Our migration process maps every existing URL, preserves what ranks, redirects what changes, and monitors closely after launch. Most of our redesign clients see rankings improve within weeks of going live, not recover.",
-        "A typical business site takes three to six weeks from kickoff to launch, with a milestone schedule you can hold us to. You'll see designs before development, staging links before launch, and analytics from the first day live — so the site's performance is never a mystery."
-      ]
-    }
+  faqs: [
+    { q: "How long does it take to build a business website?", a: "Most small business sites take six to ten weeks from the first workshop. Larger sites with many services, languages or integrations take longer. Content approval is usually the slowest part, so we book those sessions in your calendar early. Nominating one decision maker shortens the project more than anything else." },
+    { q: "Should I redesign my site or start again?", a: "Keep the site if it loads quickly, can be edited and simply looks dated. Start again if it fails on phones, can't be edited, or runs on software nobody supports. We check pages, traffic and code first. Sometimes rewriting five key pages does more than a full rebuild." },
+    { q: "Do you write the website content?", a: "Yes. A writer interviews you for the details only you know, such as how you handle a callout or which jobs you turn down. You review the draft for accuracy. If you prefer to write it yourself, we provide an outline for each page and edit what you send." },
+    { q: "Will my new website rank on Google?", a: "A well-built site gives you a fair chance, and nobody can promise a position. Rankings also depend on competition, reviews, links and how helpful your pages are. New sites usually need several months. We launch with sound foundations and tell you which searches look realistic for a business like yours." },
+    { q: "Who owns the website when it's finished?", a: "You own it. The domain, hosting, content, code and analytics sit in your accounts, and we work as invited users. If you leave, you remove our access and everything keeps running. Check this with any web design agency, because some rent you a site you can't move." },
+    { q: "Can you build a website in more than one language?", a: "Yes. Each language needs its own addresses, human-checked translation and hreflang tags that tell Google which version to show. Plan it from the beginning, since adding it later disturbs URLs. [Quiero Ser Italiano](/case-studies/quiero-ser-italiano/), which serves Spanish speakers, had its site structure planned around language." }
   ]
 };

@@ -3,9 +3,11 @@
    and to generate sitemap.xml and llms.txt from the same content, so new services, posts and
    case studies are picked up automatically. */
 import { SITE_URL, pathFor } from "../router.js";
-import { ALL_SERVICES, SERVICE_CATEGORIES, serviceContent } from "../data/services.js";
+import { ALL_SERVICES, SERVICE_CATEGORIES } from "../data/services.js";
 import { getServiceContent } from "../content/services/loader.js";
 import { SERVICE_SEO } from "../data/serviceSeo.js";
+import { getContent } from "../content/pages.js";
+import { visitUrl } from "../data/clients.js";
 import { BLOG_POSTS } from "../content/blog/index.js";
 import { CASE_DETAILS } from "../content/case-studies/index.js";
 import { FULL_FAQS, HOME_FAQS } from "../data/site.js";
@@ -36,6 +38,9 @@ function toIso(d) {
   const t = Date.parse(d + " 00:00:00 UTC");
   return isNaN(t) ? undefined : new Date(t).toISOString().slice(0, 10);
 }
+
+/* Content text without its **bold** and [link](/path/) marks. */
+const plain = (t) => String(t).replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
 const STATIC_PAGES = {
   "privacy-policy": {
@@ -113,8 +118,8 @@ const STATIC_PAGES = {
 };
 
 export function findService(slug) { return ALL_SERVICES.find(s => s.slug === slug); }
-export function findPost(slug) { return BLOG_POSTS.find(p => p.slug === slug); }
-export function findCase(slug) { return CASE_DETAILS.find(c => c.slug === slug); }
+export function findPost(slug) { return getContent("post", slug) || BLOG_POSTS.find(p => p.slug === slug); }
+export function findCase(slug) { return getContent("case-study", slug) || CASE_DETAILS.find(c => c.slug === slug); }
 
 /* Does this route point at real content? (Unknown slugs become 404s, not duplicate pages.) */
 export function routeExists({ page, param }) {
@@ -138,7 +143,7 @@ const WEBSITE = { "@type": "WebSite", "@id": SITE_ID, url: SITE_URL + "/", name:
 
 const faqSchema = (faqs) => faqs && faqs.length ? {
   "@type": "FAQPage",
-  mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })),
 } : null;
 
 function crumbsFor(route, name) {
@@ -159,11 +164,11 @@ export function getSeo(route) {
 
   if (page === "service") {
     const s = findService(param);
-    const c = getServiceContent(s.slug) || serviceContent(s);
+    const c = getServiceContent(s.slug) || {};
     name = s.name;
     const k = SERVICE_SEO[s.slug];
     title = brandTitle(k ? k.title : `${s.name} Services`);
-    description = clip(`${s.blurb} ${k ? k.h1 : s.name + " services"} for businesses in the USA, UK, Canada, Australia, Singapore, Finland and India.`);
+    description = c.blurb ? clip(`${k ? k.h1 : s.name}: ${c.blurb.charAt(0).toLowerCase() + c.blurb.slice(1)}${/[.!?]$/.test(c.blurb) ? "" : "."} For businesses in the USA, UK, Canada, Australia and beyond.`) : clip(`${s.blurb} ${k ? k.h1 : s.name + " services"} for businesses in the USA, UK, Canada, Australia, Singapore, Finland and India.`);
     const n = s.name.toLowerCase();
     keywords = k ? [...k.kw, "Qulift Technologies"] : [n, `${n} services`, `${n} agency`, `${n} company`, s.category.toLowerCase(), "Qulift Technologies"];
     extra.push({
@@ -183,12 +188,13 @@ export function getSeo(route) {
     const date = toIso(b.date);
     extra.push({
       "@type": "BlogPosting", "@id": abs(pathFor(page, param)) + "#article", headline: b.title, description: b.excerpt,
-      datePublished: date, dateModified: date, articleSection: b.tag,
+      datePublished: date, dateModified: b.modified || date, articleSection: b.tag,
       timeRequired: b.mins ? `PT${b.mins}M` : undefined,
       author: { "@type": "Organization", name: b.author || `${BRAND} Editorial Team`, url: SITE_URL + "/about/" },
       publisher: { "@id": ORG_ID }, image: SITE_URL + DEFAULT_IMAGE.url,
       mainEntityOfPage: abs(pathFor(page, param)), inLanguage: "en",
     });
+    extra.push(faqSchema(b.faqs));
   } else if (page === "case-study") {
     const d = findCase(param);
     name = d.client.name;
@@ -200,9 +206,10 @@ export function getSeo(route) {
     ogType = "article";
     extra.push({
       "@type": "Article", "@id": abs(pathFor(page, param)) + "#article", headline: `${d.client.name} case study`,
-      description: d.overview, about: { "@type": "Organization", name: d.client.name, url: d.client.url },
+      description: d.overview, about: { "@type": "Organization", name: d.client.name, url: visitUrl(d.client.url) || undefined },
       author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID }, image: abs(d.img), mainEntityOfPage: abs(pathFor(page, param)),
     });
+    extra.push(faqSchema(d.faqs));
   } else {
     const p = STATIC_PAGES[page] || STATIC_PAGES.home;
     ({ title, description, keywords } = p);

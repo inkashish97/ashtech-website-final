@@ -11,6 +11,11 @@ export const CLIENTS = [
   { name: "Mandalin Collective Beauty", logo: "/logos/mandalin-collective-beauty.png", logoType: "wordmark", img: "/portfolio/mandalin-collective-beauty.jpg", url: "https://mandalincollectivebeauty.com/", services: ["SEO", "Social Media Marketing"], tag: "SEO + Social", desc: "Search visibility and social content for a beauty collective — bringing bookings in through Google and Instagram alike.", grad: "linear-gradient(135deg,#7A3CFF,#3B82F6)", icon: HeartHandshake },
 ];
 
+/* Client sites we should not link to for now. Remove an entry once that site is fixed.
+   Urban Craft: the domain no longer loads. Luna De Miel: the site has been hacked and shows spam links. */
+const UNLINKED = ["https://urbancraft-renovation.com/", "https://www.ldmhidromiel.com/"];
+export const visitUrl = (url) => UNLINKED.includes(url) ? null : url;
+
 export const CLIENT_LOGOS = CLIENTS.map(c => c.name);
 
 export const REVIEWS = [
@@ -23,5 +28,5 @@ export const REVIEWS = [
 
 export const PORTFOLIO = CLIENTS.map(c => ({
   tag: c.tag, title: c.name, desc: c.desc, grad: c.grad, icon: c.icon,
-  url: c.url, services: c.services, logo: c.logo, img: c.img,
+  url: visitUrl(c.url), services: c.services, logo: c.logo, img: c.img,
 }));

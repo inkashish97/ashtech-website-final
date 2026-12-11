@@ -1,17 +1,40 @@
 import React, { useState, useEffect, useRef } from "react";
 import { lk } from "../router.js";
-import { Bot, Menu, X, Sun, Moon, ChevronDown, ChevronRight, ArrowRight, ArrowUp, CheckCircle2, Send } from "lucide-react";
+import { Bot, Menu, X, Sun, Moon, ChevronDown, ChevronRight, ArrowRight, ArrowUp } from "lucide-react";
 import { SERVICE_CATEGORIES } from "../data/services.js";
-import { BOT_REPLIES, NAV_PAGES } from "../data/site.js";
+import { BOT_REPLIES, INDUSTRY_FOCUS, NAV_RESOURCES, NAV_SERVICES, NAV_TOOLS } from "../data/site.js";
 import { SocialLinks } from "./ui.jsx";
 import { openCookieSettings } from "./consent.jsx";
 
+/* Link props for a menu entry: a page id, or a plain URL. */
+const pageTo = (go) => (id) => lk(go, id);
+const urlTo = () => (href) => ({ href });
+
+function Dropdown({ id, label, active, open, setOpen, panel = "", children }) {
+  const timer = useRef(null);
+  const isOpen = open === id;
+  const show = () => { clearTimeout(timer.current); setOpen(id); };
+  const hide = () => { timer.current = setTimeout(() => setOpen(o => (o === id ? null : o)), 140); };
+  return (
+    <div className={`nav-drop ${panel}`} onMouseEnter={show} onMouseLeave={hide}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) hide(); }}
+      onKeyDown={e => { if (e.key === "Escape") setOpen(null); }}>
+      <button type="button" className={`nav-link ${active ? "active" : ""}`} aria-expanded={isOpen} aria-controls={`menu-${id}`} onClick={show}>
+        {label} <ChevronDown size={15} aria-hidden="true" className="nav-chev" />
+      </button>
+      <div id={`menu-${id}`} className={`nav-panel ${isOpen ? "open" : ""}`} onClick={() => setOpen(null)}>{children}</div>
+    </div>
+  );
+}
+const menuItems = (items, to) => items.map(([name, target, note]) => (
+  <a key={name} className="nav-item" {...to(target)}><b>{name}</b><span>{note}</span></a>
+));
+
 export function Nav({ nav, page, theme, setTheme }) {
   const [scrolled, setScrolled] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [open, setOpen] = useState(null);       // open desktop dropdown
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openGroup, setOpenGroup] = useState(null);
-  const megaTimer = useRef(null);
+  const [group, setGroup] = useState(null);     // open group in the mobile menu
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -19,55 +42,74 @@ export function Nav({ nav, page, theme, setTheme }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const enter = () => { clearTimeout(megaTimer.current); setMegaOpen(true); };
-  const leave = () => { megaTimer.current = setTimeout(() => setMegaOpen(false), 160); };
-  const go = (p, param) => { nav(p, param); setMegaOpen(false); setMobileOpen(false); };
+  const go = (p, param) => { nav(p, param); setOpen(null); setMobileOpen(false); };
+  const drop = { open, setOpen };
+  const inResources = ["blog", "post", "case-studies", "case-study", "portfolio", "faq"].includes(page);
+  const mobileGroups = [
+    ["Services", null],
+    ["Tools", NAV_TOOLS, urlTo()],
+    ["Resources", NAV_RESOURCES, pageTo(go)],
+  ];
+  const mobileGroup = ([label, items, to]) => (
+    <div className="drawer-group" key={label}>
+      <button className="drawer-head" aria-expanded={group === label} onClick={() => setGroup(group === label ? null : label)}>
+        {label} <ChevronDown size={18} aria-hidden="true" style={{ transform: group === label ? "rotate(180deg)" : "none" }} />
+      </button>
+      {group === label && (
+        <div className="drawer-items">
+          {items ? items.map(([name, target]) => <a key={name} {...to(target)}>{name}</a>) : (
+            <>
+              {SERVICE_CATEGORIES.map(cat => (
+                <React.Fragment key={cat.id}>
+                  <p>{cat.label}</p>
+                  {cat.items.map(it => <a key={it.slug} {...lk(go, "service", it.slug)}>{it.name}</a>)}
+                </React.Fragment>
+              ))}
+              <a {...lk(go, "services")}>All services</a>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+  const mobileLink = (label, id) => (
+    <div className="drawer-group" key={id}><a className="drawer-head" {...lk(go, id)}>{label} <ChevronRight size={18} aria-hidden="true" /></a></div>
+  );
 
   return (
     <>
       <header className={`nav ${scrolled ? "scrolled" : ""}`}>
         <div className="wrap nav-inner">
           <a className="logo site-logo" {...lk(go, "home")} aria-label="Qulift Technologies home">
-            <img className="logo-light" src="/brand/qulift-logo.webp" alt="Qulift Technologies" width="142" height="38" fetchpriority="high" />
-            <img className="logo-dark" src="/brand/qulift-logo-white.webp" alt="" aria-hidden="true" width="142" height="38" />
+            <img className="logo-light" src="/brand/qulift-logo.webp" alt="Qulift Technologies" width="172" height="46" fetchpriority="high" />
+            <img className="logo-dark" src="/brand/qulift-logo-dark.webp" alt="" aria-hidden="true" width="172" height="46" />
           </a>
 
-          <nav className="nav-links" style={{ position: "relative" }}>
+          <nav className="nav-links" aria-label="Main">
             <a className={`nav-link ${page === "home" ? "active" : ""}`} {...lk(go, "home")}>Home</a>
-            <div onMouseEnter={enter} onMouseLeave={leave} style={{ position: "static" }}>
-              <a className={`nav-link ${page === "services" || page === "service" ? "active" : ""}`}
-                {...lk(go, "services")} aria-expanded={megaOpen}>
-                Services <ChevronDown size={15} style={{ transform: megaOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
-              </a>
-              {megaOpen && (
-                <div className="mega" onMouseEnter={enter} onMouseLeave={leave}>
-                  {SERVICE_CATEGORIES.map(cat => (
-                    <div className="mega-col" key={cat.id}>
-                      <h4><cat.icon size={14} /> {cat.label}</h4>
-                      {cat.items.map(it => (
-                        <a key={it.slug} className="mega-item" {...lk(go, "service", it.slug)}>{it.name}</a>
-                      ))}
-                    </div>
-                  ))}
+            <Dropdown id="services" label="Services" panel="has-mega" active={page === "services" || page === "service"} {...drop}>
+              {SERVICE_CATEGORIES.map(cat => (
+                <div className="mega-col" key={cat.id}>
+                  <p><cat.icon size={16} aria-hidden="true" /> {cat.label}</p>
+                  {cat.items.map(it => <a key={it.slug} {...lk(go, "service", it.slug)}>{it.name}</a>)}
                 </div>
-              )}
-            </div>
-            {NAV_PAGES.map(p => (
-              <a key={p.id} className={`nav-link ${page === p.id ? "active" : ""}`} {...lk(go, p.id)}>{p.label}</a>
-            ))}
+              ))}
+              <a className="mega-all" {...lk(go, "services")}>See all services <ArrowRight size={15} aria-hidden="true" /></a>
+            </Dropdown>
+            <a className={`nav-link ${page === "industries" ? "active" : ""}`} {...lk(go, "industries")}>Industries</a>
+            <Dropdown id="tools" label="Tools" {...drop}>{menuItems(NAV_TOOLS, urlTo())}</Dropdown>
+            <Dropdown id="resources" label="Resources" active={inResources} {...drop}>{menuItems(NAV_RESOURCES, pageTo(go))}</Dropdown>
+            <a className={`nav-link ${page === "about" ? "active" : ""}`} {...lk(go, "about")}>About</a>
+            <a className={`nav-link ${page === "contact" ? "active" : ""}`} {...lk(go, "contact")}>Contact</a>
           </nav>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <button className="icon-btn" aria-label="Toggle dark mode"
+          <div className="nav-actions">
+            <button className="icon-btn" aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
               {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
             </button>
-            <a className="btn btn-primary btn-sm nav-cta" {...lk(go, "contact")}>
-              Book Free Consultation
-            </a>
-            <button className="icon-btn nav-burger" aria-label="Menu"
-              onClick={() => setMobileOpen(o => !o)}
-              style={{ display: "grid" }}>
+            <a className="btn btn-primary nav-cta" {...lk(go, "contact")}><span className="cta-long">Book Free Consultation</span><span className="cta-short">Contact us</span></a>
+            <button className="icon-btn nav-burger" aria-label="Menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(o => !o)}>
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
@@ -76,32 +118,14 @@ export function Nav({ nav, page, theme, setTheme }) {
 
       {mobileOpen && (
         <div className="drawer">
-          <div className="drawer-group">
-            <a className="drawer-head" {...lk(go, "home")}>Home <ChevronRight size={17} /></a>
-          </div>
-          <div className="drawer-group">
-            <button className="drawer-head" onClick={() => setOpenGroup(openGroup === "svc" ? null : "svc")}>
-              Services <ChevronDown size={17} style={{ transform: openGroup === "svc" ? "rotate(180deg)" : "none" }} />
-            </button>
-            {openGroup === "svc" && (
-              <div style={{ paddingBottom: 14 }}>
-                {SERVICE_CATEGORIES.map(cat => (
-                  <div key={cat.id} style={{ marginBottom: 12 }}>
-                    <div className="mono" style={{ fontSize: 11, letterSpacing: ".12em", textTransform: "uppercase", color: "var(--accent)", margin: "8px 0" }}>{cat.label}</div>
-                    {cat.items.map(it => (
-                      <a key={it.slug} className="mega-item" {...lk(go, "service", it.slug)}>{it.name}</a>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-          {NAV_PAGES.map(p => (
-            <div className="drawer-group" key={p.id}>
-              <a className="drawer-head" {...lk(go, p.id)}>{p.label} <ChevronRight size={17} /></a>
-            </div>
-          ))}
-          <a className="btn btn-primary" style={{ marginTop: 22, width: "100%", justifyContent: "center" }} {...lk(go, "contact")}>
+          {mobileLink("Home", "home")}
+          {mobileGroup(mobileGroups[0])}
+          {mobileLink("Industries", "industries")}
+          {mobileGroup(mobileGroups[1])}
+          {mobileGroup(mobileGroups[2])}
+          {mobileLink("About", "about")}
+          {mobileLink("Contact", "contact")}
+          <a className="btn btn-primary btn-lg" style={{ marginTop: 22, width: "100%", justifyContent: "center" }} {...lk(go, "contact")}>
             Book Free Consultation <ArrowRight size={16} />
           </a>
         </div>
@@ -110,20 +134,19 @@ export function Nav({ nav, page, theme, setTheme }) {
   );
 }
 
-/* ============================ HERO (signature) ============================ */
-
 export function Footer({ nav }) {
-  const [email, setEmail] = useState("");
-  const [subbed, setSubbed] = useState(false);
   const cols = [
-    { h: "Services", links: [
-      ["SEO Services", "service", "search-engine-optimization"], ["Local SEO", "service", "local-seo"], ["AI SEO (AEO)", "service", "ai-seo-aeo"],
-      ["Google Ads", "service", "google-ads-management"], ["Social Media Marketing", "service", "social-media-marketing"],
-      ["Website Development", "service", "website-design-development"], ["All Services", "services"],
-    ].map(([label, page, param]) => ({ label, ...lk(nav, page, param) })) },
-    { h: "Company", links: [["About", "about"], ["Portfolio", "portfolio"], ["Case Studies", "case-studies"], ["Industries", "industries"], ["Contact", "contact"]].map(([label, p]) => ({ label, ...lk(nav, p) })) },
-    { h: "Resources", links: [{ label: "AI Visibility Checker", href: "/ai-visibility-checker/" }, { label: "Free SEO Audit Tool", href: "/seo-audit-tool/" }, ...[["Blog", "blog"], ["FAQ", "faq"], ["Get a Proposal", "contact"]].map(([label, p]) => ({ label, ...lk(nav, p) }))] },
+    ["Services", [...NAV_SERVICES.map(([label, slug]) => ({ label, ...lk(nav, "service", slug) })), { label: "All services", ...lk(nav, "services") }]],
+    ["Free tools", NAV_TOOLS.map(([label, href]) => ({ label, href })), "Resources", NAV_RESOURCES.map(([label, p]) => ({ label, ...lk(nav, p) }))],
+    ["Industries", INDUSTRY_FOCUS.map(x => ({ label: x.name, href: `/industries/#${x.id}` }))],
+    ["Company", [{ label: "About Qulift", ...lk(nav, "about") }, { label: "Contact", ...lk(nav, "contact") }, { label: "Get a proposal", ...lk(nav, "contact") }, { label: "hello@qulift.com", href: "mailto:hello@qulift.com" }]],
   ];
+  const list = (h, links) => (
+    <div className="footer-col" key={h}>
+      <p className="footer-h">{h}</p>
+      <ul>{links.map(({ label, ...a }) => <li key={label}><a className="footer-link" {...a}>{label}</a></li>)}</ul>
+    </div>
+  );
   return (
     <footer className="footer">
       <div className="wrap">
@@ -131,31 +154,14 @@ export function Footer({ nav }) {
           <div>
             <a className="logo site-logo footer-logo" {...lk(nav, "home")} aria-label="Qulift Technologies home">
               <img className="logo-light" src="/brand/qulift-logo-tagline.webp" alt="Qulift Technologies — Elevate What's Possible" width="200" height="64" loading="lazy" />
-              <img className="logo-dark" src="/brand/qulift-logo-tagline-white.webp" alt="" aria-hidden="true" width="200" height="64" loading="lazy" />
+              <img className="logo-dark" src="/brand/qulift-logo-tagline-dark.webp" alt="" aria-hidden="true" width="200" height="64" loading="lazy" />
             </a>
-            <p style={{ color: "var(--muted)", fontSize: 14, marginTop: 12, maxWidth: 260 }}>
-              A data-driven digital marketing and AI solutions agency helping ambitious brands rank higher, convert better, and scale faster.
+            <p className="footer-about">
+              Qulift Technologies helps ambitious businesses get found in search and AI answers, win customers through ads, and build websites that convert.
             </p>
             <SocialLinks className="footer-social" />
           </div>
-          {cols.map(c => (
-            <div key={c.h}>
-              <h4>{c.h}</h4>
-              {c.links.map(({ label, ...a }) => <a key={label} className="footer-link" {...a}>{label}</a>)}
-            </div>
-          ))}
-          <div>
-            <h4>Growth newsletter</h4>
-            <p style={{ color: "var(--muted)", fontSize: 13.5, marginBottom: 12 }}>One actionable growth tactic every week. No fluff.</p>
-            {subbed ? (
-              <p style={{ color: "var(--accent)", fontSize: 14, fontWeight: 600, display: "flex", gap: 7, alignItems: "center" }}><CheckCircle2 size={16} /> You're subscribed</p>
-            ) : (
-              <div style={{ display: "flex", gap: 8 }}>
-                <input className="input" style={{ padding: "10px 13px", fontSize: 14 }} placeholder="Work email" value={email} onChange={e => setEmail(e.target.value)} />
-                <button className="btn btn-primary btn-sm" onClick={() => /\S+@\S+\.\S+/.test(email) && setSubbed(true)} aria-label="Subscribe"><Send size={15} /></button>
-              </div>
-            )}
-          </div>
+          {cols.map(c => c.length === 2 ? list(c[0], c[1]) : <div key={c[0]} className="footer-stack">{list(c[0], c[1])}{list(c[2], c[3])}</div>)}
         </div>
         <div style={{ borderTop: "1px solid var(--border)", marginTop: 44, paddingTop: 22, display: "flex", justifyContent: "space-between", gap: 14, flexWrap: "wrap", color: "var(--faint)", fontSize: 13 }}>
           <span>© 2026 Qulift Technologies. All rights reserved.</span>
@@ -221,7 +227,6 @@ export function Floaters({ nav }) {
   }, []);
   return (
     <>
-      <a className="quote-tab" {...lk(nav, "contact")}>GET A QUOTE →</a>
       <Chatbot open={chatOpen} setOpen={setChatOpen} nav={nav} />
       <div className="floaters">
         {showTop && (

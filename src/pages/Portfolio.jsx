@@ -30,7 +30,7 @@ export function PortfolioPage({ nav }) {
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "12px 0 4px" }}>
                       {p.services.map(sv => <span key={sv} className="mono" style={{ fontSize: 11, border: "1px solid var(--border)", borderRadius: 999, padding: "4px 10px", color: "var(--muted)" }}>{sv}</span>)}
                     </div>
-                    <a className="svc-link" href={p.url} target="_blank" rel="noopener noreferrer" style={{ marginTop: 8 }}>Visit website <ArrowUpRight size={15} /></a>
+                    {p.url && <a className="svc-link" href={p.url} target="_blank" rel="noopener noreferrer" style={{ marginTop: 8 }}>Visit website <ArrowUpRight size={15} /></a>}
                   </div>
                 </div>
               </Reveal>

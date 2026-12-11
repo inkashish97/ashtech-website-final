@@ -59,6 +59,23 @@ function tools() {
   };
 }
 
+/* `import x from "./file.js?meta"`: a blog post or case study without its long text (for lists and cards). */
+const LONG = ["answer", "takeaways", "sections", "faqs", "sources", "about", "goals", "challenges", "approach", "deliverables", "decisions", "measure", "lessons"];
+function contentMeta() {
+  return {
+    name: "content-meta",
+    async load(id) {
+      if (!id.endsWith("?meta")) return;
+      const file = id.slice(0, -5);
+      this.addWatchFile(file);
+      const m = await import("file://" + file + "?t=" + Date.now());
+      const d = { ...(m.post || m.study) };
+      LONG.forEach(k => delete d[k]);
+      return "export default " + JSON.stringify(d);
+    },
+  };
+}
+
 /* Dev server: serve sitemap.xml, robots.txt and llms.txt from the same generator the build uses. */
 function seoFiles() {
   return {
@@ -81,6 +98,7 @@ function seoFiles() {
         if (req.method !== "GET" || /\.[a-z0-9]+$/i.test(path) || /^\/(@|src\/|node_modules\/|seo-audit-tool|ai-visibility-checker|api\/)/.test(path)) return next();
         try {
           const ssr = await server.ssrLoadModule("/src/entry-server.jsx");
+          await ssr.primeContent();
           let route = ssr.routeFor(path);
           if (route.page === "404" || !ssr.routeExists(route)) route = { page: "404", param: null };
           const seo = route.page === "404" ? ssr.NOT_FOUND_SEO : ssr.getSeo(route);
@@ -96,5 +114,5 @@ function seoFiles() {
 }
 
 export default defineConfig({
-  plugins: [react(), tools(), seoFiles()],
+  plugins: [contentMeta(), react(), tools(), seoFiles()],
 });

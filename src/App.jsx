@@ -80,8 +80,8 @@ export default function App({ initialRoute }) {
         {page === "case-studies" && <CaseStudiesPage nav={nav} />}
         {page === "industries" && <IndustriesPage nav={nav} />}
         {page === "blog" && <BlogPage nav={nav} />}
-        {page === "post" && <BlogPostPage slug={param} nav={nav} />}
-        {page === "case-study" && <CaseStudyPage slug={param} nav={nav} />}
+        {page === "post" && <BlogPostPage slug={param} nav={nav} onContent={bumpContent} />}
+        {page === "case-study" && <CaseStudyPage slug={param} nav={nav} onContent={bumpContent} />}
         {page === "faq" && <FaqPage nav={nav} />}
         {page === "contact" && <ContactPage nav={nav} />}
         {["privacy-policy", "terms", "cookie-policy"].includes(page) && <LegalPage slug={page} nav={nav} />}

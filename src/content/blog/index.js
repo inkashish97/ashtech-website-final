@@ -1,8 +1,4 @@
-import { post as p0 } from "./what-is-seo.js";
-import { post as p1 } from "./google-ads-vs-meta-ads.js";
-import { post as p2 } from "./website-design-trends.js";
-import { post as p3 } from "./ai-seo-2026.js";
-import { post as p4 } from "./local-seo-strategies.js";
-import { post as p5 } from "./digital-marketing-small-business.js";
-
-export const BLOG_POSTS = [p0, p1, p2, p3, p4, p5];
+/* Newest first. "?meta" (see vite.config.js) loads each post without its body, to keep the main bundle small. */
+const all = import.meta.glob(["./*.js", "!./index.js"], { query: "?meta", import: "default", eager: true });
+const ORDER = ["appear-in-chatgpt", "seo-vs-aeo-vs-geo", "website-seo-checklist", "ai-seo", "local-seo-strategies", "what-is-seo", "google-ads-vs-meta-ads", "website-design-trends", "digital-marketing-small-business"];
+export const BLOG_POSTS = ORDER.map(s => all[`./${s}.js`]).filter(Boolean);
