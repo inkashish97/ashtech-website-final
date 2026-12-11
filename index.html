@@ -9,17 +9,19 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
 gtag('set','ads_data_redaction',true);
 try{var c=JSON.parse(localStorage.getItem('qulift-consent')||'null');if(c){var v=c.analytics?'granted':'denied';gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});}}catch(e){}</script>
-<!-- Google Tag Manager (only on the live domain, so local testing doesn't pollute analytics) -->
-<script>if(/(^|\.)qulift\.com$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PVMWX5LR');
-(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MC2C3X6F');}</script>
+<!-- Old Cloudflare Pages address: send visitors to the real domain. -->
+<script>if(location.hostname==='ashtech-website-final.pages.dev')location.replace('https://qulift.com'+location.pathname+location.search+location.hash);</script>
+<!-- Google Tag Manager, live domain only. It waits for the first scroll, tap or key press (or 4 seconds after load),
+     so it doesn't slow the page while it opens. Events pushed to dataLayer before then are kept and still counted. -->
+<script>if(/(^|\.)qulift\.com$/.test(location.hostname))(function(w,d){
+var ids=['GTM-PVMWX5LR','GTM-MC2C3X6F'],ev=['scroll','pointerdown','keydown','touchstart'],o={capture:true,passive:true},done;
+w.dataLayer=w.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+function load(id){var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+id;d.head.appendChild(j);}
+function go(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,go,o);});
+var idle=w.requestIdleCallback||function(f){setTimeout(f,200);};idle(function(){load(ids[0]);idle(function(){load(ids[1]);},{timeout:2000});},{timeout:1500});}
+ev.forEach(function(e){w.addEventListener(e,go,o);});
+if(d.readyState==='complete')setTimeout(go,4000);else w.addEventListener('load',function(){setTimeout(go,4000);});
+})(window,document);</script>
 <!-- End Google Tag Manager -->
     <!--seo-head-->
     <meta name="theme-color" content="#2453F5" />

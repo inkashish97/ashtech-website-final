@@ -1,13 +1,14 @@
 /* Cloudflare Pages Function: GET /robots.txt, built per request.
-   On qulift.com it allows crawling and points to the sitemap. On *.pages.dev (preview and
-   project URLs, which duplicate the real site) it blocks crawling so only qulift.com is indexed. */
+   On qulift.com it allows crawling and points to the sitemap. On preview *.pages.dev URLs
+   it blocks crawling. The main pages.dev address redirects every page to qulift.com (see index.html), so
+   crawlers are let in there: they can only follow the redirect and canonical tags if they can read them. */
 const SITE = "https://qulift.com";
 
 export function onRequestGet({ request }) {
   const host = new URL(request.url).hostname;
-  const duplicate = host.endsWith(".pages.dev");
+  const duplicate = host.endsWith(".pages.dev") && host !== "ashtech-website-final.pages.dev";
   const body = duplicate
-    ? `# ${host} mirrors ${SITE} — please index ${SITE} instead.\nUser-agent: *\nDisallow: /\n`
+    ? `# ${host} is a preview of ${SITE}. Please index ${SITE} instead.\nUser-agent: *\nDisallow: /\n`
     : [
         "# robots.txt for Qulift Technologies",
         "User-agent: *",
