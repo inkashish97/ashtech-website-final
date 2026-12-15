@@ -5,6 +5,7 @@ import { SERVICE_CATEGORIES } from "../data/services.js";
 import { BOT_REPLIES, INDUSTRY_FOCUS, NAV_RESOURCES, NAV_SERVICES, NAV_TOOLS } from "../data/site.js";
 import { SocialLinks } from "./ui.jsx";
 import { openCookieSettings } from "./consent.jsx";
+import { HolidayLights } from "./holiday.jsx";
 
 /* Link props for a menu entry: a page id, or a plain URL. */
 const pageTo = (go) => (id) => lk(go, id);
@@ -35,6 +36,14 @@ export function Nav({ nav, page, theme, setTheme }) {
   const [open, setOpen] = useState(null);       // open desktop dropdown
   const [mobileOpen, setMobileOpen] = useState(false);
   const [group, setGroup] = useState(null);     // open group in the mobile menu
+  const [drawerTop, setDrawerTop] = useState(78); // the menu opens under the header, wherever it sits
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const h = document.querySelector("header.nav");
+    const place = () => h && setDrawerTop(Math.round(h.getBoundingClientRect().bottom));
+    place(); window.addEventListener("scroll", place, { passive: true });
+    return () => window.removeEventListener("scroll", place);
+  }, [mobileOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -114,10 +123,11 @@ export function Nav({ nav, page, theme, setTheme }) {
             </button>
           </div>
         </div>
+        <HolidayLights />
       </header>
 
       {mobileOpen && (
-        <div className="drawer">
+        <div className="drawer" style={{ top: drawerTop }}>
           {mobileLink("Home", "home")}
           {mobileGroup(mobileGroups[0])}
           {mobileLink("Industries", "industries")}

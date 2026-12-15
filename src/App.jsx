@@ -14,6 +14,7 @@ import { FaqPage } from "./pages/Faq.jsx";
 import { ContactPage } from "./pages/Contact.jsx";
 import { LegalPage } from "./pages/Legal.jsx";
 import { CookieBanner } from "./components/consent.jsx";
+import { HolidayBanner, ProposalPopup, Snow } from "./components/holiday.jsx";
 
 import { pathFor, routeFor, lk } from "./router.js";
 import { getSeo, routeExists, NOT_FOUND_SEO } from "./seo/meta.js";
@@ -70,6 +71,7 @@ export default function App({ initialRoute }) {
 
   return (
     <div className="ne-root" data-theme={theme}>
+      <HolidayBanner nav={nav} />
       <Nav nav={nav} page={page} theme={theme} setTheme={setTheme} />
       <main id="main">
         {page === "home" && <HomePage nav={nav} />}
@@ -90,6 +92,8 @@ export default function App({ initialRoute }) {
       <Footer nav={nav} />
       <Floaters nav={nav} />
       <CookieBanner nav={nav} />
+      <ProposalPopup nav={nav} page={page} />
+      <Snow />
     </div>
   );
 }
