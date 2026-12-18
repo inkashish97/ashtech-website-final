@@ -22,7 +22,8 @@ export function onRequestGet({ request }) {
         "User-agent: PerplexityBot", "Allow: /", "",
         "User-agent: ClaudeBot", "Allow: /", "",
         "User-agent: Google-Extended", "Allow: /", "",
-        `Sitemap: ${SITE}/sitemap.xml`, "",
+        `Sitemap: ${SITE}/sitemap.xml`,
+        `Sitemap: ${SITE}/screen-recorder/sitemap.xml`, "",
       ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }

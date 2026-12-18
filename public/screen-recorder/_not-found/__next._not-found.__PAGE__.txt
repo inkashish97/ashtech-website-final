@@ -1,0 +1,24 @@
+2:"$Sreact.fragment"
+3:"/screen-recorder/_next/static/chunks/0em0_-v11u1cx.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[97367,["$3"],"OutletBoundary"]
+b:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$3"],"$e"]
+10:"MetadataBoundary"
+11:I[97367,["$3"],"$10"]
+12:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"className":"page-width pb-16","children":[["$","div",null,{"className":"border-b border-rule pt-8 pb-8","children":[["$","p",null,{"className":"mb-3 text-xs font-bold uppercase tracking-[0.09em] text-fern","children":["Last changed ","15 December 2026"]}],["$","h1",null,{"className":"headline text-[clamp(36px,4.8vw,60px)] leading-[0.95] tracking-[-0.015em]","children":"Page not found"}],["$","p",null,{"className":"mt-4 max-w-3xl text-lg leading-relaxed text-muted","children":"There is no page at this address on Qulift Screen Recorder."}],["$","a",null,{"className":"button-solid mt-6 inline-block bg-fern text-white","href":"/screen-recorder/","children":"Open the screen recorder"}]]}],[["$","section",null,{"className":"mt-10 grid gap-x-8 gap-y-4 border-t border-rule pt-8 first-of-type:border-t-0 first-of-type:pt-0 lg:grid-cols-12","children":[["$","h2",null,{"className":"text-[22px] leading-snug font-extrabold tracking-[-0.01em] text-ink lg:col-span-4 lg:pr-4","children":"Other tools on this site"}],["$","div",null,{"className":"prose-text min-w-0 max-w-3xl text-[#2a3150] lg:col-span-8","children":["$","ul",null,{"children":[["$","li",null,{"children":["$","a",null,{"href":"/screen-recorder/webcam-recorder/","children":"Webcam recorder"}]}],["$","li",null,{"children":["$","a",null,{"href":"/screen-recorder/video-trimmer/","children":"Video trimmer"}]}],["$","li",null,{"children":["$","a",null,{"href":"/screen-recorder/video-compressor/","children":"Video compressor"}]}],["$","li",null,{"children":["$","a",null,{"href":"/screen-recorder/webm-to-mp4/","children":"WebM to MP4 converter"}]}],["$","li",null,{"children":["$","a",null,{"href":"/screen-recorder/video-to-gif/","children":"Video to GIF"}]}]]}]}]]}],["$","section",null,{"className":"mt-10 grid gap-x-8 gap-y-4 border-t border-rule pt-8 first-of-type:border-t-0 first-of-type:pt-0 lg:grid-cols-12","children":[["$","h2",null,{"className":"text-[22px] leading-snug font-extrabold tracking-[-0.01em] text-ink lg:col-span-4 lg:pr-4","children":"Help and guides"}],["$","div",null,{"className":"prose-text min-w-0 max-w-3xl text-[#2a3150] lg:col-span-8","children":["$","ul",null,{"children":[["$","li",null,{"children":["$","a",null,{"href":"/screen-recorder/screen-recording-no-sound/","children":"Fix a recording with no sound"}]}],["$","li",null,{"children":["$","a",null,{"href":"/screen-recorder/record-zoom-teams-meeting/","children":"Record a Zoom or Teams meeting"}]}],["$","li",null,{"children":["$","a",null,{"href":"/screen-recorder/record-tutorial-with-face/","children":"Record a tutorial with your face"}]}],["$","li",null,{"children":["$","a",null,{"href":"/screen-recorder/how-it-works/","children":"How Qulift Screen Recorder works"}]}]]}]}]]}]]]}],null,["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$8"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page not found | Qulift"}],["$","meta","1",{"name":"description","content":"That page is not on Qulift Screen Recorder. Open the screen recorder, or pick one of the tools or guides."}],["$","link","2",{"rel":"manifest","href":"/screen-recorder/manifest.webmanifest"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","link","4",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}],["$","link","5",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}],["$","link","6",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L12","7",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@13","v":null,"s":"$8"}},"u":"$@14","b":"sXC7JII_KSTazPtvoWF1u"}
+c:null
+14:true
+8:300
+8:C
+6:"$undefined"
+13:"$undefined"
+d:"$undefined"

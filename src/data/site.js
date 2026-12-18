@@ -108,6 +108,7 @@ export const NAV_SERVICES = [
 export const NAV_TOOLS = [
   ["SEO Audit Tool", "/seo-audit-tool/", "Score any page and see what to fix"],
   ["AI Visibility Checker", "/ai-visibility-checker/", "See if AI tools can find and cite you"],
+  ["Screen Recorder", "/screen-recorder/", "Record your screen, voice and camera free"],
 ];
 export const NAV_RESOURCES = [
   ["Blog", "blog", "Guides on SEO, AI search and ads"],

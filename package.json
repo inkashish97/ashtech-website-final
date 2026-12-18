@@ -8,7 +8,8 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "images": "node scripts/images.mjs",
-    "favicons": "node scripts/favicons.mjs"
+    "favicons": "node scripts/favicons.mjs",
+    "screen-recorder": "cd apps/screen-recorder && npm ci && npm run publish-to-qulift"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

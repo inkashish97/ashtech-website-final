@@ -1,0 +1,7 @@
+:HL["/screen-recorder/_next/static/chunks/364lqoq84lhf_.css","style"]
+:HL["/screen-recorder/_next/static/media/instrument_sans_latin_wght_normal-s.p.3h2wr6o8p949u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/screen-recorder/_next/static/media/sora_latin_wght_normal-s.p.2o7d_x-bmx02y.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/brand/qulift-mark-128.webp","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"webcam-recorder","h":64,"c":"$Q2"}]]
+0:{"b":"sXC7JII_KSTazPtvoWF1u","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

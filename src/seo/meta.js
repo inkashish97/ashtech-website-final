@@ -284,7 +284,7 @@ export function sitemapXml(buildDate, extraUrls = []) {
 
 /* Static fallback; on Cloudflare the functions/robots.txt.js Function answers instead. */
 export function robotsTxt() {
-  return `# robots.txt for ${BRAND}\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  return `# robots.txt for ${BRAND}\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/screen-recorder/sitemap.xml\n`;
 }
 
 /* llms.txt (llmstxt.org): a plain-Markdown map of the site for AI assistants and answer engines. */
@@ -305,7 +305,8 @@ export function llmsTxt() {
     line("FAQ", "/faq/", "pricing, timelines, contracts and reporting"),
     line("Contact", "/contact/", "free proposal and strategy call"),
     line("Free SEO Audit Tool", "/seo-audit-tool/", "instant on-page, technical, content and AI-visibility audit of any URL"),
-    line("Free AI Visibility Checker", "/ai-visibility-checker/", "GEO and AEO audit, AI crawler access check, and AI brand mention and citation tracking"), "",
+    line("Free AI Visibility Checker", "/ai-visibility-checker/", "GEO and AEO audit, AI crawler access check, and AI brand mention and citation tracking"),
+    line("Free Screen Recorder", "/screen-recorder/", "record screen, voice and camera in the browser, plus a webcam recorder, video trimmer, compressor, WebM to MP4 and video to GIF; files never leave the device"), "",
   ];
   SERVICE_CATEGORIES.forEach(cat => {
     out.push(`## Services: ${cat.label}`);

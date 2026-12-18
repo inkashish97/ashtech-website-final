@@ -33,6 +33,15 @@ const TOOLS = [
   },
 ];
 
+/* The screen recorder has no website to check, so its card opens the tool instead of showing a form.
+   The picture is a real screenshot of /screen-recorder/. */
+const RECORDER = {
+  id: "recorder", href: "/screen-recorder/", name: "Screen Recorder",
+  text: "Record your screen, voice and camera in your browser, then trim, compress or download an MP4.",
+  img: "/shots/screen-recorder.webp", alt: "Qulift Screen Recorder: a Start recording button with microphone, computer sound and camera switches",
+  get: ["No sign-up and no watermark", "Saves while you record", "Trim, compress, MP4 and GIF tools", "Your video never leaves your device"],
+};
+
 /* A plain GET form, so it works before the page's JavaScript loads. Each tool reads ?url= and starts by itself. */
 function ToolForm({ tool, id }) {
   return (
@@ -130,8 +139,8 @@ export function ToolsSection({ nav }) {
   return (
     <section className="section" id="free-tools">
       <div className="wrap">
-        <SectionHead eyebrow="Free tools" title="Is your website ready for Google and AI?"
-          lead={"Run both checks on your own site. The reports below are real, run on qulift.com."} />
+        <SectionHead eyebrow="Free tools" title="Free tools for your website and videos"
+          lead={"Check your site for Google and AI search, or record your screen. The reports below are real, run on qulift.com."} />
         <div className="tool-cards">
           {TOOLS.map(t => (
             <article className="tool-card" key={t.id}>
@@ -145,6 +154,16 @@ export function ToolsSection({ nav }) {
               </div>
             </article>
           ))}
+          <article className="tool-card">
+            <img src={RECORDER.img} alt={RECORDER.alt} width="1200" height="504" loading="lazy" decoding="async" />
+            <div>
+              <h3>{RECORDER.name}</h3>
+              <p>{RECORDER.text}</p>
+              <ul className="ticks">{RECORDER.get.map(g => <li key={g}><CheckCircle2 size={16} aria-hidden="true" /> {g}</li>)}</ul>
+              <a className="btn btn-primary tool-open" href={RECORDER.href}>Open the screen recorder <ArrowRight size={16} aria-hidden="true" /></a>
+              <p className="tool-paid">Free, and it works on laptops and desktops.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>

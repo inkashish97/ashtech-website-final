@@ -22,6 +22,16 @@ function tools() {
   return {
     name: "standalone-tools",
     configureServer(server) {
+      // The screen recorder is a prebuilt static export in public/screen-recorder/: give its folder addresses their index.html.
+      server.middlewares.use((req, res, next) => {
+        const [path, query] = (req.url || "").split("?");
+        if (/^\/screen-recorder(\/.*)?$/.test(path) && !/\.[a-z0-9]+$/i.test(path)) {
+          if (!path.endsWith("/")) { res.statusCode = 301; res.setHeader("Location", path + "/" + (query ? "?" + query : "")); return res.end(); }
+          const file = at("./public" + path + "index.html");
+          if (existsSync(file)) { res.setHeader("Content-Type", TYPES[".html"]); res.setHeader("Cache-Control", "no-store"); return res.end(readFileSync(file)); }
+        }
+        next();
+      });
       server.middlewares.use((req, res, next) => {
         const path = (req.url || "").split("?")[0];
         const tool = TOOLS.find(t => path === "/" + t || path.startsWith("/" + t + "/"));
@@ -95,7 +105,7 @@ function seoFiles() {
       // Pages: render on the server like the production prerender, so dev matches the live site.
       server.middlewares.use(async (req, res, next) => {
         const path = (req.url || "").split("?")[0];
-        if (req.method !== "GET" || /\.[a-z0-9]+$/i.test(path) || /^\/(@|src\/|node_modules\/|seo-audit-tool|ai-visibility-checker|api\/)/.test(path)) return next();
+        if (req.method !== "GET" || /\.[a-z0-9]+$/i.test(path) || /^\/(@|src\/|node_modules\/|seo-audit-tool|ai-visibility-checker|screen-recorder|api\/)/.test(path)) return next();
         try {
           const ssr = await server.ssrLoadModule("/src/entry-server.jsx");
           await ssr.primeContent();
